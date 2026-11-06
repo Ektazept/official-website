@@ -18,7 +18,7 @@ export default function Footer() {
     e.preventDefault();
     const val = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-      toast("That email doesn\u2019t look quite right — try again.", "err");
+      toast("That email doesn\u2019t look quite right \u2014 try again.", "err");
       const el = inputRef.current;
       if (el) {
         el.classList.add(styles.shake);
@@ -33,58 +33,66 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={styles.footGrid}>
-          {/* Brand */}
-          <div className={styles.footBrand}>
-            <Logo variant="light" height={26} />
-            <p>{org.description}</p>
-            <div className={styles.footSocial}>
-              <SocialLinks social={org.social} variant="light" />
-            </div>
-          </div>
 
-          {/* Product */}
-          <div className={styles.footCol}>
-            <h4>PRODUCT</h4>
-            {data.footerProduct.map((l) => (
-              <a key={l.label} href={l.href}>{l.label}</a>
-            ))}
+        {/* ── Main grid ── */}
+        <div className={styles.grid}>
+
+          {/* Brand */}
+          <div className={styles.brand}>
+            <Logo variant="light" height={26} />
+            <p className={styles.brandDesc}>{org.description}</p>
+            <SocialLinks social={org.social} variant="light" />
           </div>
 
           {/* Company */}
-          <div className={styles.footCol}>
-            <h4>COMPANY</h4>
-            {data.footerCompany.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                onClick={l.toast ? (e) => { e.preventDefault(); toast(l.toast!); } : undefined}
-              >
-                {l.label}
-              </a>
-            ))}
+          <div className={styles.col}>
+            <h4 className={styles.colHead}>COMPANY</h4>
+            <ul>
+              {data.footerCompany.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    onClick={
+                      l.toast
+                        ? (e) => { e.preventDefault(); toast(l.toast!); }
+                        : undefined
+                    }
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Resources */}
-          <div className={styles.footCol}>
-            <h4>RESOURCES</h4>
-            {data.footerResources.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                onClick={l.toast ? (e) => { e.preventDefault(); toast(l.toast!); } : undefined}
-              >
-                {l.label}
-              </a>
-            ))}
+          <div className={styles.col}>
+            <h4 className={styles.colHead}>RESOURCES</h4>
+            <ul>
+              {data.footerResources.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    onClick={
+                      l.toast
+                        ? (e) => { e.preventDefault(); toast(l.toast!); }
+                        : undefined
+                    }
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+
         </div>
 
-        {/* Newsletter */}
+        {/* ── Newsletter band ── */}
         <div className={styles.newsletter}>
-          <div>
-            <h4>{org.newsletterTitle}</h4>
-            <p className={styles.nlSub}>{org.newsletterSub}</p>
+          <div className={styles.nlInfo}>
+            <span className={styles.nlTitle}>{org.newsletterTitle}</span>
+            <span className={styles.nlSub}>{org.newsletterSub}</span>
           </div>
           <form className={styles.nlForm} onSubmit={handleSubscribe} noValidate>
             <input
@@ -97,18 +105,21 @@ export default function Footer() {
               autoComplete="email"
               inputMode="email"
             />
-            <button className="btn btn-primary" type="submit">Subscribe</button>
+            <button className="btn btn-primary" type="submit">
+              Subscribe
+            </button>
           </form>
         </div>
 
-        {/* Bottom */}
-        <div className={`${styles.footBottom} mono`}>
+        {/* ── Bottom bar ── */}
+        <div className={`${styles.bottom} mono`}>
           <span>{org.copyright}</span>
           <span className={styles.status}>
             <span className="pulse-dot" />
             ALL SYSTEMS OPERATIONAL
           </span>
         </div>
+
       </div>
     </footer>
   );
