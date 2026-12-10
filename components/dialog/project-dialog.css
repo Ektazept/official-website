@@ -1,0 +1,221 @@
+/* Dialogs (project + contact) */
+.site-dialog {
+  width: min(780px, calc(100vw - 28px));
+  max-width: none;
+  height: auto;
+  max-height: min(88vh, 820px);
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border: 1px solid #ffffffa3;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 35px 110px #08132650;
+}
+
+.site-dialog::-webkit-scrollbar {
+  display: none;
+}
+
+.project-dialog {
+  width: min(840px, calc(100vw - 28px));
+}
+
+/* Dimmed + blurred page behind the dialog */
+.site-dialog::backdrop {
+  background: rgba(5, 13, 29, 0.58);
+  backdrop-filter: blur(9px) saturate(0.78);
+}
+
+.site-dialog.is-closing::backdrop {
+  background-color: transparent;
+  backdrop-filter: blur(0);
+  transition: background-color 0.18s ease, backdrop-filter 0.18s ease;
+}
+
+.dialog-panel {
+  position: relative;
+  min-width: 0;
+}
+
+.site-dialog[open] .dialog-panel {
+  animation: dialog-enter 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.site-dialog.is-closing .dialog-panel {
+  animation: dialog-exit 0.18s ease both;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dialog-exit {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff9c;
+  border-radius: 50%;
+  background: #fffe;
+  box-shadow: 0 5px 18px #07132620;
+  color: #27364a;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.dialog-close:hover {
+  transform: rotate(90deg);
+  background: #eff6ff;
+}
+
+.dialog-close:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.dialog-eyebrow {
+  margin: 0 0 9px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* -- Project dialog -- */
+.project-dialog-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(210px, 32vh, 300px);
+  overflow: hidden;
+  background: #eff4fb;
+}
+
+.project-dialog-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-dialog-copy {
+  padding: 27px clamp(22px, 4.5vw, 45px) 34px;
+}
+
+.project-dialog-copy h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 clamp(29px, 4.6vw, 42px) / 1.1 var(--display);
+  letter-spacing: -0.055em;
+}
+
+.project-dialog-summary {
+  max-width: 670px;
+  margin: 12px 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.project-dialog-more {
+  padding-top: 17px;
+  border-top: 1px solid #e7edf5;
+}
+
+.project-dialog-more p {
+  margin: 0 0 16px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 17px;
+}
+
+.project-tags span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #526174;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.project-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.project-visit:hover {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 680px) {
+  .site-dialog {
+    max-height: calc(100dvh - 20px);
+    border-radius: 20px;
+  }
+
+  .dialog-close {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .project-dialog-art {
+    height: 220px;
+  }
+
+  .project-dialog-copy {
+    padding: 22px 20px 27px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-dialog {
+    width: calc(100vw - 20px);
+  }
+}

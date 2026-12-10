@@ -1,0 +1,124 @@
+/* Purpose (vision / mission) Section */
+.purpose-section {
+  padding: 100px 0;
+  background: #f5f8fc;
+}
+
+.purpose-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.purpose-intro h2 {
+  margin: 18px 0;
+  font: 700 clamp(36px, 4.6vw, 54px) / 1.09 var(--display);
+  letter-spacing: -0.06em;
+}
+
+.purpose-intro h2 span {
+  color: var(--muted);
+}
+
+.purpose-intro p {
+  max-width: 370px;
+  margin: 1em 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.purpose-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.purpose-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 253px;
+  padding: 25px;
+  border: 1px solid #dce6f6;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.vision-card {
+  background: linear-gradient(145deg, #fff 40%, #edf5ff);
+}
+
+.mission-card {
+  background: linear-gradient(145deg, #fff 35%, #f4efff);
+}
+
+.purpose-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.purpose-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px #00b4ff18;
+}
+
+.mission-card .purpose-label i {
+  background: var(--violet);
+  box-shadow: 0 0 0 4px #7b2cbf18;
+}
+
+.purpose-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 29px 0 10px;
+  font: 700 21px / 1.2 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.purpose-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.purpose-index {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+@media (max-width: 850px) {
+  .purpose-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .purpose-section {
+    padding: 72px 0;
+  }
+
+  .purpose-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .purpose-card {
+    min-height: 220px;
+  }
+}

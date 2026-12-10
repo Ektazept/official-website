@@ -1,0 +1,2862 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <meta
+      name="description"
+      content="Ektazept builds useful software products and partners with ambitious teams to make digital ideas real."
+    />
+    <title>Ektazept - IT Solution Company</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         EKTAZEPT HOME PAGE STYLES
+         ---------------------------------------------------------------------
+         Table of contents
+           1. Variables & base          7. Purpose (vision / mission)
+           2. Shared pieces             8. Approach + call-to-action card
+           3. Navbar                    9. Dialogs (project + contact)
+           4. Hero                     10. Footer
+           5. Hero slideshow           11. Reduced motion
+           6. Projects
+
+         Breakpoints used everywhere (each component keeps its own
+         responsive rules directly under it):
+           1024px  page gutter        850px  tablet / mobile menu
+            960px  project grid       680px  dialogs
+            640px  phone              460px / 360px  small phones
+         ===================================================================== */
+
+      /* ---------- 1. Variables & base ---------- */
+      :root {
+        /* Colors */
+        --blue: #0052ff;
+        --cyan: #00b4ff;
+        --violet: #7b2cbf;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --paper: #f8fafc;
+        --midnight: #0b0f19;
+
+        /* Fonts */
+        --sans: "DM Sans", sans-serif;
+        --display: "Manrope", sans-serif;
+
+        /* Sizes */
+        --page-width: 1160px; /* max width of the content column */
+        --gutter: 36px;       /* space on each side of the content */
+        --body-size: 17.6px;  /* every paragraph inside <main> */
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 95px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      img,
+      svg,
+      canvas {
+        max-width: 100%;
+      }
+
+      main p {
+        font-size: var(--body-size);
+      }
+
+      /* Grid / flex children are allowed to shrink instead of overflowing */
+      .hero-grid > *,
+      .purpose-layout > *,
+      .project-grid > *,
+      .footer-top > *,
+      .footer-links > *,
+      .contact-dialog-layout > *,
+      .capability-item > * {
+        min-width: 0;
+      }
+
+      /* ---------- 2. Shared pieces ---------- */
+      .wrap {
+        width: min(var(--page-width), calc(100% - var(--gutter) * 2));
+        margin-inline: auto;
+      }
+      @media (min-width: 1440px) {
+        :root { --page-width: 1200px; --gutter: 48px; }
+      }
+      @media (max-width: 1024px) { :root { --gutter: 22px; } }
+      @media (max-width: 850px)  { :root { --gutter: 20px; } }
+      @media (max-width: 640px)  { :root { --gutter: 18px; } }
+      @media (max-width: 460px)  { :root { --gutter: 14px; } }
+      @media (max-width: 360px)  { :root { --gutter: 12px; } }
+
+      /* Small label with a glowing dot */
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 12px #00b4ff66;
+      }
+
+      /* Fade-up on scroll (class "visible" is added by the script) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Section title block */
+      .section-heading {
+        margin-bottom: 44px;
+      }
+      .section-heading h2 {
+        margin: 16px 0;
+        font: 600 clamp(38px, 5vw, 60px) / 1.1 var(--display);
+        letter-spacing: -0.055em;
+      }
+      .section-heading p {
+        max-width: 500px;
+        margin: 0;
+        color: var(--muted);
+      }
+      @media (max-width: 640px) {
+        .section-heading { margin-bottom: 30px; }
+      }
+
+      /* Primary blue pill button (used by the contact form) */
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 19px;
+        border: 1px solid var(--blue);
+        border-radius: 999px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 5px 16px #0052ff20;
+        transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .button:hover {
+        transform: translateY(-2px);
+        background: var(--cyan);
+        border-color: var(--cyan);
+        box-shadow: 0 8px 22px #00b4ff36;
+      }
+
+      /* ---------- 3. Navbar ---------- */
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: transparent;
+        border-bottom: 1px solid transparent;
+        transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+      /* Added by the script after scrolling a few pixels */
+      .nav-wrap.is-scrolled {
+        background: rgba(255, 255, 255, 0.93);
+        border-bottom-color: var(--line);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+
+      .navbar {
+        height: 76px;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Logo (both navbar and footer) */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex: none;
+      }
+      .brand-image {
+        display: block;
+        height: auto;
+        object-fit: contain;
+        object-position: left center;
+      }
+      .navbar .brand-image {
+        width: min(325px, 32vw);
+        max-height: 62px;
+      }
+
+      .menu-toggle {
+        display: none; /* shown on tablet / phone */
+        padding: 8px;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 25px;
+        cursor: pointer;
+      }
+
+      .nav-links {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: clamp(15px, 2.2vw, 29px);
+        color: #334155;
+        font-size: 15.6px;
+        font-weight: 600;
+      }
+      .nav-links > a {
+        transition: color 0.2s;
+      }
+      .nav-links > a:hover,
+      .nav-drop-toggle:hover,
+      .nav-drop-toggle:focus-visible {
+        color: var(--blue);
+      }
+
+      /* Dropdowns: open on hover / keyboard focus (desktop) or on click */
+      .nav-dropdown {
+        position: relative;
+        min-width: 0;
+        padding: 28px 0; /* keeps hover alive between button and menu */
+      }
+      .nav-drop-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .chevron {
+        font-size: 10px;
+        transition: transform 0.2s;
+      }
+      .nav-dropdown:hover .chevron,
+      .nav-dropdown:focus-within .chevron,
+      .nav-dropdown.open .chevron {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% - 7px);
+        left: -20px;
+        z-index: 30;
+        min-width: 0;
+        max-height: min(70vh, 500px);
+        overflow: auto;
+        padding: 9px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 18px 45px #0f172a18;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: 0.18s ease;
+      }
+      .service-menu  { width: min(390px, calc(100vw - 40px)); }
+      .product-menu,
+      .packages-menu { width: 290px; }
+
+      .nav-dropdown:hover .dropdown-menu,
+      .nav-dropdown:focus-within .dropdown-menu,
+      .nav-dropdown.open .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .dropdown-menu a {
+        display: block;
+        padding: 10px 11px;
+        border-radius: 9px;
+        color: #334155;
+        line-height: 1.4;
+      }
+      .dropdown-menu a:hover {
+        background: #eff6ff;
+        color: var(--blue);
+      }
+      .dropdown-menu a span {
+        display: block;
+        margin-top: 2px;
+        color: #94a3b8;
+        font-size: 13.2px;
+        font-weight: 500;
+      }
+
+      /* Keep the wide Packages menu inside laptop viewports */
+      @media (min-width: 851px) and (max-width: 1100px) {
+        .packages-menu { left: auto; right: 0; }
+      }
+
+      /* "Contact us" pill (opens the contact dialog) */
+      .nav-contact {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 19px;
+        border: 1px solid var(--blue);
+        border-radius: 999px;
+        background: linear-gradient(112deg, #0052ff, #176bff);
+        color: #fff;
+        font: 700 13px / 1 var(--sans);
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 7px 20px #0052ff2b;
+        transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .nav-contact:hover {
+        transform: translateY(-2px);
+        border-color: var(--cyan);
+        background: linear-gradient(112deg, #0052ff, #00a9ee);
+        box-shadow: 0 10px 24px #00b4ff36;
+      }
+
+      /* Tablet + phone: hamburger menu with accordion dropdowns */
+      @media (max-width: 850px) {
+        .navbar {
+          position: relative;
+          gap: 14px;
+        }
+        .navbar .brand-image {
+          width: min(196px, 46vw);
+          max-height: 45px;
+        }
+
+        .menu-toggle {
+          display: block;
+          min-width: 44px;
+          min-height: 44px;
+          margin-left: auto;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          z-index: 1000;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          max-height: calc(100dvh - 72px);
+          overflow-x: hidden;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          padding: 12px 20px 20px;
+          border: 1px solid rgba(226, 232, 240, 0.95);
+          border-top: 0;
+          border-radius: 0 0 18px 18px;
+          background: rgba(255, 255, 255, 0.97);
+          box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+          -webkit-backdrop-filter: blur(18px);
+          backdrop-filter: blur(18px);
+        }
+        .nav-links.open {
+          display: flex;
+        }
+
+        .nav-links > a,
+        .nav-drop-toggle {
+          display: flex;
+          width: 100%;
+          min-height: 46px;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 2px;
+          text-align: left;
+        }
+
+        .nav-dropdown {
+          width: 100%;
+          padding: 0;
+        }
+        .dropdown-menu {
+          display: none; /* only shown when .open (hover does nothing here) */
+          position: static;
+          width: 100%;
+          max-height: none;
+          overflow: visible;
+          padding: 0 0 8px 12px;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+        }
+        .nav-dropdown.open .dropdown-menu {
+          display: block;
+        }
+      }
+      @media (max-width: 640px) {
+        .navbar { height: 68px; }
+        .chevron { transition: none; }
+        .nav-contact { width: 100%; margin-top: 9px; }
+      }
+      @media (max-width: 460px) {
+        .navbar .brand-image { width: min(178px, 48vw); max-height: 42px; }
+      }
+      @media (max-width: 360px) {
+        .navbar { gap: 8px; }
+      }
+
+      /* ---------- 4. Hero ---------- */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 60px 0 78px;
+        background: var(--paper);
+      }
+      @media (max-width: 640px) {
+        .hero { padding-bottom: 53px; }
+      }
+
+      /* Animated network background (drawn by Vanta) */
+      #hero-network,
+      #footer-network {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #hero-network .vanta-canvas,
+      #footer-network .vanta-canvas {
+        /* Vanta writes inline styles, so these two need !important */
+        position: absolute !important;
+        z-index: 0 !important;
+        inset: 0;
+      }
+      #hero-network {
+        background: var(--paper);
+      }
+      #hero-network .vanta-canvas {
+        opacity: 0.62;
+      }
+      /* Fades the bottom of the hero into the next section */
+      #hero-network::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 170px;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(248, 250, 252, 0) 0%,
+          rgba(248, 250, 252, 0.62) 42%,
+          #fff 100%
+        );
+      }
+      @media (max-width: 640px) {
+        #hero-network::after { height: 125px; }
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: center;
+        gap: 45px;
+      }
+      @media (min-width: 1440px) {
+        .hero-grid { gap: clamp(38px, 5vw, 72px); }
+      }
+      @media (max-width: 850px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      }
+
+      /* Headline */
+      .hero-title {
+        max-width: 720px;
+        margin: 24px 0 28px;
+        padding-bottom: 0.12em; /* keeps descenders (g, y) visible */
+        font-size: clamp(46px, 6.2vw, 74px);
+        font-weight: 700;
+        font-family: var(--display);
+        line-height: 1.16;
+        letter-spacing: -0.075em;
+        word-spacing: 0.14em;
+      }
+      .hero-verb {
+        display: inline-block;
+        min-width: 8ch;
+        white-space: nowrap;
+        background: linear-gradient(100deg, var(--blue), var(--violet));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition:
+          opacity 0.32s cubic-bezier(0.2, 0.75, 0.2, 1),
+          transform 0.32s cubic-bezier(0.2, 0.75, 0.2, 1),
+          filter 0.32s;
+      }
+      .hero-verb.is-changing {
+        opacity: 0;
+        transform: translateY(9px);
+        filter: blur(2px);
+      }
+      @media (max-width: 850px) {
+        .hero-title { font-size: clamp(43px, 6.4vw, 62px); }
+      }
+      @media (max-width: 640px) {
+        .hero-title {
+          margin: 22px 0 25px;
+          font-size: clamp(42px, 10.5vw, 58px);
+          line-height: 1.14;
+          word-spacing: 0.1em;
+        }
+      }
+      @media (max-width: 360px) {
+        .hero-title { overflow-wrap: anywhere; }
+      }
+
+      .hero-copy {
+        max-width: 475px;
+        margin: 0 0 30px;
+        color: var(--muted);
+      }
+      @media (max-width: 850px) {
+        .hero-copy { width: 100%; max-width: 690px; }
+      }
+
+      /* "How we can help" glass card */
+      .hero-capabilities {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        width: min(100%, 560px);
+        margin-top: 20px;
+        padding: 17px 18px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.68);
+        border-top-color: rgba(255, 255, 255, 0.92);
+        border-left-color: rgba(255, 255, 255, 0.82);
+        border-radius: 22px;
+        background: #ffffff21;
+        box-shadow:
+          0 22px 55px rgba(15, 23, 42, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+      }
+      /* soft diagonal shine */
+      .hero-capabilities::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.15),
+          transparent 42%,
+          rgba(255, 255, 255, 0.05)
+        );
+      }
+      .hero-capabilities > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .capabilities-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 2px 9px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #edf1f6;
+        color: #334155;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .capabilities-heading > span:first-child {
+        color: var(--ink);
+        font-size: 14px;
+        letter-spacing: 0.01em;
+      }
+      .capabilities-note {
+        color: #475569;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .capabilities-items {
+        display: grid;
+        gap: 5px;
+      }
+      .capability-item {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) 18px;
+        align-items: center;
+        gap: 11px;
+        padding: 10px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.48);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+        color: var(--ink);
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .capability-item:hover,
+      .capability-item:focus-visible {
+        border-color: rgba(255, 255, 255, 0.84);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        transform: translateY(-1px);
+      }
+      .capability-item:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .capability-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.56);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        color: var(--blue);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .capability-item:nth-child(2) .capability-icon { background: #f4efff; color: var(--violet); }
+      .capability-item:nth-child(3) .capability-icon { background: #e9faff; color: #078dc2; }
+
+      .capability-item strong,
+      .capability-item small {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      .capability-item strong {
+        color: var(--ink);
+        font: 800 13px / 1.35 var(--display);
+      }
+      .capability-item small {
+        margin-top: 2px;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.45;
+      }
+      .capability-arrow {
+        color: var(--blue);
+        font-size: 16px;
+        text-align: center;
+      }
+
+      @media (max-width: 850px) {
+        .hero-capabilities { width: min(100%, 600px); }
+      }
+      @media (max-width: 640px) {
+        .hero-capabilities { padding: 15px 13px 9px; border-radius: 19px; }
+        .capabilities-heading { align-items: flex-start; }
+      }
+      @media (max-width: 460px) {
+        .hero-capabilities { margin-top: 16px; padding: 13px 11px 8px; }
+        .capabilities-heading { margin-bottom: 7px; }
+        .capabilities-heading > span:first-child { font-size: 13px; }
+        .capabilities-note { max-width: 45%; font-size: 10px; }
+        .capability-item { grid-template-columns: 32px minmax(0, 1fr) 15px; gap: 8px; padding: 9px 7px; }
+        .capability-icon { width: 30px; height: 30px; border-radius: 10px; }
+        .capability-item strong { font-size: 12px; }
+      }
+      @media (max-width: 360px) {
+        .hero-capabilities { padding-inline: 9px; }
+        .capabilities-note { max-width: 42%; }
+      }
+
+      /* ---------- 5. Hero slideshow ---------- */
+      .hero-showcase {
+        position: relative;
+        isolation: isolate;
+        height: 440px;
+        overflow: hidden;
+        border-radius: 24px;
+        background: #dbeafe;
+        box-shadow: 0 26px 70px #0f172a20;
+      }
+      @media (max-width: 850px) {
+        .hero-showcase {
+          width: 100%;
+          max-width: 700px;
+          height: clamp(300px, 52vw, 410px);
+          margin-inline: auto;
+        }
+      }
+      @media (max-width: 640px) {
+        .hero-showcase { height: clamp(270px, 78vw, 380px); border-radius: 19px; }
+      }
+
+      .slides,
+      .slide {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+      }
+      .slide {
+        opacity: 0;
+        transform: scale(1.035);
+        transition:
+          opacity 0.8s cubic-bezier(0.2, 0.65, 0.3, 1),
+          transform 5.5s ease;
+      }
+      .slide.is-active {
+        z-index: 1;
+        opacity: 1;
+        transform: scale(1);
+      }
+      .slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Dark gradient so the white text stays readable on any photo */
+      .showcase-shade {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          180deg,
+          rgba(8, 16, 34, 0.28),
+          transparent 33%,
+          transparent 48%,
+          rgba(8, 16, 34, 0.78)
+        );
+      }
+
+      .showcase-top {
+        position: absolute;
+        z-index: 3;
+        top: 18px;
+        left: 19px;
+        right: 19px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 8px #0005;
+      }
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #62d5ff;
+        box-shadow: 0 0 12px var(--cyan);
+      }
+      .showcase-count {
+        margin-left: auto;
+        color: #ffffffc7;
+        font-variant-numeric: tabular-nums;
+      }
+      .showcase-count span {
+        color: #fff;
+      }
+
+      .showcase-bottom {
+        position: absolute;
+        z-index: 3;
+        left: 23px;
+        right: 23px;
+        bottom: 34px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 15px;
+        color: #fff;
+      }
+      .showcase-copy {
+        transition: opacity 0.25s, transform 0.25s;
+      }
+      .showcase-copy.is-changing {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      .stage-label {
+        color: #9de6ff;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+      .showcase-copy h2 {
+        margin: 6px 0 0;
+        font: 600 clamp(19px, 2.1vw, 25px) / 1.2 var(--display);
+        letter-spacing: -0.04em;
+      }
+
+      .showcase-controls {
+        display: flex;
+        flex: none;
+        gap: 7px;
+      }
+      .slide-control {
+        display: grid;
+        place-items: center;
+        width: 35px;
+        height: 35px;
+        border: 1px solid #ffffff7d;
+        border-radius: 50%;
+        background: #ffffff18;
+        color: #fff;
+        font-size: 17px;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      }
+      .slide-control:hover {
+        background: var(--blue);
+        border-color: var(--blue);
+        transform: translateY(-2px);
+      }
+
+      /* Progress bars: the .active one fills over 5.2s (same as the autoplay delay) */
+      .slide-progress {
+        position: absolute;
+        z-index: 4;
+        left: 23px;
+        right: 23px;
+        bottom: 17px;
+        display: flex;
+        gap: 6px;
+      }
+      .progress-dot {
+        flex: 1;
+        height: 3px;
+        padding: 0;
+        border: 0;
+        border-radius: 9px;
+        background: #ffffff72;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .progress-dot.active {
+        background: #ffffff61;
+      }
+      .progress-dot span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: #fff;
+      }
+      .progress-dot.active span {
+        width: 100%;
+        transition: width 5.2s linear;
+      }
+
+      @media (max-width: 640px) {
+        .showcase-top { top: 15px; left: 17px; right: 17px; }
+        .showcase-bottom { left: 17px; right: 17px; bottom: 32px; }
+        .showcase-copy h2 { font-size: 19px; }
+        .slide-control { width: 32px; height: 32px; }
+        .slide-progress { left: 17px; right: 17px; bottom: 15px; }
+      }
+
+      /* ---------- 6. Projects ---------- */
+      .projects-section {
+        padding: 102px 0 104px;
+        background: linear-gradient(180deg, #f8fafc 0%, #fff 16%, #fff 100%);
+      }
+      .projects-section .section-heading {
+        max-width: 740px;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        gap: 18px;
+      }
+      @media (max-width: 960px) {
+        .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 640px) {
+        .projects-section { padding: 73px 0 75px; }
+        .project-grid { grid-template-columns: 1fr; gap: 13px; }
+      }
+
+      .project-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 8px 28px #0f172a08;
+        transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+      }
+      .project-card:hover,
+      .project-card:focus-within {
+        transform: translateY(-4px);
+        border-color: #b9d1fb;
+        box-shadow: 0 20px 46px #0052ff14;
+      }
+
+      /* The whole card is one button that opens the project dialog */
+      .project-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .project-trigger:focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: -4px;
+        border-radius: 18px;
+      }
+
+      .project-art {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 178px;
+        overflow: hidden;
+        background: #f2f7fb;
+      }
+      .project-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .project-card:hover .project-art img {
+        transform: scale(1.035);
+      }
+      /* Fallback colors behind each image */
+      .art-skillora { background: linear-gradient(140deg, #e9fbf7, #f3efff); }
+      .art-motogp   { background: #0b1020; }
+      .art-motodb   { background: #fcfaf5; }
+      .art-opengov  { background: #0f5ca7; }
+      .art-postal   { background: #101b32; }
+      .art-cosmic   { background: #0b1020; }
+      .art-postal img {
+        object-fit: contain;
+        padding: 0 9px;
+      }
+
+      .project-kind {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        padding: 6px 9px;
+        border: 1px solid #ffffff75;
+        border-radius: 999px;
+        background: #0b122aab;
+        color: #fff;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        backdrop-filter: blur(8px);
+      }
+
+      .project-summary {
+        display: block;
+        padding: 18px 19px 17px;
+      }
+      .project-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .project-name {
+        color: var(--ink);
+        font: 700 19px / 1.2 var(--display);
+        letter-spacing: -0.035em;
+      }
+      /* "+" icon built from two bars */
+      .project-expand-icon {
+        position: relative;
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border: 1px solid #dce7f6;
+        border-radius: 50%;
+        background: #f8fbff;
+      }
+      .project-expand-icon::before,
+      .project-expand-icon::after {
+        content: "";
+        position: absolute;
+        left: 9px;
+        top: 13px;
+        width: 10px;
+        height: 2px;
+        border-radius: 3px;
+        background: var(--blue);
+      }
+      .project-expand-icon::after {
+        transform: rotate(90deg);
+      }
+      .project-short {
+        display: block;
+        min-height: 40px;
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .project-prompt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 12px;
+        padding-top: 11px;
+        border-top: 1px solid #edf1f6;
+        color: var(--blue);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      @media (max-width: 640px) {
+        .project-art { height: 195px; }
+        .project-name { font-size: 18px; }
+      }
+
+      /* ---------- 7. Purpose (vision / mission) ---------- */
+      .purpose-section {
+        padding: 100px 0;
+        background: #f5f8fc;
+      }
+      .purpose-layout {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 70px;
+      }
+      .purpose-intro h2 {
+        margin: 18px 0;
+        font: 700 clamp(36px, 4.6vw, 54px) / 1.09 var(--display);
+        letter-spacing: -0.06em;
+      }
+      .purpose-intro h2 span {
+        color: var(--muted);
+      }
+      .purpose-intro p {
+        max-width: 370px;
+        margin: 1em 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .purpose-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .purpose-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 253px;
+        padding: 25px;
+        border: 1px solid #dce6f6;
+        border-radius: 20px;
+        background: #fff;
+      }
+      .vision-card  { background: linear-gradient(145deg, #fff 40%, #edf5ff); }
+      .mission-card { background: linear-gradient(145deg, #fff 35%, #f4efff); }
+
+      .purpose-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .purpose-label i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 0 4px #00b4ff18;
+      }
+      .mission-card .purpose-label i {
+        background: var(--violet);
+        box-shadow: 0 0 0 4px #7b2cbf18;
+      }
+      .purpose-card h3 {
+        position: relative;
+        z-index: 1;
+        margin: 29px 0 10px;
+        font: 700 21px / 1.2 var(--display);
+        letter-spacing: -0.035em;
+      }
+      .purpose-card p {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .purpose-index {
+        position: absolute;
+        right: 18px;
+        bottom: 16px;
+        color: #94a3b8;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+      }
+      @media (max-width: 850px) {
+        .purpose-layout { grid-template-columns: 1fr; gap: 28px; }
+      }
+      @media (max-width: 640px) {
+        .purpose-section { padding: 72px 0; }
+        .purpose-cards { grid-template-columns: 1fr; }
+        .purpose-card { min-height: 220px; }
+      }
+
+      /* ---------- 8. Approach + call-to-action card ---------- */
+      .approach-section {
+        padding: 105px 0 103px;
+        background: #fff;
+      }
+      .approach-heading {
+        max-width: 680px;
+      }
+      .approach-heading h2 {
+        margin: 14px 0;
+        font: 700 clamp(38px, 5vw, 58px) / 1.08 var(--display);
+        letter-spacing: -0.06em;
+      }
+
+      .path-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 46px;
+      }
+      /* thin line running behind the four step badges */
+      .path-grid::before {
+        content: "";
+        position: absolute;
+        top: 21px;
+        left: 7%;
+        right: 7%;
+        height: 1px;
+        background: linear-gradient(90deg, #0052ff30, #00b4ff99, #7b2cbf30);
+      }
+      .path-step {
+        position: relative;
+        padding: 0 19px 19px 0;
+      }
+      .path-top {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 44px;
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid #cfe0ff;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 4px 12px #0052ff0d;
+        color: var(--blue);
+      }
+      .path-top b {
+        font-size: 11px;
+      }
+      .path-step h3 {
+        margin: 24px 0 7px;
+        font: 700 19px / 1.2 var(--display);
+        letter-spacing: -0.03em;
+      }
+      .path-step p {
+        max-width: 240px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      @media (max-width: 850px) {
+        .path-grid { gap: 8px; }
+        .path-step { padding-right: 10px; }
+      }
+      @media (max-width: 640px) {
+        .approach-section { padding: 72px 0 70px; }
+        .path-grid { grid-template-columns: 1fr 1fr; row-gap: 27px; }
+        .path-grid::before { display: none; }
+        .path-step { padding: 0 8px 0 0; }
+        .path-step h3 { margin-top: 15px; }
+      }
+
+      /* Dark "Have a good idea?" card */
+      .cta-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        overflow: hidden;
+        margin: 51.2px 0 25px;
+        padding: 31px 36px;
+        border: 1px solid #4c5d7c;
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse at 88% 10%, #0052ff4a, transparent 42%),
+          linear-gradient(110deg, #121b2b, #111a2c 55%, #18142a);
+      }
+      /* decorative rings */
+      .cta-card::after {
+        content: "";
+        position: absolute;
+        right: 25%;
+        top: -95px;
+        width: 260px;
+        height: 260px;
+        border: 1px solid #00b4ff22;
+        border-radius: 50%;
+        box-shadow: 0 0 0 24px #00b4ff08, 0 0 0 52px #7b2cbf08;
+        pointer-events: none;
+      }
+      .cta-copy {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-kicker {
+        color: #72d9ff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+      }
+      .cta-card h2 {
+        margin: 9px 0 5px;
+        color: #fff;
+        font: 700 clamp(25px, 3vw, 36px) / 1.12 var(--display);
+        letter-spacing: -0.045em;
+      }
+      .cta-card p {
+        margin: 0;
+        color: #aebbd0;
+        line-height: 1.5;
+      }
+      .cta-button {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 18px;
+        border: 1px solid #5caaff;
+        border-radius: 999px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        transition: background 0.2s, transform 0.2s;
+      }
+      .cta-button:hover {
+        background: #00a7ee;
+        transform: translateY(-2px);
+      }
+      @media (max-width: 850px) {
+        .cta-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+          padding: 25px clamp(18px, 4vw, 30px);
+        }
+      }
+      @media (max-width: 640px) {
+        .cta-card::after { right: -35%; top: -80px; }
+        .cta-button { font-size: 13px; }
+      }
+
+      /* ---------- 9. Dialogs (project + contact) ---------- */
+      .site-dialog {
+        width: min(780px, calc(100vw - 28px));
+        max-width: none;
+        height: auto;
+        max-height: min(88vh, 820px);
+        margin: auto;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none; /* hide scrollbar, keep scrolling */
+        -ms-overflow-style: none;
+        border: 1px solid #ffffffa3;
+        border-radius: 24px;
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 35px 110px #08132650;
+      }
+      .site-dialog::-webkit-scrollbar { display: none; }
+      .project-dialog { width: min(840px, calc(100vw - 28px)); }
+      .contact-dialog { width: min(820px, calc(100vw - 28px)); }
+
+      /* Dimmed + blurred page behind the dialog */
+      .site-dialog::backdrop {
+        background: rgba(5, 13, 29, 0.58);
+        backdrop-filter: blur(9px) saturate(0.78);
+      }
+      .site-dialog.is-closing::backdrop {
+        background-color: transparent;
+        backdrop-filter: blur(0);
+        transition: background-color 0.18s ease, backdrop-filter 0.18s ease;
+      }
+
+      .dialog-panel {
+        position: relative;
+        min-width: 0;
+      }
+      .site-dialog[open] .dialog-panel {
+        animation: dialog-enter 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .site-dialog.is-closing .dialog-panel {
+        animation: dialog-exit 0.18s ease both;
+      }
+      @keyframes dialog-enter {
+        from { opacity: 0; transform: translateY(14px) scale(0.975); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes dialog-exit {
+        to { opacity: 0; transform: translateY(8px) scale(0.985); }
+      }
+
+      .dialog-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 4;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #ffffff9c;
+        border-radius: 50%;
+        background: #fffe;
+        box-shadow: 0 5px 18px #07132620;
+        color: #27364a;
+        font-size: 25px;
+        line-height: 1;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.2s;
+      }
+      .dialog-close:hover {
+        transform: rotate(90deg);
+        background: #eff6ff;
+      }
+      .dialog-close:focus-visible,
+      .contact-option:focus-visible,
+      .composer-submit:focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 3px;
+      }
+
+      .dialog-eyebrow {
+        margin: 0 0 9px;
+        color: var(--blue);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .project-dialog-copy h2,
+      .contact-dialog-intro h2 {
+        margin: 0;
+        color: var(--ink);
+        font: 700 clamp(29px, 4.6vw, 42px) / 1.1 var(--display);
+        letter-spacing: -0.055em;
+      }
+
+      /* -- Project dialog -- */
+      .project-dialog-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: clamp(210px, 32vh, 300px);
+        overflow: hidden;
+        background: #eff4fb;
+      }
+      .project-dialog-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .project-dialog-copy {
+        padding: 27px clamp(22px, 4.5vw, 45px) 34px;
+      }
+      .project-dialog-summary {
+        max-width: 670px;
+        margin: 12px 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .project-dialog-more {
+        padding-top: 17px;
+        border-top: 1px solid #e7edf5;
+      }
+      .project-dialog-more p {
+        margin: 0 0 16px;
+        color: #475569;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin: 0 0 17px;
+      }
+      .project-tags span {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #526174;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .project-visit {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .project-visit b {
+        transition: transform 0.2s;
+      }
+      .project-visit:hover b {
+        transform: translate(2px, -2px);
+      }
+
+      /* -- Contact dialog -- */
+      .contact-dialog-panel {
+        padding: 36px clamp(22px, 4vw, 40px) 35px;
+      }
+      .contact-dialog-intro {
+        max-width: 640px;
+        padding-right: 42px;
+      }
+      .contact-dialog-intro > p:last-child {
+        margin: 11px 0 23px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .contact-dialog-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 18px;
+      }
+      /* the script adds this class when the message form is opened */
+      .contact-dialog-layout.has-composer {
+        grid-template-columns: minmax(215px, 0.78fr) minmax(0, 1.22fr);
+      }
+      .contact-options {
+        display: grid;
+        gap: 9px;
+      }
+      .contact-option {
+        display: grid;
+        grid-template-columns: 38px 1fr 18px;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #e2eaf4;
+        border-radius: 14px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      }
+      .contact-option:hover {
+        transform: translateY(-2px);
+        border-color: #b8d1ff;
+        background: #f9fbff;
+      }
+      .contact-option-icon {
+        display: grid;
+        place-items: center;
+        width: 35px;
+        height: 35px;
+        border-radius: 11px;
+        background: #eff6ff;
+        color: var(--blue);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .contact-option:nth-child(2) .contact-option-icon {
+        background: #f4efff;
+        color: var(--violet);
+      }
+      .contact-option strong,
+      .contact-option small {
+        display: block;
+      }
+      .contact-option strong {
+        font: 700 12px / 1.35 var(--display);
+      }
+      .contact-option small {
+        margin-top: 3px;
+        color: #718096;
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      .contact-option > b {
+        color: var(--blue);
+        font-size: 15px;
+      }
+      .contact-disclaimer {
+        margin: 2px 2px 0;
+        color: #7b8798;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .message-composer {
+        display: grid;
+        gap: 8px;
+        padding: 17px;
+        border: 1px solid #e2eaf4;
+        border-radius: 17px;
+        background: #f8fbff;
+      }
+      /* NOTE: the rule above overrides the HTML "hidden" attribute, so the form
+         is always visible (this matches your original page). To make it appear
+         only after clicking "Send a message", uncomment the next rule:
+      .message-composer[hidden] { display: none; }
+      */
+      .composer-heading {
+        display: grid;
+        gap: 3px;
+        margin-bottom: 4px;
+      }
+      .composer-heading strong {
+        font: 700 14px var(--display);
+      }
+      .composer-heading span {
+        color: #718096;
+        font-size: 10px;
+      }
+      .message-composer label {
+        margin-top: 3px;
+        color: #334155;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .message-composer label span {
+        color: #94a3b8;
+        font-weight: 500;
+      }
+      .message-composer input,
+      .message-composer textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 11px;
+        border: 1px solid #dbe4ef;
+        border-radius: 10px;
+        background: #fff;
+        color: #1e293b;
+        font: 12px / 1.5 var(--sans);
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .message-composer textarea {
+        min-height: 128px;
+        resize: vertical;
+      }
+      .message-composer input:focus,
+      .message-composer textarea:focus {
+        border-color: #00a7ef;
+        box-shadow: 0 0 0 3px #00b4ff20;
+      }
+      .composer-submit {
+        justify-self: start;
+        margin-top: 5px;
+        border-radius: 12px;
+      }
+      .composer-note {
+        margin: 0;
+        color: #718096;
+        font-size: 9px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 680px) {
+        .site-dialog { max-height: calc(100dvh - 20px); border-radius: 20px; }
+        .dialog-close { top: 10px; right: 10px; width: 36px; height: 36px; }
+        .project-dialog-art { height: 220px; }
+        .project-dialog-copy { padding: 22px 20px 27px; }
+        .contact-dialog-panel { padding: 28px 19px 23px; }
+        .contact-dialog-intro { padding-right: 35px; }
+        .contact-dialog-layout.has-composer { grid-template-columns: 1fr; }
+        .contact-option { padding: 11px; }
+      }
+      @media (max-width: 640px) {
+        .site-dialog { width: calc(100vw - 20px); }
+      }
+
+      /* ---------- 10. Footer ---------- */
+      .footer {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 60px 0 25px;
+        background: var(--midnight);
+        color: #f8fafc;
+        font-size: 13px;
+      }
+      .footer > .wrap {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Network background behind the footer */
+      #footer-network {
+        background: var(--midnight);
+      }
+      #footer-network .vanta-canvas {
+        opacity: 0.38;
+      }
+      #footer-network::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse at 82% 18%, rgba(0, 180, 255, 0.09), transparent 42%),
+          linear-gradient(
+            135deg,
+            rgba(11, 15, 25, 0.24),
+            rgba(11, 15, 25, 0.08) 48%,
+            rgba(20, 11, 34, 0.28)
+          );
+      }
+
+      /* Row of service links */
+      .footer-service-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 0 30px;
+        padding: 0 0 24px;
+        border-bottom: 1px solid #ffffff22;
+        font-size: 14px;
+      }
+      .footer-service-strip a {
+        color: #b8c7dc;
+        font-size: 19px;
+        transition: color 0.2s;
+      }
+      .footer-service-strip a:hover {
+        color: #55d2ff;
+      }
+      .footer-service-strip i {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #55708f;
+      }
+      @media (max-width: 640px) {
+        .footer-service-strip {
+          justify-content: flex-start;
+          gap: 10px 12px;
+          margin-bottom: 24px;
+          padding-bottom: 21px;
+        }
+        .footer-service-strip i { display: none; }
+        .footer-service-strip a {
+          padding: 6px 9px;
+          border: 1px solid #ffffff20;
+          border-radius: 999px;
+          font-size: 11px;
+        }
+      }
+
+      /* Brand | Explore | Say hello | Ideas in motion */
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding-bottom: 50px;
+      }
+      .footer-brand {
+        max-width: 340px;
+      }
+      .footer-brand .brand {
+        margin-bottom: 15px;
+      }
+      .footer-brand .brand-image {
+        width: min(182px, 42vw);
+        max-height: 40px;
+      }
+      .footer-brand p {
+        max-width: 280px;
+        margin: 1em 0;
+        color: #94a3b8;
+        font-size: 15.6px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 72px;
+        width: 100%;
+      }
+      .footer-col h4 {
+        margin: 0 0 15px;
+        color: #7f8ea3;
+        font-size: 15.6px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .footer-col a {
+        display: block;
+        margin: 8px 0;
+        color: #e2e8f0;
+        font-size: 15.6px;
+      }
+      .footer-col a:hover,
+      .socials a:hover {
+        color: var(--cyan);
+      }
+
+      /* Desktop: four balanced columns */
+      @media (min-width: 851px) {
+        .footer-top {
+          display: grid;
+          grid-template-columns:
+            minmax(250px, 1.15fr) minmax(120px, 0.55fr)
+            minmax(120px, 0.55fr) minmax(220px, 0.9fr);
+          gap: clamp(28px, 4vw, 68px);
+        }
+        .footer-brand .brand-image { width: min(190px, 28vw); max-height: 44px; }
+        .footer-links { display: contents; } /* Explore + Say hello become grid columns */
+        .footer-motion { width: 100%; margin-left: 0; }
+      }
+
+      /* Animated "Ideas in motion" panel */
+      .footer-motion {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 3px;
+        width: 252px;
+        min-width: 0;
+        height: 156px;
+        margin-left: auto;
+        align-self: center;
+        padding: 10px 16px;
+        border: 1px solid #253e6970;
+        border-radius: 18px;
+        background: #081324;
+        box-shadow: 0 14px 36px #02061755;
+        color: #cbd5e1;
+        font: 600 11px var(--display);
+        letter-spacing: 0.04em;
+      }
+      /* slowly rotating colored glow */
+      .footer-motion::before {
+        content: "";
+        position: absolute;
+        inset: -70%;
+        z-index: -2;
+        background: conic-gradient(
+          from 210deg at 60% 45%,
+          transparent 0 19%,
+          #00b4ff80 29%,
+          #7b2cbf8f 39%,
+          transparent 51% 68%,
+          #0052ff85 80%,
+          transparent 91%
+        );
+        filter: blur(26px);
+        animation: footer-current 15s linear infinite;
+      }
+      /* sparkle dots, sheen and faint grid lines */
+      .footer-motion::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.9;
+        background:
+          radial-gradient(circle at 16% 24%, #e0f2feaa 0 1px, transparent 2px),
+          radial-gradient(circle at 80% 72%, #00b4ff 0 1px, transparent 2px),
+          radial-gradient(circle at 62% 20%, #a78bfa 0 1px, transparent 2px),
+          linear-gradient(135deg, transparent 35%, #ffffff08 50%, transparent 65%),
+          repeating-linear-gradient(0deg, transparent 0 15px, #93c5fd0a 16px, transparent 17px 30px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 220% 220%, 100% 100%;
+        animation: footer-grid 11s linear infinite;
+      }
+      .footer-motion svg,
+      .footer-motion > span {
+        position: relative;
+        z-index: 1;
+      }
+      .footer-motion svg {
+        width: 190px;
+        height: 104px;
+        overflow: visible;
+      }
+      .footer-motion > span {
+        color: #e2e8f0;
+        font-size: 13.2px;
+      }
+      .motion-period {
+        color: var(--cyan);
+      }
+
+      .motion-path {
+        fill: none;
+        stroke-width: 1.5;
+        stroke-dasharray: 5 6;
+        animation: path-drift 8s linear infinite;
+      }
+      .path-one { stroke: #00b4ffb0; }
+      .path-two {
+        stroke: #9e65d2a8;
+        animation-duration: 11s;
+        animation-direction: reverse;
+      }
+      .motion-node {
+        fill: var(--midnight);
+        stroke-width: 2;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: node-breathe 2.6s ease-in-out infinite;
+      }
+      .node-one   { stroke: var(--cyan); }
+      .node-two   { stroke: var(--violet); animation-delay: 0.6s; }
+      .node-three { stroke: #6abfff; animation-delay: 1.1s; }
+
+      @keyframes footer-current {
+        to { transform: rotate(-360deg); }
+      }
+      @keyframes footer-grid {
+        to { background-position: 0 0, 0 0, 0 0, -220% 0, 0 0; }
+      }
+      @keyframes path-drift {
+        to { stroke-dashoffset: -88; }
+      }
+      @keyframes node-breathe {
+        0%, 100% { transform: scale(0.85); filter: drop-shadow(0 0 0 transparent); }
+        50%      { transform: scale(1.22); filter: drop-shadow(0 0 5px #00b4ff99); }
+      }
+
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 19px;
+        border-top: 1px solid #253044;
+        color: #94a3b8;
+        font-size: 15.6px;
+      }
+      .socials {
+        display: flex;
+        gap: 18px;
+      }
+      .socials a {
+        color: #d8e1ef;
+        font-size: 18.72px;
+      }
+
+      @media (max-width: 640px) {
+        .footer-top {
+          flex-direction: column;
+          align-items: flex-start;
+          padding-bottom: 35px;
+        }
+        .footer-links {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px 18px;
+        }
+        .footer-motion {
+          align-self: flex-end;
+          width: 225px;
+          height: 145px;
+          margin: 0 0 0 auto;
+          padding: 8px 12px;
+        }
+        .footer-motion svg { width: 175px; height: 92px; }
+        .footer-bottom { flex-direction: column; align-items: flex-start; gap: 15px; }
+      }
+      @media (max-width: 460px) {
+        .footer-brand .brand-image { width: min(164px, 44vw); max-height: 36px; }
+        .footer-links { gap: 22px 14px; }
+      }
+      @media (max-width: 360px) {
+        .footer-brand .brand-image { width: min(148px, 45vw); }
+      }
+
+      /* ---------- 11. Reduced motion ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        #hero-network .vanta-canvas {
+          display: none !important;
+        }
+        /* freeze the footer animation completely */
+        .footer-motion::before,
+        .footer-motion::after,
+        .footer-motion svg * {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="nav-wrap">
+      <nav class="navbar wrap" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Ektazept home">
+          <img class="brand-image" src="img/logo.png" alt="Ektazept logo" />
+        </a>
+
+        <button
+          class="menu-toggle"
+          aria-controls="navLinks"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="about.html">About</a>
+
+          <div class="nav-dropdown">
+            <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+              Services <span class="chevron">▾</span>
+            </button>
+            <div class="dropdown-menu service-menu">
+              <a href="services.html#it-support">IT Support &amp; Infrastructure Management<span>Reliable systems and day-to-day support</span></a>
+              <a href="services.html#network">Network, Security &amp; Connectivity<span>Secure, connected operations</span></a>
+              <a href="services.html#cloud">Cloud Solutions &amp; Management<span>Cloud setup, migration and care</span></a>
+              <a href="services.html#web-design">Web Design &amp; Development<span>Responsive sites and digital experiences</span></a>
+              <a href="services.html#custom-software">Custom Software Development<span>Purpose-built tools and integrations</span></a>
+              <a href="services.html#saas">SaaS Product Development<span>From product idea to launch</span></a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+              Products <span class="chevron">▾</span>
+            </button>
+            <div class="dropdown-menu product-menu">
+              <a href="https://github.com/DasinduDilvan/Skillora" target="_blank" rel="noreferrer">Skillora <span>Freelance marketplace</span></a>
+              <a href="https://motogpprm.vercel.app/" target="_blank" rel="noreferrer">MotoGP PRM <span>Motorsport companion</span></a>
+              <a href="https://github.com/vishwapramuditha/moto-db" target="_blank" rel="noreferrer">MotoDB <span>Motorsport data</span></a>
+              <a href="https://github.com/vishwapramuditha/open-gov" target="_blank" rel="noreferrer">OpenGov Sri Lanka <span>Civic data project</span></a>
+              <a href="https://www.npmjs.com/package/sri-lanka-postal-codes" target="_blank" rel="noreferrer">Sri Lanka Postal Codes <span>Developer package</span></a>
+              <a href="https://github.com/vishwapramuditha/cosmic-explorer" target="_blank" rel="noreferrer">Cosmic Explorer <span>NASA-powered web app</span></a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+              Packages <span class="chevron">▾</span>
+            </button>
+            <div class="dropdown-menu packages-menu">
+              <a href="packages.html#launchfolio">Launchfolio <span>Startup launch</span></a>
+              <a href="packages.html#solosell">SoloSell <span>Solo business</span></a>
+              <a href="packages.html#storefront-pro">Storefront Pro <span>Commerce</span></a>
+              <a href="packages.html#enterprise-nexus">Enterprise Nexus <span>Enterprise</span></a>
+            </div>
+          </div>
+
+          <button
+            class="nav-contact"
+            type="button"
+            aria-controls="contactDialog"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+          >
+            Contact us
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="home">
+        <div id="hero-network"></div>
+
+        <div class="wrap hero-grid">
+          <!-- Left: text -->
+          <div class="reveal">
+            <div class="eyebrow">Your idea, our shared journey</div>
+
+            <h1 class="hero-title">
+              We <span class="hero-verb" id="heroVerb">discover</span><br />your big idea.
+            </h1>
+
+            <p class="hero-copy">
+              From the first conversation to the next stage of growth, we partner
+              with you to shape bold ideas into digital products people love.
+            </p>
+
+            <div class="hero-capabilities" aria-label="Simple ways we can help your business">
+              <div class="capabilities-heading">
+                <span>How we can help</span>
+                <span class="capabilities-note">Good ideas. Clear next steps.</span>
+              </div>
+              <div class="capabilities-items">
+                <a class="capability-item" href="services.html#cloud">
+                  <span class="capability-icon" aria-hidden="true">01</span>
+                  <span>
+                    <strong>Move to Digital Strategy</strong>
+                    <small>Plan simple next steps for growing your business online.</small>
+                  </span>
+                  <b class="capability-arrow" aria-hidden="true">↗</b>
+                </a>
+                <a class="capability-item" href="services.html#it-support">
+                  <span class="capability-icon" aria-hidden="true">02</span>
+                  <span>
+                    <strong>Make Everyday Work Easier</strong>
+                    <small>Choose tools that save time and help you serve customers.</small>
+                  </span>
+                  <b class="capability-arrow" aria-hidden="true">↗</b>
+                </a>
+                <a class="capability-item" href="services.html#web-design">
+                  <span class="capability-icon" aria-hidden="true">03</span>
+                  <span>
+                    <strong>Reach More Customers</strong>
+                    <small>Get a website or app that helps people find your business.</small>
+                  </span>
+                  <b class="capability-arrow" aria-hidden="true">↗</b>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: slideshow -->
+          <div
+            class="hero-showcase reveal"
+            id="heroShowcase"
+            aria-label="How we work together: discussion, analysis, development, deployment, and growth"
+          >
+            <div class="slides" aria-live="off">
+              <figure class="slide is-active" data-step="01" data-label="Discover" data-title="Start with a conversation">
+                <img src="img/01.jpeg" alt="A small startup team discussing ideas around a table" fetchpriority="high" />
+              </figure>
+              <figure class="slide" data-step="02" data-label="Analyze" data-title="Find the signal in the detail">
+                <img src="img/02.jpeg" alt="A product team reviewing research and insights" loading="lazy" />
+              </figure>
+              <figure class="slide" data-step="03" data-label="Develop" data-title="Make the idea real">
+                <img src="img/03.jpeg" alt="A designer and engineer building a digital product" loading="lazy" />
+              </figure>
+              <figure class="slide" data-step="04" data-label="Deploy" data-title="Bring it into the world">
+                <img src="img/04.jpeg" alt="A team celebrating a product launch" loading="lazy" />
+              </figure>
+              <figure class="slide" data-step="05" data-label="Grow" data-title="Keep growing, together">
+                <img src="img/05.jpeg" alt="Founders and partners discussing the next stage of growth" loading="lazy" />
+              </figure>
+            </div>
+
+            <div class="showcase-shade"></div>
+
+            <div class="showcase-top">
+              <span class="live-dot"></span>
+              <span>From idea to impact</span>
+              <span class="showcase-count"><span id="slideCurrent">01</span> / 05</span>
+            </div>
+
+            <div class="showcase-bottom">
+              <div class="showcase-copy">
+                <span class="stage-label" id="stageLabel">01 - DISCOVER</span>
+                <h2 id="slideTitle">Start with a conversation</h2>
+              </div>
+              <div class="showcase-controls">
+                <button class="slide-control prev" type="button" aria-label="Previous slide">←</button>
+                <button class="slide-control next" type="button" aria-label="Next slide">→</button>
+              </div>
+            </div>
+
+            <div class="slide-progress" aria-label="Choose a slideshow image">
+              <button class="progress-dot active" data-index="0" type="button" aria-label="Show discussion slide" aria-pressed="true"><span></span></button>
+              <button class="progress-dot" data-index="1" type="button" aria-label="Show analysis slide" aria-pressed="false"><span></span></button>
+              <button class="progress-dot" data-index="2" type="button" aria-label="Show development slide" aria-pressed="false"><span></span></button>
+              <button class="progress-dot" data-index="3" type="button" aria-label="Show deployment slide" aria-pressed="false"><span></span></button>
+              <button class="progress-dot" data-index="4" type="button" aria-label="Show growth slide" aria-pressed="false"><span></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section class="projects-section" id="work">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Selected work</div>
+            <h2>Projects built to make things work better.</h2>
+            <p>
+              A selection of products and digital projects across marketplaces,
+              motorsport, public data, and exploration. Select a card to see more.
+            </p>
+          </div>
+
+          <!--
+            Each card = a button (what you see) + a hidden .project-details block
+            (copied into the popup when the card is clicked).
+            Replace img/01.jpeg with a real screenshot for each project.
+          -->
+          <div class="project-grid">
+            <article class="project-card reveal">
+              <button class="project-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectDialog">
+                <span class="project-art art-skillora">
+                  <img src="img/01.jpeg" alt="Illustrative freelance marketplace interface artwork, not an official logo" decoding="async" loading="lazy" />
+                  <span class="project-kind">MARKETPLACE</span>
+                </span>
+                <span class="project-summary">
+                  <span class="project-title-row">
+                    <span class="project-name">Skillora</span>
+                    <span class="project-expand-icon" aria-hidden="true"></span>
+                  </span>
+                  <span class="project-short">A freelance marketplace for creative and technical projects.</span>
+                  <span class="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+              <div class="project-details" hidden>
+                <p>Skillora connects clients and freelancers for design, video, and IT work, with project posting, applications, payments, and reviews.</p>
+                <div class="project-tags">
+                  <span>Project posting</span><span>Freelancer applications</span><span>Payments &amp; reviews</span>
+                </div>
+                <a class="project-visit" href="https://github.com/DasinduDilvan/Skillora" target="_blank" rel="noopener noreferrer">View project <b>↗</b></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <button class="project-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectDialog">
+                <span class="project-art art-motogp">
+                  <img src="img/01.jpeg" alt="Illustrative motorsport schedule and race telemetry artwork, not an official logo" decoding="async" loading="lazy" />
+                  <span class="project-kind">MOTORSPORT</span>
+                </span>
+                <span class="project-summary">
+                  <span class="project-title-row">
+                    <span class="project-name">MotoGP PRM</span>
+                    <span class="project-expand-icon" aria-hidden="true"></span>
+                  </span>
+                  <span class="project-short">Motorsport updates for the racing community.</span>
+                  <span class="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+              <div class="project-details" hidden>
+                <p>A Discord motorsport bot covering MotoGP, F1, and F3 schedules, standings, weather, and breaking news.</p>
+                <div class="project-tags">
+                  <span>Race schedules</span><span>Standings</span><span>Weather &amp; news</span>
+                </div>
+                <a class="project-visit" href="https://motogpprm.vercel.app/" target="_blank" rel="noopener noreferrer">Visit project <b>↗</b></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <button class="project-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectDialog">
+                <span class="project-art art-motodb">
+                  <img src="img/01.jpeg" alt="Official MotoDB motorsport car banner" decoding="async" loading="lazy" />
+                  <span class="project-kind">OPEN DATA</span>
+                </span>
+                <span class="project-summary">
+                  <span class="project-title-row">
+                    <span class="project-name">MotoDB</span>
+                    <span class="project-expand-icon" aria-hidden="true"></span>
+                  </span>
+                  <span class="project-short">An open, developer-friendly motorsport database.</span>
+                  <span class="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+              <div class="project-details" hidden>
+                <p>Browse motorsport schedules, race results, driver profiles, and track metadata through a project designed for developers.</p>
+                <div class="project-tags">
+                  <span>Schedules</span><span>Results</span><span>Drivers &amp; circuits</span>
+                </div>
+                <a class="project-visit" href="https://github.com/vishwapramuditha/moto-db" target="_blank" rel="noopener noreferrer">View project <b>↗</b></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <button class="project-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectDialog">
+                <span class="project-art art-opengov">
+                  <img src="img/01.jpeg" alt="Official OpenGov Sri Lanka project banner showing Colombo" decoding="async" loading="lazy" />
+                  <span class="project-kind">CIVIC DATA</span>
+                </span>
+                <span class="project-summary">
+                  <span class="project-title-row">
+                    <span class="project-name">OpenGov Sri Lanka</span>
+                    <span class="project-expand-icon" aria-hidden="true"></span>
+                  </span>
+                  <span class="project-short">A citizen-facing government and economic transparency dashboard.</span>
+                  <span class="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+              <div class="project-details" hidden>
+                <p>Explore public economic information, government spending, development projects, and elected representatives in one transparency-focused experience.</p>
+                <div class="project-tags">
+                  <span>Public spending</span><span>Development projects</span><span>Representatives</span>
+                </div>
+                <a class="project-visit" href="https://github.com/vishwapramuditha/open-gov" target="_blank" rel="noopener noreferrer">View project <b>↗</b></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <button class="project-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectDialog">
+                <span class="project-art art-postal">
+                  <img src="img/01.jpeg" alt="Official Sri Lanka Postal Codes package banner" decoding="async" loading="lazy" />
+                  <span class="project-kind">DEVELOPER TOOL</span>
+                </span>
+                <span class="project-summary">
+                  <span class="project-title-row">
+                    <span class="project-name">Sri Lanka Postal Codes</span>
+                    <span class="project-expand-icon" aria-hidden="true"></span>
+                  </span>
+                  <span class="project-short">A lightweight package for searching Sri Lankan cities and postal codes.</span>
+                  <span class="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+              <div class="project-details" hidden>
+                <p>A zero-dependency, TypeScript-ready package with postal-code and city data in English, Sinhala, and Tamil.</p>
+                <div class="project-tags">
+                  <span>TypeScript-ready</span><span>Multilingual data</span><span>Zero dependencies</span>
+                </div>
+                <a class="project-visit" href="https://www.npmjs.com/package/sri-lanka-postal-codes" target="_blank" rel="noopener noreferrer">View package <b>↗</b></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <button class="project-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectDialog">
+                <span class="project-art art-cosmic">
+                  <img src="img/01.jpeg" alt="Illustrative space exploration interface artwork, not an official logo" decoding="async" loading="lazy" />
+                  <span class="project-kind">SPACE EXPLORATION</span>
+                </span>
+                <span class="project-summary">
+                  <span class="project-title-row">
+                    <span class="project-name">Cosmic Explorer</span>
+                    <span class="project-expand-icon" aria-hidden="true"></span>
+                  </span>
+                  <span class="project-short">An interactive astronomy experience powered by NASA data.</span>
+                  <span class="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+              <div class="project-details" hidden>
+                <p>Explore astronomy imagery, Mars rover photos, Earth views, NASA’s image library, and near-Earth objects in an interactive web experience.</p>
+                <div class="project-tags">
+                  <span>NASA imagery</span><span>Mars rover photos</span><span>Near-Earth objects</span>
+                </div>
+                <a class="project-visit" href="https://github.com/vishwapramuditha/cosmic-explorer" target="_blank" rel="noopener noreferrer">View project <b>↗</b></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PURPOSE ================= -->
+      <section class="purpose-section" id="purpose">
+        <div class="wrap purpose-layout">
+          <div class="purpose-intro reveal">
+            <div class="eyebrow">Why Ektazept</div>
+            <h2>Build with intention.<br /><span>Move forward with clarity.</span></h2>
+            <p>Good technology starts with understanding the people and purpose behind it.</p>
+          </div>
+
+          <div class="purpose-cards">
+            <article class="purpose-card vision-card reveal">
+              <span class="purpose-label"><i></i> Our vision</span>
+              <h3>A future where technology makes progress feel possible.</h3>
+              <p>We want useful digital experiences and dependable systems to be within reach for every ambitious team.</p>
+              <span class="purpose-index">01 / VISION</span>
+            </article>
+            <article class="purpose-card mission-card reveal">
+              <span class="purpose-label"><i></i> Our mission</span>
+              <h3>Turn ideas and everyday challenges into meaningful solutions.</h3>
+              <p>We listen first, work closely with our partners, and deliver practical technology that can grow with them.</p>
+              <span class="purpose-index">02 / MISSION</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= APPROACH + CTA ================= -->
+      <section class="approach-section" id="approach">
+        <div class="wrap">
+          <div class="section-heading approach-heading reveal">
+            <div class="eyebrow">A clear working path</div>
+            <h2>From first thought to what’s next.</h2>
+            <p>A collaborative process keeps the right questions, decisions, and people connected at every stage.</p>
+          </div>
+
+          <div class="path-grid">
+            <article class="path-step reveal">
+              <span class="path-top"><b>01</b></span>
+              <h3>Discover</h3>
+              <p>Understand your goals, users, constraints, and the real problem to solve.</p>
+            </article>
+            <article class="path-step reveal">
+              <span class="path-top"><b>02</b></span>
+              <h3>Plan &amp; design</h3>
+              <p>Agree on priorities and shape a practical plan before building.</p>
+            </article>
+            <article class="path-step reveal">
+              <span class="path-top"><b>03</b></span>
+              <h3>Build &amp; refine</h3>
+              <p>Develop in clear steps, sharing progress and improving with feedback.</p>
+            </article>
+            <article class="path-step reveal">
+              <span class="path-top"><b>04</b></span>
+              <h3>Launch &amp; grow</h3>
+              <p>Prepare for launch, support the handover, and keep improving over time.</p>
+            </article>
+          </div>
+
+          <div class="cta-card">
+            <div class="cta-copy">
+              <span class="cta-kicker">HAVE A GOOD IDEA?</span>
+              <h2>Let’s make the next step clear.</h2>
+              <p>From dependable IT to digital products, we can help you move forward.</p>
+            </div>
+            <a class="cta-button" href="contact.html">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= DIALOGS ================= -->
+    <!-- Project dialog: the script fills it from the clicked card -->
+    <dialog class="site-dialog project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+      <div class="dialog-panel">
+        <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+        <div class="project-dialog-art" id="projectDialogArt" aria-hidden="true"></div>
+        <div class="project-dialog-copy">
+          <p class="dialog-eyebrow">Selected project</p>
+          <h2 id="projectDialogTitle">Project details</h2>
+          <p class="project-dialog-summary" id="projectDialogSummary"></p>
+          <div class="project-dialog-more" id="projectDialogMore"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Contact dialog: opened by the "Contact us" button -->
+    <dialog class="site-dialog contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+      <div class="dialog-panel contact-dialog-panel">
+        <button class="dialog-close" type="button" aria-label="Close contact options">×</button>
+
+        <div class="contact-dialog-intro">
+          <p class="dialog-eyebrow">LET'S TALK</p>
+          <h2 id="contactDialogTitle">What can we help you make?</h2>
+          <p>Choose a contact option, or prepare a message you can edit before it leaves your device.</p>
+        </div>
+
+        <div class="contact-dialog-layout" id="contactDialogLayout">
+          <div class="contact-options" aria-label="Contact options">
+            <a class="contact-option" href="mailto:hello@ektazept.com">
+              <span class="contact-option-icon" aria-hidden="true">@</span>
+              <span><strong>Email us directly</strong><small>hello@ektazept.com</small></span>
+              <b aria-hidden="true">↗</b>
+            </a>
+            <button class="contact-option" id="showMessageComposer" type="button" aria-controls="contactComposer" aria-expanded="false">
+              <span class="contact-option-icon" aria-hidden="true">✎</span>
+              <span><strong>Send a message</strong><small>Start with an editable draft</small></span>
+              <b aria-hidden="true">→</b>
+            </button>
+            <a class="contact-option" href="contact.html">
+              <span class="contact-option-icon" aria-hidden="true">⌖</span>
+              <span><strong>Contact page</strong><small>See the full contact page</small></span>
+              <b aria-hidden="true">↗</b>
+            </a>
+            <p class="contact-disclaimer">
+              Your draft opens in your email app. This page does not send or store messages.
+            </p>
+          </div>
+
+          <form class="message-composer" id="contactComposer" hidden>
+            <div class="composer-heading">
+              <strong>Write to our team</strong>
+              <span>Every field below is editable.</span>
+            </div>
+
+            <label for="messageSubject">Subject</label>
+            <input id="messageSubject" name="subject" list="messageSubjects" value="Project enquiry" autocomplete="off" />
+            <datalist id="messageSubjects">
+              <option value="Project enquiry"></option>
+              <option value="Website design &amp; development"></option>
+              <option value="Custom software or SaaS product"></option>
+              <option value="IT support, cloud or security"></option>
+              <option value="Partnership or Packages"></option>
+            </datalist>
+
+            <label for="messageBody">Message</label>
+            <textarea id="messageBody" name="message" rows="6">
+Hi Ektazept team,
+I'd like to talk about [what you need].
+A little context: [your goals, questions, or timeline].
+Thanks,
+[Your name]</textarea>
+
+            <label for="messageEmail">Your email <span>(optional)</span></label>
+            <input id="messageEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+
+            <button class="button composer-submit" type="submit">
+              Open draft in email <span aria-hidden="true">→</span>
+            </button>
+            <p class="composer-note">Review and send the draft from your email app.</p>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div id="footer-network" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="footer-service-strip" aria-label="Featured services">
+          <a href="services.html#it-support">IT support</a><i></i>
+          <a href="services.html#network">Network &amp; security</a><i></i>
+          <a href="services.html#cloud">Cloud solutions</a><i></i>
+          <a href="services.html#web-design">Web development</a><i></i>
+          <a href="services.html#custom-software">Custom software</a><i></i>
+          <a href="services.html#saas">SaaS products</a>
+        </div>
+
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#home" aria-label="Ektazept home">
+              <img class="brand-image" src="img/logo-dark.png" alt="Ektazept logo" width="190" height="40" />
+            </a>
+            <p>Independent by nature. Intentional by design. Here to make what’s next matter.</p>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-col">
+              <h4>Explore</h4>
+              <a href="products.html">Products</a>
+              <a href="services.html">Services</a>
+              <a href="about.html">About us</a>
+              <a href="packages.html">Packages</a>
+            </div>
+            <div class="footer-col">
+              <h4>Say hello</h4>
+              <a href="mailto:hello@ektazept.com">Email us</a>
+              <a href="contact.html">Contact us ↗</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+            </div>
+          </div>
+
+          <div class="footer-motion" aria-label="Ideas in motion">
+            <svg role="presentation" viewBox="80 0 120 100">
+              <path class="motion-path path-one" d="M8 48 C37 88 34 27 70 27 S105 88 137 88 159 43 183 43"></path>
+              <path class="motion-path path-two" d="M8 101 C42 101 46 54 76 54 S112 102 143 102 163 70 183 70"></path>
+              <circle class="motion-node node-one" cx="70" cy="27" r="4"></circle>
+              <circle class="motion-node node-two" cx="137" cy="88" r="4"></circle>
+              <circle class="motion-node node-three" cx="76" cy="54" r="3"></circle>
+            </svg>
+            <span>Ideas in motion<span class="motion-period">.</span></span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Ektazept. Made with intention.</span>
+          <div class="socials">
+            <a href="privacy.html">Privacy</a>
+            <a href="#home">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Libraries for the animated network backgrounds -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+
+    <script>
+      /* =====================================================================
+         EKTAZEPT HOME PAGE SCRIPT
+           1. Helpers            5. Scroll reveal
+           2. Navbar             6. Dialogs (project + contact)
+           3. Hero headline      7. Network backgrounds
+           4. Hero slideshow     8. Footer year
+         ===================================================================== */
+
+      /* ---------- 1. Helpers ---------- */
+      const $ = (selector, parent = document) => parent.querySelector(selector);
+      const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- 2. Navbar ---------- */
+      const navWrap = $(".nav-wrap");
+      const navLinks = $("#navLinks");
+      const menuButton = $(".menu-toggle");
+      const dropdowns = $$(".nav-dropdown");
+
+      // Transparent at the top, white after a small scroll
+      function updateNavbarBackground() {
+        navWrap.classList.toggle("is-scrolled", window.scrollY > 8);
+      }
+      window.addEventListener("scroll", updateNavbarBackground, { passive: true });
+      updateNavbarBackground();
+
+      // Mobile hamburger menu
+      function setMobileMenu(open) {
+        navLinks.classList.toggle("open", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        menuButton.textContent = open ? "×" : "☰";
+      }
+      menuButton.addEventListener("click", () => setMobileMenu(!navLinks.classList.contains("open")));
+      $$("a", navLinks).forEach((link) => link.addEventListener("click", () => setMobileMenu(false)));
+
+      // Dropdowns: click to toggle, click anywhere else to close
+      function setDropdown(dropdown, open) {
+        dropdown.classList.toggle("open", open);
+        $(".nav-drop-toggle", dropdown).setAttribute("aria-expanded", String(open));
+      }
+      dropdowns.forEach((dropdown) => {
+        $(".nav-drop-toggle", dropdown).addEventListener("click", () =>
+          setDropdown(dropdown, !dropdown.classList.contains("open"))
+        );
+      });
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".nav-dropdown")) {
+          dropdowns.forEach((dropdown) => setDropdown(dropdown, false));
+        }
+      });
+
+      /* ---------- 3. Hero headline (rotating verb) ---------- */
+      const heroVerb = $("#heroVerb");
+      const heroVerbs = ["discover", "plan", "design", "build", "launch", "grow"];
+
+      if (!reducedMotion) {
+        let verbIndex = 0;
+        setInterval(() => {
+          heroVerb.classList.add("is-changing"); // fade out
+          setTimeout(() => {
+            verbIndex = (verbIndex + 1) % heroVerbs.length;
+            heroVerb.textContent = heroVerbs[verbIndex];
+            heroVerb.classList.remove("is-changing"); // fade in
+          }, 300);
+        }, 2600);
+      }
+
+      /* ---------- 4. Hero slideshow ---------- */
+      const showcase = $("#heroShowcase");
+      const slides = $$(".slide", showcase);
+      const dots = $$(".progress-dot", showcase);
+      const slideCaption = $(".showcase-copy", showcase);
+      const slideTitle = $("#slideTitle");
+      const slideStage = $("#stageLabel");
+      const slideCount = $("#slideCurrent");
+      const SLIDE_DELAY = 5200; // keep in sync with the progress bar time in CSS
+
+      let currentSlide = 0;
+      let slideTimer = null;
+
+      function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        const slide = slides[currentSlide];
+
+        slides.forEach((item, i) => item.classList.toggle("is-active", i === currentSlide));
+
+        // Reset every progress bar, then start the current one again
+        dots.forEach((dot) => {
+          dot.classList.remove("active");
+          dot.setAttribute("aria-pressed", "false");
+        });
+        void showcase.offsetWidth; // forces the browser to restart the bar animation
+        dots[currentSlide].classList.add("active");
+        dots[currentSlide].setAttribute("aria-pressed", "true");
+
+        // Fade the caption out, swap the text, fade back in
+        slideCaption.classList.add("is-changing");
+        setTimeout(() => {
+          slideTitle.textContent = slide.dataset.title;
+          slideStage.textContent = `${slide.dataset.step} - ${slide.dataset.label.toUpperCase()}`;
+          slideCount.textContent = slide.dataset.step;
+          slideCaption.classList.remove("is-changing");
+        }, reducedMotion ? 0 : 180);
+
+        startSlideTimer();
+      }
+
+      function startSlideTimer() {
+        clearInterval(slideTimer);
+        if (!reducedMotion) slideTimer = setInterval(() => showSlide(currentSlide + 1), SLIDE_DELAY);
+      }
+      function stopSlideTimer() {
+        clearInterval(slideTimer);
+      }
+
+      dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.index))));
+      $(".prev", showcase).addEventListener("click", () => showSlide(currentSlide - 1));
+      $(".next", showcase).addEventListener("click", () => showSlide(currentSlide + 1));
+
+      // Pause while the pointer or keyboard focus is inside the slideshow
+      showcase.addEventListener("mouseenter", stopSlideTimer);
+      showcase.addEventListener("mouseleave", startSlideTimer);
+      showcase.addEventListener("focusin", stopSlideTimer);
+      showcase.addEventListener("focusout", startSlideTimer);
+      startSlideTimer();
+
+      /* ---------- 5. Scroll reveal ---------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12 }
+      );
+      $$(".reveal").forEach((element) => revealObserver.observe(element));
+
+      /* ---------- 6. Dialogs ---------- */
+      const projectDialog = $("#projectDialog");
+      const contactDialog = $("#contactDialog");
+      const contactButton = $(".nav-contact");
+
+      function openDialog(dialog) {
+        dialog.classList.remove("is-closing");
+        if (!dialog.open) dialog.showModal();
+      }
+
+      // Plays the exit animation first, then really closes
+      function closeDialog(dialog) {
+        if (!dialog.open || dialog.classList.contains("is-closing")) return;
+        dialog.classList.add("is-closing");
+        setTimeout(() => {
+          dialog.close();
+          dialog.classList.remove("is-closing");
+        }, reducedMotion ? 1 : 190);
+      }
+
+      // Every dialog: close button + Escape key use the animated close
+      $$(".site-dialog").forEach((dialog) => {
+        $(".dialog-close", dialog).addEventListener("click", () => closeDialog(dialog));
+        dialog.addEventListener("cancel", (event) => {
+          event.preventDefault();
+          closeDialog(dialog);
+        });
+      });
+
+      // --- Project dialog: fill from the clicked card ---
+      let lastProjectButton = null;
+
+      $$(".project-card").forEach((card) => {
+        const button = $(".project-trigger", card);
+        button.addEventListener("click", () => {
+          const art = $(".project-art", card);
+          const artBox = $("#projectDialogArt");
+
+          // copy the card image (and its art-* color class) into the dialog
+          artBox.className = "project-dialog-art " + [...art.classList].filter((c) => c.startsWith("art-")).join(" ");
+          artBox.replaceChildren(...[...art.childNodes].map((node) => node.cloneNode(true)));
+
+          $("#projectDialogTitle").textContent = $(".project-name", card).textContent.trim();
+          $("#projectDialogSummary").textContent = $(".project-short", card).textContent.trim();
+          $("#projectDialogMore").innerHTML = $(".project-details", card).innerHTML;
+
+          lastProjectButton = button;
+          button.setAttribute("aria-expanded", "true");
+          openDialog(projectDialog);
+        });
+      });
+
+      // give focus back to the card that opened the dialog
+      projectDialog.addEventListener("close", () => {
+        projectDialog.classList.remove("is-closing");
+        lastProjectButton?.setAttribute("aria-expanded", "false");
+        lastProjectButton?.focus();
+        lastProjectButton = null;
+      });
+
+      // --- Contact dialog ---
+      contactButton.addEventListener("click", () => {
+        contactButton.setAttribute("aria-expanded", "true");
+        openDialog(contactDialog);
+      });
+      contactDialog.addEventListener("close", () => {
+        contactDialog.classList.remove("is-closing");
+        contactButton.setAttribute("aria-expanded", "false");
+        contactButton.focus();
+      });
+
+      // "Send a message" shows / hides the editable draft form
+      const composer = $("#contactComposer");
+      const composerToggle = $("#showMessageComposer");
+      const contactLayout = $("#contactDialogLayout");
+
+      composerToggle.addEventListener("click", () => {
+        const opening = composer.hidden;
+        composer.hidden = !opening;
+        composerToggle.setAttribute("aria-expanded", String(opening));
+        contactLayout.classList.toggle("has-composer", opening);
+        if (opening) $("#messageSubject").focus();
+      });
+
+      // Submitting opens the visitor's email app with the draft filled in
+      composer.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const subject = $("#messageSubject").value.trim() || "Project enquiry";
+        const message = $("#messageBody").value;
+        const sender = $("#messageEmail").value.trim();
+        const body = sender ? `${message}\n\nReply to: ${sender}` : message;
+
+        window.location.href =
+          `mailto:hello@ektazept.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      /* ---------- 7. Network backgrounds (Vanta) ---------- */
+      window.addEventListener("load", () => {
+        if (reducedMotion || !window.THREE || !window.VANTA || !window.VANTA.NET) return;
+
+        const startNetwork = (selector, colors) => {
+          const el = $(selector);
+          if (!el) return;
+          window.VANTA.NET({
+            el,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200,
+            minWidth: 200,
+            scale: 1,
+            scaleMobile: 0.8,
+            showDots: true,
+            ...colors,
+          });
+        };
+
+        startNetwork("#hero-network", {
+          color: 0x1688ff,
+          backgroundColor: 0xf8fafc,
+          points: 9,
+          maxDistance: 21,
+          spacing: 18,
+        });
+        startNetwork("#footer-network", {
+          color: 0x00e1ff,
+          backgroundColor: 0x0b0f19,
+          points: 8,
+          maxDistance: 20,
+          spacing: 19,
+        });
+      });
+
+      /* ---------- 8. Footer year ---------- */
+      $("#year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

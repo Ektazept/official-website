@@ -1,39 +1,31 @@
-import { ToastProvider } from "@/components/ToastProvider";
-import RevealObserver from "@/components/RevealObserver";
-import BackgroundFX from "@/components/BackgroundFX";
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Stats from "@/components/Stats";
-import Vision from "@/components/Vision";
-import Testimonials from "@/components/Testimonials";
-import Team from "@/components/Team";
-import Pricing from "@/components/Pricing";
-import FAQ from "@/components/FAQ";
-import CTA from "@/components/CTA";
-import Footer from "@/components/Footer";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import AppWrapper from "./app";
+import Hero from "@/components/home/hero/hero";
+import Projects from "@/components/home/projects/projects";
+import Purpose from "@/components/home/purpose/purpose";
+import Approach from "@/components/home/approach/approach";
+import ProjectDialog from "@/components/dialog/project-dialog";
+import RevealObserver from "@/components/reveal/reveal";
+
+export default function HomePage() {
+  const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
-    <ToastProvider>
-      <BackgroundFX />
+    <AppWrapper onSetContactOpen={setContactOpen}>
       <RevealObserver />
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Marquee />
-        <Stats />
-        <Vision />
-        <Testimonials />
-        <Team />
-        <Pricing />
-        <FAQ />
-        <CTA />
-      </main>
-      <Footer />
-    </ToastProvider>
+      <Hero />
+      <Projects onSelectProject={(project) => setSelectedProject(project)} />
+      <Purpose />
+      <Approach onOpenContact={() => setContactOpen(true)} />
+      {selectedProject && (
+        <ProjectDialog
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
+    </AppWrapper>
   );
 }

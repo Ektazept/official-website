@@ -1,0 +1,77 @@
+.story-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.story-section .wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.story-section .eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0052ff;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.story-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 24px;
+  line-height: 1.2;
+}
+
+.story-para {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.value-card {
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7fb 0%, #f9fafb 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.value-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+}
+
+.value-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .story-section {
+    padding: 60px 0;
+  }
+
+  .story-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,202 @@
+/* Approach Section Styles */
+.approach-section {
+  padding: 105px 0 103px;
+  background: #fff;
+}
+
+.approach-heading {
+  max-width: 680px;
+}
+
+.approach-heading h2 {
+  margin: 14px 0;
+  font: 700 clamp(38px, 5vw, 58px) / 1.08 var(--display);
+  letter-spacing: -0.06em;
+}
+
+.path-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 46px;
+}
+
+/* thin line running behind the four step badges */
+.path-grid::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  background: linear-gradient(90deg, #0052ff30, #00b4ff99, #7b2cbf30);
+}
+
+.path-step {
+  position: relative;
+  padding: 0 19px 19px 0;
+}
+
+.path-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfe0ff;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 12px #0052ff0d;
+  color: var(--blue);
+}
+
+.path-top b {
+  font-size: 11px;
+}
+
+.path-step h3 {
+  margin: 24px 0 7px;
+  font: 700 19px / 1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.path-step p {
+  max-width: 240px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 850px) {
+  .path-grid {
+    gap: 8px;
+  }
+
+  .path-step {
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .approach-section {
+    padding: 72px 0 70px;
+  }
+
+  .path-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 27px;
+  }
+
+  .path-grid::before {
+    display: none;
+  }
+
+  .path-step {
+    padding: 0 8px 0 0;
+  }
+
+  .path-step h3 {
+    margin-top: 15px;
+  }
+}
+
+/* Dark "Have a good idea?" card */
+.cta-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  margin: 51.2px 0 25px;
+  padding: 31px 36px;
+  border: 1px solid #4c5d7c;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 88% 10%, #0052ff4a, transparent 42%),
+    linear-gradient(110deg, #121b2b, #111a2c 55%, #18142a);
+}
+
+/* decorative rings */
+.cta-card::after {
+  content: "";
+  position: absolute;
+  right: 25%;
+  top: -95px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid #00b4ff22;
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px #00b4ff08, 0 0 0 52px #7b2cbf08;
+  pointer-events: none;
+}
+
+.cta-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-kicker {
+  color: #72d9ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.cta-card h2 {
+  margin: 9px 0 5px;
+  color: #fff;
+  font: 700 clamp(25px, 3vw, 36px) / 1.12 var(--display);
+  letter-spacing: -0.045em;
+}
+
+.cta-card p {
+  margin: 0;
+  color: #aebbd0;
+  line-height: 1.5;
+}
+
+.cta-button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border: 1px solid #5caaff;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cta-button:hover {
+  background: #00a7ee;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 850px) {
+  .cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px clamp(18px, 4vw, 30px);
+  }
+}
+
+@media (max-width: 640px) {
+  .cta-card::after {
+    right: -35%;
+    top: -80px;
+  }
+
+  .cta-button {
+    font-size: 13px;
+  }
+}

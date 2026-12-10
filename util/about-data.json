@@ -1,0 +1,72 @@
+{
+  "hero": {
+    "eyebrow": "ABOUT EKTAZEPT",
+    "title": "Built on unity.\nEngineered for scale.",
+    "copy": "EKTAZEPT is building a unified SaaS ecosystem where apps, data, workflows, and identity come together in one platform.",
+    "stats": [
+      {
+        "value": "240+",
+        "label": "Native Integrations"
+      },
+      {
+        "value": "5",
+        "label": "Connected Modules"
+      },
+      {
+        "value": "99.99%",
+        "label": "Uptime SLA"
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "OUR VISION",
+    "heading": "One ecosystem. Fewer seams.",
+    "paragraph1": "EKTAZEPT exists to remove software fragmentation by bringing digital workflows, data, and tools together in one intelligent platform.",
+    "paragraph2": "We believe teams should be able to connect the tools they already use and scale without being forced to migrate.",
+    "values": [
+      {
+        "title": "Unity",
+        "desc": "Connect apps, data, workflows, and identity in one ecosystem."
+      },
+      {
+        "title": "Scale",
+        "desc": "Build a platform that grows seamlessly from individuals to enterprises."
+      },
+      {
+        "title": "Ease of Use",
+        "desc": "Make powerful software feel intuitive and connected."
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "THE TEAM",
+    "heading": "The people behind the convergence.",
+    "copy": "A multidisciplinary team working to make software feel connected, reliable, and easy to use.",
+    "members": [
+      {
+        "name": "Dasindu Dilvan",
+        "role": "Associate Systems Engineer",
+        "bio": "Focuses on design systems and creating a consistent interface across the platform.",
+        "image": "/members/ektazect-dasindu.jpeg"
+      },
+      {
+        "name": "Vishwa Pramuditha",
+        "role": "Associate Reliability Engineer",
+        "bio": "Focuses on platform reliability and keeping connected workflows running smoothly.",
+        "image": "/members/ektazect-vishwa.jpeg"
+      },
+      {
+        "name": "Hasitha Sandakelum",
+        "role": "Associate Software Engineer",
+        "bio": "Focuses on distributed systems and API design for connected software.",
+        "image": "/members/ektazect-hasitha.jpeg"
+      },
+      {
+        "name": "Amjad Hassan",
+        "role": "Associate Data-Sec Engineer",
+        "bio": "Focuses on data systems and real-time intelligence across the platform.",
+        "image": "/members/ektazect-amjad.jpeg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "brand": {
+    "name": "Ektazept",
+    "logoLight": "img/logo.png",
+    "logoDark": "img/logo-dark.png",
+    "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
+  },
+  "navigation": {
+    "about": {
+      "label": "About",
+      "href": "/about"
+    },
+    "servicesDropdown": {
+      "label": "Services",
+      "items": [
+        {
+          "title": "IT Support & Infrastructure Management",
+          "description": "Reliable systems and day-to-day support",
+          "href": "/services#it-support"
+        },
+        {
+          "title": "Network, Security & Connectivity",
+          "description": "Secure, connected operations",
+          "href": "/services#network"
+        },
+        {
+          "title": "Cloud Solutions & Management",
+          "description": "Cloud setup, migration and care",
+          "href": "/services#cloud"
+        },
+        {
+          "title": "Web Design & Development",
+          "description": "Responsive sites and digital experiences",
+          "href": "/services#web-design"
+        },
+        {
+          "title": "Custom Software Development",
+          "description": "Purpose-built tools and integrations",
+          "href": "/services#custom-software"
+        },
+        {
+          "title": "SaaS Product Development",
+          "description": "From product idea to launch",
+          "href": "/services#saas"
+        }
+      ]
+    },
+    "productsDropdown": {
+      "label": "Products",
+      "items": [
+        {
+          "title": "Skillora",
+          "description": "Freelance marketplace",
+          "href": "https://github.com/DasinduDilvan/Skillora",
+          "external": true
+        },
+        {
+          "title": "MotoGP PRM",
+          "description": "Motorsport companion",
+          "href": "https://motogpprm.vercel.app/",
+          "external": true
+        },
+        {
+          "title": "MotoDB",
+          "description": "Motorsport data",
+          "href": "https://github.com/vishwapramuditha/moto-db",
+          "external": true
+        },
+        {
+          "title": "OpenGov Sri Lanka",
+          "description": "Civic data project",
+          "href": "https://github.com/vishwapramuditha/open-gov",
+          "external": true
+        },
+        {
+          "title": "Sri Lanka Postal Codes",
+          "description": "Developer package",
+          "href": "https://www.npmjs.com/package/sri-lanka-postal-codes",
+          "external": true
+        },
+        {
+          "title": "Cosmic Explorer",
+          "description": "NASA-powered web app",
+          "href": "https://github.com/vishwapramuditha/cosmic-explorer",
+          "external": true
+        }
+      ]
+    },
+    "packagesDropdown": {
+      "label": "Packages",
+      "items": [
+        {
+          "title": "Launchfolio",
+          "description": "Startup launch",
+          "href": "/packages#launchfolio"
+        },
+        {
+          "title": "SoloSell",
+          "description": "Solo business",
+          "href": "/packages#solosell"
+        },
+        {
+          "title": "Storefront Pro",
+          "description": "Commerce",
+          "href": "/packages#storefront-pro"
+        },
+        {
+          "title": "Enterprise Nexus",
+          "description": "Enterprise",
+          "href": "/packages#enterprise-nexus"
+        }
+      ]
+    },
+    "contactButtonLabel": "Contact us"
+  },
+  "footer": {
+    "servicesStrip": [
+      {
+        "label": "IT support",
+        "href": "/services#it-support"
+      },
+      {
+        "label": "Network & security",
+        "href": "/services#network"
+      },
+      {
+        "label": "Cloud solutions",
+        "href": "/services#cloud"
+      },
+      {
+        "label": "Web development",
+        "href": "/services#web-design"
+      },
+      {
+        "label": "Custom software",
+        "href": "/services#custom-software"
+      },
+      {
+        "label": "SaaS products",
+        "href": "/services#saas"
+      }
+    ],
+    "exploreLinks": [
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "About us",
+        "href": "/about"
+      },
+      {
+        "label": "Packages",
+        "href": "/packages"
+      }
+    ],
+    "contactLinks": [
+      {
+        "label": "Email us",
+        "href": "mailto:hello@ektazept.com",
+        "external": false
+      },
+      {
+        "label": "Contact us",
+        "href": "/contact",
+        "external": false
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/",
+        "external": true
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/",
+        "external": true
+      }
+    ],
+    "copyrightText": "Ektazept. Made with intention.",
+    "privacyHref": "/privacy"
+  }
+}

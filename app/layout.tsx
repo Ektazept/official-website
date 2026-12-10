@@ -1,38 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Roboto_Mono } from "next/font/google";
-import data from "@/util/data.json";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: `${data.organization.name} — ${data.organization.tagline}`,
-  description: data.organization.description,
+  title: "Ektazept - IT Solution Company",
+  description:
+    "Independent digital product studio. We partner with you to shape bold ideas into performant web applications, cloud systems, and SaaS platforms.",
+  icons: {
+    icon: "/img/favicon.png",
+    shortcut: "/img/favicon.png",
+    apple: "/img/favicon.png",
+  },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${robotoMono.variable}`}
-    >
-      <body suppressHydrationWarning>{children}</body>
+    <html lang="en">
+      <head>
+        <link rel="icon" href="/img/favicon.png" type="image/png" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

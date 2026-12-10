@@ -1,0 +1,78 @@
+{
+  "email": "hello@ektazept.com",
+  "phoneNumber": "+94703229611",
+  "whatsappMessage": "Hi Ektazept team,\nI'd like to discuss a project with you.\nPlease let me know when you're available.\nThanks!",
+  "contactOptions": [
+    {
+      "id": "email",
+      "order": 1,
+      "title": "Email us directly",
+      "description": "hello@ektazept.com",
+      "icon": "@",
+      "type": "email",
+      "href": "mailto:hello@ektazept.com"
+    },
+    {
+      "id": "whatsapp",
+      "order": 2,
+      "title": "Chat on WhatsApp",
+      "description": "+94 70 322 9611",
+      "icon": "💬",
+      "type": "whatsapp",
+      "phoneNumber": "+94703229611",
+      "draftMessage": "Hi Ektazept team,\nI'd like to discuss a project with you.\nPlease let me know when you're available.\nThanks!"
+    },
+    {
+      "id": "message",
+      "order": 3,
+      "title": "Send a message",
+      "description": "Start with an editable draft",
+      "icon": "✎",
+      "type": "message"
+    },
+    {
+      "id": "contactPage",
+      "order": 4,
+      "title": "Contact page",
+      "description": "See the full contact page",
+      "icon": "⌖",
+      "type": "link",
+      "href": "/contact"
+    }
+  ],
+  "pageData": {
+    "eyebrow": "Get in touch",
+    "title": "Let's start a conversation",
+    "description": "Have a project in mind? Want to learn more about what we do? Get in touch with us and let's talk about how we can help.",
+    "contactMethods": [
+      {
+        "title": "Email",
+        "value": "hello@ektazept.com",
+        "href": "mailto:hello@ektazept.com",
+        "icon": "email"
+      },
+      {
+        "title": "WhatsApp",
+        "value": "+94 70 322 9611",
+        "href": "https://wa.me/94703229611?text=Hi%20Ektazept%20team%2C%20I'd%20like%20to%20discuss%20a%20project%20with%20you.",
+        "icon": "whatsapp"
+      },
+      {
+        "title": "LinkedIn",
+        "value": "Ektazept",
+        "href": "https://www.linkedin.com/company/ektazept",
+        "icon": "linkedin"
+      }
+    ],
+    "form": {
+      "subjectOptions": [
+        "Project enquiry",
+        "Website design & development",
+        "Custom software or SaaS product",
+        "IT support, cloud or security",
+        "Partnership or Packages"
+      ],
+      "placeholderMessage": "Hi Ektazept team,\nI'd like to talk about [what you need].\nA little context: [your goals, questions, or timeline].\nThanks,\n[Your name]"
+    }
+  }
+}
