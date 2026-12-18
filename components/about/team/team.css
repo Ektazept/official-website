@@ -36,63 +36,129 @@
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
   margin-top: 48px;
 }
 
 .team-member-card {
-  background: white;
-  border-radius: 12px;
+  position: relative;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  group-hover: scale(1.02);
 }
 
-.team-member-card:hover {
+.member-card-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 260 / 340;
+  background: linear-gradient(135deg, #f5f7fb 0%, #f9fafb 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.team-member-card:hover .member-card-container {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 82, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 82, 255, 0.15);
 }
 
 .member-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 320px;
+  height: 100%;
   overflow: hidden;
-  background: linear-gradient(135deg, #f0f4ff 0%, #f9fafb 100%);
-  position: relative;
 }
 
 .member-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-.member-info {
-  padding: 24px;
+.team-member-card:hover .member-image img {
+  transform: scale(1.05);
 }
 
-.member-info h3 {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
+/* Gradient Overlay */
+.member-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 82, 255, 0.95) 0%,
+    rgba(0, 82, 255, 0.85) 50%,
+    rgba(0, 65, 204, 0.9) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 32px 24px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.team-member-card:hover .member-overlay {
+  opacity: 1;
+}
+
+.member-info-overlay {
+  color: white;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.team-member-card:hover .member-info-overlay {
+  transform: translateY(0);
+}
+
+.member-info-overlay h3 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: white;
 }
 
 .member-role {
   display: inline-block;
-  color: #0052ff;
+  color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 12px;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .member-bio {
-  margin: 12px 0 0;
-  font-size: 0.95rem;
-  color: #666;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.5;
+}
+
+/* Accent bar on top left */
+.member-card-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #0052ff 0%, #0040cc 100%);
+  border-radius: 0 0 16px 0;
+  opacity: 0.9;
+  z-index: 1;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.team-member-card:hover .member-card-container::before {
+  width: 80px;
+  height: 80px;
 }
 
 @media (max-width: 768px) {
@@ -109,11 +175,55 @@
   }
 
   .team-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
   }
 
-  .member-image {
-    height: 280px;
+  .member-overlay {
+    opacity: 1;
+  }
+
+  .member-info-overlay {
+    transform: translateY(0);
+  }
+
+  .member-card-container::before {
+    width: 50px;
+    height: 50px;
+  }
+
+  .member-info-overlay h3 {
+    font-size: 1.1rem;
+  }
+
+  .member-bio {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-section {
+    padding: 40px 0;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .member-info-overlay h3 {
+    font-size: 1rem;
+  }
+
+  .member-role {
+    font-size: 0.8rem;
+  }
+
+  .member-bio {
+    font-size: 0.8rem;
+  }
+
+  .member-overlay {
+    padding: 24px 20px;
   }
 }

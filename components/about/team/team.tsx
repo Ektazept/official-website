@@ -16,21 +16,25 @@ export default function Team() {
           {aboutData.team.members.map((member: any, idx: number) => (
             <div key={idx} className="team-member-card">
               {member.image && (
-                <div className="member-image">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    width={280}
-                    height={320}
-                    priority={idx < 2}
-                  />
+                <div className="member-card-container">
+                  <div className="member-image">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      width={260}
+                      height={340}
+                      priority={idx < 2}
+                    />
+                  </div>
+                  <div className="member-overlay">
+                    <div className="member-info-overlay">
+                      <h3>{member.name}</h3>
+                      <span className="member-role">{member.role}</span>
+                      <p className="member-bio">{member.bio}</p>
+                    </div>
+                  </div>
                 </div>
               )}
-              <div className="member-info">
-                <h3>{member.name}</h3>
-                <span className="member-role">{member.role}</span>
-                <p className="member-bio">{member.bio}</p>
-              </div>
             </div>
           ))}
         </div>

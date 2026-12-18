@@ -84,7 +84,7 @@
       "name": "Skillora",
       "short": "A freelance marketplace for creative and technical projects.",
       "prompt": "Select to explore",
-      "img": "img/01.jpeg",
+      "img": "img/Skillora-Freelance-Marketplace.png",
       "imgAlt": "Illustrative freelance marketplace interface artwork, not an official logo",
       "details": {
         "summary": "Skillora connects clients and freelancers for design, video, and IT work, with project posting, applications, payments, and reviews.",
@@ -99,52 +99,12 @@
     },
     {
       "id": "proj-2",
-      "kind": "MOTORSPORT",
-      "artClass": "art-motogp",
-      "name": "MotoGP PRM",
-      "short": "Motorsport updates for the racing community.",
-      "prompt": "Select to explore",
-      "img": "img/01.jpeg",
-      "imgAlt": "Illustrative motorsport schedule and race telemetry artwork, not an official logo",
-      "details": {
-        "summary": "A Discord motorsport bot covering MotoGP, F1, and F3 schedules, standings, weather, and breaking news.",
-        "badges": ["Race schedules", "Standings", "Weather & news"],
-        "links": [
-          {
-            "label": "Visit project ↗",
-            "href": "https://motogpprm.vercel.app/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "proj-3",
-      "kind": "OPEN DATA",
-      "artClass": "art-motodb",
-      "name": "MotoDB",
-      "short": "An open, developer-friendly motorsport database.",
-      "prompt": "Select to explore",
-      "img": "img/01.jpeg",
-      "imgAlt": "Official MotoDB motorsport car banner",
-      "details": {
-        "summary": "Browse motorsport schedules, race results, driver profiles, and track metadata through a project designed for developers.",
-        "badges": ["Schedules", "Results", "Drivers & circuits"],
-        "links": [
-          {
-            "label": "View project ↗",
-            "href": "https://github.com/vishwapramuditha/moto-db"
-          }
-        ]
-      }
-    },
-    {
-      "id": "proj-4",
       "kind": "CIVIC DATA",
       "artClass": "art-opengov",
       "name": "OpenGov Sri Lanka",
       "short": "A citizen-facing government and economic transparency dashboard.",
       "prompt": "Select to explore",
-      "img": "img/01.jpeg",
+      "img": "img/Skillora-Freelance-Marketplace.png",
       "imgAlt": "Official OpenGov Sri Lanka project banner showing Colombo",
       "details": {
         "summary": "Explore public economic information, government spending, development projects, and elected representatives in one transparency-focused experience.",
@@ -158,33 +118,13 @@
       }
     },
     {
-      "id": "proj-5",
-      "kind": "DEVELOPER TOOL",
-      "artClass": "art-postal",
-      "name": "Sri Lanka Postal Codes",
-      "short": "A lightweight package for searching Sri Lankan cities and postal codes.",
-      "prompt": "Select to explore",
-      "img": "img/01.jpeg",
-      "imgAlt": "Official Sri Lanka Postal Codes package banner",
-      "details": {
-        "summary": "A zero-dependency, TypeScript-ready package with postal-code and city data in English, Sinhala, and Tamil.",
-        "badges": ["TypeScript-ready", "Multilingual data", "Zero dependencies"],
-        "links": [
-          {
-            "label": "View package ↗",
-            "href": "https://www.npmjs.com/package/sri-lanka-postal-codes"
-          }
-        ]
-      }
-    },
-    {
-      "id": "proj-6",
+      "id": "proj-3",
       "kind": "SPACE EXPLORATION",
       "artClass": "art-cosmic",
       "name": "Cosmic Explorer",
       "short": "An interactive astronomy experience powered by NASA data.",
       "prompt": "Select to explore",
-      "img": "img/01.jpeg",
+      "img": "img/Skillora-Freelance-Marketplace.png",
       "imgAlt": "Illustrative space exploration interface artwork, not an official logo",
       "details": {
         "summary": "Explore astronomy imagery, Mars rover photos, Earth views, NASA's image library, and near-Earth objects in an interactive web experience.",
