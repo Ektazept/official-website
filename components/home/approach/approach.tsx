@@ -1,13 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import homeData from "@/util/home-data.json";
 import "./approach.css";
 
-interface ApproachProps {
-  onOpenContact?: () => void;
-}
-
-export default function Approach({ onOpenContact }: ApproachProps) {
+export default function Approach() {
   return (
     <section id="approach" className="approach-section">
       <div className="wrap">
@@ -33,13 +30,12 @@ export default function Approach({ onOpenContact }: ApproachProps) {
             <h2>{homeData.approach.cta.heading}</h2>
             <p>{homeData.approach.cta.copy}</p>
           </div>
-          <button 
-            className="cta-button" 
-            onClick={() => onOpenContact && onOpenContact()}
-            type="button"
+          <Link 
+            href="/contact"
+            className="cta-button"
           >
             Start a conversation <span aria-hidden="true">↗</span>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

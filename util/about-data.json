@@ -1,72 +1,91 @@
 {
-  "hero": {
+  "intro": {
     "eyebrow": "ABOUT EKTAZEPT",
-    "title": "Built on unity.\nEngineered for scale.",
-    "copy": "EKTAZEPT is building a unified SaaS ecosystem where apps, data, workflows, and identity come together in one platform.",
-    "stats": [
+    "heading": "About us",
+    "summary": "Ektazept is an independent digital product studio. We partner with ambitious teams to design and build web applications, cloud systems, and SaaS products that solve real problems."
+  },
+  "who_we_are": {
+    "heading": "Who we are",
+    "paragraphs": [
+      "Ektazept is a small, focused team of engineers and product builders dedicated to creating technology that works well and scales reliably.",
+      "We work on custom software projects, cloud infrastructure, and our own products. We're built to move quickly, stay close to our partners, and deliver solutions that actually solve the problems they face."
+    ]
+  },
+  "what_we_do": {
+    "heading": "What we do",
+    "intro": "We help teams move their ideas into digital products. Our core capabilities include:",
+    "services": [
       {
-        "value": "240+",
-        "label": "Native Integrations"
+        "title": "Web applications and digital experiences",
+        "description": "Responsive, fast, and user-focused web applications that solve real business problems."
       },
       {
-        "value": "5",
-        "label": "Connected Modules"
+        "title": "Custom software and integrations",
+        "description": "Purpose-built tools and systems tailored to your workflow and infrastructure."
       },
       {
-        "value": "99.99%",
-        "label": "Uptime SLA"
+        "title": "Cloud infrastructure and operations",
+        "description": "Setup, migration, security, and ongoing management of your cloud systems."
+      },
+      {
+        "title": "SaaS product development",
+        "description": "From concept through launch and beyond, we help build products people want to use."
       }
     ]
   },
-  "story": {
-    "eyebrow": "OUR VISION",
-    "heading": "One ecosystem. Fewer seams.",
-    "paragraph1": "EKTAZEPT exists to remove software fragmentation by bringing digital workflows, data, and tools together in one intelligent platform.",
-    "paragraph2": "We believe teams should be able to connect the tools they already use and scale without being forced to migrate.",
-    "values": [
+  "who_we_serve": {
+    "heading": "Who we serve",
+    "paragraphs": [
+      "We work with startups, growth-stage companies, and teams within established organizations who need to move quickly and think clearly about their technology.",
+      "Whether you're starting a new product, modernizing existing systems, or scaling infrastructure, we bring focus and pragmatism to solving your most pressing technology challenges."
+    ]
+  },
+  "our_approach": {
+    "heading": "Our approach",
+    "intro": "We believe good technology starts with understanding the real problem.",
+    "principles": [
       {
-        "title": "Unity",
-        "desc": "Connect apps, data, workflows, and identity in one ecosystem."
+        "title": "Listen first",
+        "description": "We spend time understanding your business, users, constraints, and goals before we design or build anything."
       },
       {
-        "title": "Scale",
-        "desc": "Build a platform that grows seamlessly from individuals to enterprises."
+        "title": "Think practically",
+        "description": "We favor solutions that work over solutions that look impressive. We prioritize clarity, maintainability, and what your team can actually use."
       },
       {
-        "title": "Ease of Use",
-        "desc": "Make powerful software feel intuitive and connected."
+        "title": "Build iteratively",
+        "description": "We work in stages, sharing progress often and adjusting based on feedback and new information."
+      },
+      {
+        "title": "Partner, don't disappear",
+        "description": "We're committed to seeing projects through. After launch, we stay involved to ensure success and support what comes next."
       }
     ]
   },
-  "team": {
-    "eyebrow": "THE TEAM",
-    "heading": "The people behind the convergence.",
-    "copy": "A multidisciplinary team working to make software feel connected, reliable, and easy to use.",
-    "members": [
+  "why_work_with_us": {
+    "heading": "Why work with us",
+    "points": [
       {
-        "name": "Dasindu Dilvan",
-        "role": "Associate Systems Engineer",
-        "bio": "Focuses on design systems and creating a consistent interface across the platform.",
-        "image": "/members/ektazect-dasindu.jpeg"
+        "title": "Focused expertise",
+        "description": "We specialize in turning ideas into working software. We're not trying to be everything to everyone."
       },
       {
-        "name": "Vishwa Pramuditha",
-        "role": "Associate Reliability Engineer",
-        "bio": "Focuses on platform reliability and keeping connected workflows running smoothly.",
-        "image": "/members/ektazect-vishwa.jpeg"
+        "title": "Direct communication",
+        "description": "You work with the same team throughout your project. No handoffs, no surprises."
       },
       {
-        "name": "Hasitha Sandakelum",
-        "role": "Associate Software Engineer",
-        "bio": "Focuses on distributed systems and API design for connected software.",
-        "image": "/members/ektazect-hasitha.jpeg"
+        "title": "Proven process",
+        "description": "We've built web applications, managed cloud infrastructure, launched SaaS products, and helped teams scale. We know what works."
       },
       {
-        "name": "Amjad Hassan",
-        "role": "Associate Data-Sec Engineer",
-        "bio": "Focuses on data systems and real-time intelligence across the platform.",
-        "image": "/members/ektazect-amjad.jpeg"
+        "title": "Long-term partnership",
+        "description": "We care about your success beyond the initial project. We're here to support your growth."
       }
     ]
+  },
+  "cta": {
+    "heading": "Let's talk about your next project",
+    "description": "Have an idea you want to bring to life? Let's start with a conversation about what you're building and where you need help.",
+    "button_label": "Contact us"
   }
 }

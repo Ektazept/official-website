@@ -173,8 +173,8 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                 autoComplete="off"
               />
               <datalist id="messageSubjects">
-                {contactData.pageData.form.subjectOptions.map((option: string) => (
-                  <option key={option} value={option} />
+                {contactData.pageData.form.subjects.map((subject) => (
+                  <option key={subject.id} value={subject.label} />
                 ))}
               </datalist>
 

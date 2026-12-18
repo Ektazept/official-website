@@ -61,9 +61,8 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
             </button>
             <div className="dropdown-menu service-menu">
               {siteData.navigation.servicesDropdown.items.map((item, idx) => (
-                <Link key={idx} href={item.href} onClick={() => setMobileOpen(false)}>
+                <Link key={idx} href={`/services/${item.slug}`} onClick={() => setMobileOpen(false)}>
                   {item.title}
-                  <span>{item.description}</span>
                 </Link>
               ))}
             </div>
@@ -78,19 +77,11 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
               {siteData.navigation.productsDropdown.label} <span className="chevron">▾</span>
             </button>
             <div className="dropdown-menu product-menu">
-              {siteData.navigation.productsDropdown.items.map((item, idx) =>
-                item.external ? (
-                  <a key={idx} href={item.href} target="_blank" rel="noreferrer" onClick={() => setMobileOpen(false)}>
-                    {item.title}
-                    <span>{item.description}</span>
-                  </a>
-                ) : (
-                  <Link key={idx} href={item.href} onClick={() => setMobileOpen(false)}>
-                    {item.title}
-                    <span>{item.description}</span>
-                  </Link>
-                )
-              )}
+              {siteData.navigation.productsDropdown.items.map((item, idx) => (
+                <Link key={idx} href={`/products/${item.slug}`} onClick={() => setMobileOpen(false)}>
+                  {item.title}
+                </Link>
+              ))}
             </div>
           </div>
 
@@ -112,16 +103,13 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
             </div>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="/contact"
             className="nav-contact"
-            onClick={() => {
-              setMobileOpen(false);
-              if (onOpenContact) onOpenContact();
-            }}
+            onClick={() => setMobileOpen(false)}
           >
             {siteData.navigation.contactButtonLabel}
-          </button>
+          </Link>
         </div>
       </nav>
     </header>

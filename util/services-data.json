@@ -1,0 +1,148 @@
+{
+  "services": [
+    {
+      "id": "it-support",
+      "title": "IT Support & Infrastructure Management",
+      "slug": "it-support",
+      "icon": "🖥️",
+      "shortDescription": "Reliable systems and responsive support",
+      "fullDescription": "Comprehensive IT support and infrastructure management services to keep your systems running smoothly. We handle everything from responsive helpdesk support to network infrastructure optimization.",
+      "features": [
+        "Responsive Helpdesk Support",
+        "Infrastructure Monitoring",
+        "System Maintenance",
+        "Performance Optimization",
+        "Troubleshooting & Diagnostics",
+        "Security Patching"
+      ],
+      "benefits": [
+        "Reduced downtime",
+        "Increased productivity",
+        "Better system performance",
+        "Proactive issue resolution",
+        "Expert technical support",
+        "Cost-effective operations"
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Network, Security & Connectivity",
+      "slug": "network-security",
+      "icon": "🔒",
+      "shortDescription": "Secure, connected operations",
+      "fullDescription": "Build a secure and reliable network infrastructure with our comprehensive network and security solutions. Protect your data while maintaining optimal connectivity.",
+      "features": [
+        "Network Design & Implementation",
+        "Security Assessment",
+        "Firewall Configuration",
+        "VPN Setup",
+        "Network Monitoring",
+        "Threat Detection & Response"
+      ],
+      "benefits": [
+        "Enhanced security posture",
+        "Data protection",
+        "Reliable connectivity",
+        "Threat awareness & response",
+        "Compliance support",
+        "Peace of mind"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud Solutions & Management",
+      "slug": "cloud-solutions",
+      "icon": "☁️",
+      "shortDescription": "Cloud setup, migration and care",
+      "fullDescription": "Move to the cloud with confidence. We provide end-to-end cloud solutions including setup, migration, and ongoing management services.",
+      "features": [
+        "Cloud Architecture Design",
+        "Migration Planning & Execution",
+        "Infrastructure as Code",
+        "Cost Optimization",
+        "Disaster Recovery",
+        "Cloud Compliance"
+      ],
+      "benefits": [
+        "Scalability",
+        "Cost efficiency",
+        "Reduced infrastructure burden",
+        "Disaster recovery",
+        "Automatic backups",
+        "Global accessibility"
+      ]
+    },
+    {
+      "id": "web-design",
+      "title": "Web Design & Development",
+      "slug": "web-design-development",
+      "icon": "🌐",
+      "shortDescription": "Responsive sites and digital experiences",
+      "fullDescription": "Create stunning, responsive websites and web applications that engage your users and drive business results.",
+      "features": [
+        "Responsive Design",
+        "User Experience (UX)",
+        "Frontend Development",
+        "Backend Development",
+        "Performance Optimization",
+        "SEO-Friendly Design"
+      ],
+      "benefits": [
+        "Increased conversions",
+        "Better user engagement",
+        "Mobile-friendly experience",
+        "Fast loading times",
+        "Improved search rankings",
+        "Professional image"
+      ]
+    },
+    {
+      "id": "custom-software",
+      "title": "Custom Software Development",
+      "slug": "custom-software",
+      "icon": "⚙️",
+      "shortDescription": "Purpose-built tools and integrations",
+      "fullDescription": "Build custom software solutions tailored to your unique business needs. From integrations to full-featured applications.",
+      "features": [
+        "Requirements Analysis",
+        "Custom Development",
+        "API Integrations",
+        "Database Design",
+        "Quality Assurance",
+        "Ongoing Support"
+      ],
+      "benefits": [
+        "Perfect fit for your needs",
+        "Competitive advantage",
+        "Automation of processes",
+        "Scalable solutions",
+        "Integration capabilities",
+        "Long-term ROI"
+      ]
+    },
+    {
+      "id": "saas",
+      "title": "SaaS Product Development",
+      "slug": "saas-products",
+      "icon": "🚀",
+      "shortDescription": "From product idea to launch",
+      "fullDescription": "Transform your SaaS idea into a market-ready product. We handle everything from concept to launch and beyond.",
+      "features": [
+        "Product Strategy",
+        "MVP Development",
+        "Platform Architecture",
+        "User Management",
+        "Analytics & Monitoring",
+        "Growth Support"
+      ],
+      "benefits": [
+        "Faster time to market",
+        "Professional product",
+        "Scalable infrastructure",
+        "User insights",
+        "Revenue generation",
+        "Market presence"
+      ]
+    }
+  ]
+}

@@ -15,33 +15,27 @@
       "items": [
         {
           "title": "IT Support & Infrastructure Management",
-          "description": "Reliable systems and day-to-day support",
-          "href": "/services#it-support"
+          "slug": "it-support"
         },
         {
           "title": "Network, Security & Connectivity",
-          "description": "Secure, connected operations",
-          "href": "/services#network"
+          "slug": "network-security"
         },
         {
           "title": "Cloud Solutions & Management",
-          "description": "Cloud setup, migration and care",
-          "href": "/services#cloud"
+          "slug": "cloud-solutions"
         },
         {
           "title": "Web Design & Development",
-          "description": "Responsive sites and digital experiences",
-          "href": "/services#web-design"
+          "slug": "web-design-development"
         },
         {
           "title": "Custom Software Development",
-          "description": "Purpose-built tools and integrations",
-          "href": "/services#custom-software"
+          "slug": "custom-software"
         },
         {
           "title": "SaaS Product Development",
-          "description": "From product idea to launch",
-          "href": "/services#saas"
+          "slug": "saas-products"
         }
       ]
     },
@@ -50,39 +44,33 @@
       "items": [
         {
           "title": "Skillora",
-          "description": "Freelance marketplace",
-          "href": "https://github.com/DasinduDilvan/Skillora",
-          "external": true
+          "slug": "skillora",
+          "external": false
         },
         {
           "title": "MotoGP PRM",
-          "description": "Motorsport companion",
-          "href": "https://motogpprm.vercel.app/",
-          "external": true
+          "slug": "motogp-prm",
+          "external": false
         },
         {
           "title": "MotoDB",
-          "description": "Motorsport data",
-          "href": "https://github.com/vishwapramuditha/moto-db",
-          "external": true
+          "slug": "motodb",
+          "external": false
         },
         {
           "title": "OpenGov Sri Lanka",
-          "description": "Civic data project",
-          "href": "https://github.com/vishwapramuditha/open-gov",
-          "external": true
+          "slug": "opengov-sl",
+          "external": false
         },
         {
           "title": "Sri Lanka Postal Codes",
-          "description": "Developer package",
-          "href": "https://www.npmjs.com/package/sri-lanka-postal-codes",
-          "external": true
+          "slug": "postal-codes-sl",
+          "external": false
         },
         {
           "title": "Cosmic Explorer",
-          "description": "NASA-powered web app",
-          "href": "https://github.com/vishwapramuditha/cosmic-explorer",
-          "external": true
+          "slug": "cosmic-explorer",
+          "external": false
         }
       ]
     },
@@ -112,6 +100,10 @@
       ]
     },
     "contactButtonLabel": "Contact us"
+  },
+  "admin": {
+    "username": "admin",
+    "password": "admin"
   },
   "footer": {
     "servicesStrip": [

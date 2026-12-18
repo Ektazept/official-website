@@ -11,15 +11,14 @@ import RevealObserver from "@/components/reveal/reveal";
 
 export default function HomePage() {
   const [selectedProject, setSelectedProject] = useState<any>(null);
-  const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <AppWrapper onSetContactOpen={setContactOpen}>
+    <AppWrapper>
       <RevealObserver />
       <Hero />
       <Projects onSelectProject={(project) => setSelectedProject(project)} />
       <Purpose />
-      <Approach onOpenContact={() => setContactOpen(true)} />
+      <Approach />
       {selectedProject && (
         <ProjectDialog
           project={selectedProject}
