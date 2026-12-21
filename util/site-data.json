@@ -2,7 +2,7 @@
   "brand": {
     "name": "Ektazept",
     "logoLight": "img/logo.png",
-    "logoDark": "img/logo-dark.png",
+    "logoDark": "/img/logo-dark.png",
     "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
   },
   "navigation": {
@@ -109,27 +109,27 @@
     "servicesStrip": [
       {
         "label": "IT support",
-        "href": "/services#it-support"
+        "href": "/services/it-support"
       },
       {
         "label": "Network & security",
-        "href": "/services#network"
+        "href": "/services/network-security"
       },
       {
         "label": "Cloud solutions",
-        "href": "/services#cloud"
+        "href": "/services/cloud-solutions"
       },
       {
         "label": "Web development",
-        "href": "/services#web-design"
+        "href": "/services/web-design-development"
       },
       {
         "label": "Custom software",
-        "href": "/services#custom-software"
+        "href": "/services/custom-software"
       },
       {
         "label": "SaaS products",
-        "href": "/services#saas"
+        "href": "/services/saas-products"
       }
     ],
     "exploreLinks": [
