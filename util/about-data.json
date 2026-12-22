@@ -1,0 +1,91 @@
+{
+  "intro": {
+    "eyebrow": "ABOUT EKTAZEPT",
+    "heading": "About us",
+    "summary": "Ektazept is an independent digital product studio. We partner with ambitious teams to design and build web applications, cloud systems, and SaaS products that solve real problems."
+  },
+  "who_we_are": {
+    "heading": "Who we are",
+    "paragraphs": [
+      "Ektazept is a small, focused team of engineers and product builders dedicated to creating technology that works well and scales reliably.",
+      "We work on custom software projects, cloud infrastructure, and our own products. We're built to move quickly, stay close to our partners, and deliver solutions that actually solve the problems they face."
+    ]
+  },
+  "what_we_do": {
+    "heading": "What we do",
+    "intro": "We help teams move their ideas into digital products. Our core capabilities include:",
+    "services": [
+      {
+        "title": "Web applications and digital experiences",
+        "description": "Responsive, fast, and user-focused web applications that solve real business problems."
+      },
+      {
+        "title": "Custom software and integrations",
+        "description": "Purpose-built tools and systems tailored to your workflow and infrastructure."
+      },
+      {
+        "title": "Cloud infrastructure and operations",
+        "description": "Setup, migration, security, and ongoing management of your cloud systems."
+      },
+      {
+        "title": "SaaS product development",
+        "description": "From concept through launch and beyond, we help build products people want to use."
+      }
+    ]
+  },
+  "who_we_serve": {
+    "heading": "Who we serve",
+    "paragraphs": [
+      "We work with startups, growth-stage companies, and teams within established organizations who need to move quickly and think clearly about their technology.",
+      "Whether you're starting a new product, modernizing existing systems, or scaling infrastructure, we bring focus and pragmatism to solving your most pressing technology challenges."
+    ]
+  },
+  "our_approach": {
+    "heading": "Our approach",
+    "intro": "We believe good technology starts with understanding the real problem.",
+    "principles": [
+      {
+        "title": "Listen first",
+        "description": "We spend time understanding your business, users, constraints, and goals before we design or build anything."
+      },
+      {
+        "title": "Think practically",
+        "description": "We favor solutions that work over solutions that look impressive. We prioritize clarity, maintainability, and what your team can actually use."
+      },
+      {
+        "title": "Build iteratively",
+        "description": "We work in stages, sharing progress often and adjusting based on feedback and new information."
+      },
+      {
+        "title": "Partner, don't disappear",
+        "description": "We're committed to seeing projects through. After launch, we stay involved to ensure success and support what comes next."
+      }
+    ]
+  },
+  "why_work_with_us": {
+    "heading": "Why work with us",
+    "points": [
+      {
+        "title": "Focused expertise",
+        "description": "We specialize in turning ideas into working software. We're not trying to be everything to everyone."
+      },
+      {
+        "title": "Direct communication",
+        "description": "You work with the same team throughout your project. No handoffs, no surprises."
+      },
+      {
+        "title": "Proven process",
+        "description": "We've built web applications, managed cloud infrastructure, launched SaaS products, and helped teams scale. We know what works."
+      },
+      {
+        "title": "Long-term partnership",
+        "description": "We care about your success beyond the initial project. We're here to support your growth."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Let's talk about your next project",
+    "description": "Have an idea you want to bring to life? Let's start with a conversation about what you're building and where you need help.",
+    "button_label": "Contact us"
+  }
+}

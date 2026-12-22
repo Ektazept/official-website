@@ -1,0 +1,130 @@
+{
+  "products": [
+    {
+      "id": "skillora",
+      "title": "Skillora",
+      "slug": "skillora",
+      "icon": "💼",
+      "category": "Marketplace",
+      "status": "Open Source",
+      "shortDescription": "Freelance marketplace",
+      "fullDescription": "A comprehensive freelance marketplace connecting skilled professionals with clients globally. Build your portfolio and find exciting projects.",
+      "features": [
+        "Professional Profiles",
+        "Project Bidding",
+        "Secure Payments",
+        "Rating System",
+        "Portfolio Showcase",
+        "Direct Messaging"
+      ],
+      "technologies": ["React", "Node.js", "MongoDB", "Stripe"],
+      "link": "https://github.com/DasinduDilvan/Skillora",
+      "external": true
+    },
+    {
+      "id": "motogp-prm",
+      "title": "MotoGP PRM",
+      "slug": "motogp-prm",
+      "icon": "🏍️",
+      "category": "Sports",
+      "status": "Live",
+      "shortDescription": "Motorsport companion",
+      "fullDescription": "Your ultimate MotoGP companion app. Get real-time updates, statistics, and insights about your favorite riders and races.",
+      "features": [
+        "Live Race Updates",
+        "Rider Statistics",
+        "Race Schedule",
+        "Standings Tracker",
+        "News Feed",
+        "Push Notifications"
+      ],
+      "technologies": ["Next.js", "React", "API Integration"],
+      "link": "https://motogpprm.vercel.app/",
+      "external": true
+    },
+    {
+      "id": "motodb",
+      "title": "MotoDB",
+      "slug": "motodb",
+      "icon": "📊",
+      "category": "Data",
+      "status": "Open Source",
+      "shortDescription": "Motorsport data platform",
+      "fullDescription": "A comprehensive open-source motorsport database with detailed statistics, historical racing data, and performance information. Explore driver records, race histories, and performance metrics.",
+      "features": [
+        "Historical Records",
+        "Driver Statistics",
+        "Race Data",
+        "Performance Metrics",
+        "Advanced Search",
+        "Data Export"
+      ],
+      "technologies": ["Database", "API", "Data Processing"],
+      "link": "https://github.com/vishwapramuditha/moto-db",
+      "external": true
+    },
+    {
+      "id": "opengov-sl",
+      "title": "OpenGov Sri Lanka",
+      "slug": "opengov-sl",
+      "icon": "🏛️",
+      "category": "Civic Tech",
+      "status": "Open Source",
+      "shortDescription": "Civic data project",
+      "fullDescription": "An open-source civic data project providing transparency and insights into government operations and public information.",
+      "features": [
+        "Government Data",
+        "Public Records",
+        "Transparency Reports",
+        "Data Analytics",
+        "Community Contributions",
+        "Open Source"
+      ],
+      "technologies": ["Open Source", "Data Analytics", "Community"],
+      "link": "https://github.com/vishwapramuditha/open-gov",
+      "external": true
+    },
+    {
+      "id": "postal-codes",
+      "title": "Sri Lanka Postal Codes",
+      "slug": "postal-codes-sl",
+      "icon": "📮",
+      "category": "Developer Tool",
+      "status": "Published",
+      "shortDescription": "Developer package",
+      "fullDescription": "A comprehensive NPM package providing Sri Lankan postal codes for developers. Easy integration for location-based services.",
+      "features": [
+        "Complete Postal Codes",
+        "Easy Integration",
+        "Well Documented",
+        "Zero Dependencies",
+        "Active Maintenance",
+        "Community Support"
+      ],
+      "technologies": ["NPM", "JavaScript", "Node.js"],
+      "link": "https://www.npmjs.com/package/sri-lanka-postal-codes",
+      "external": true
+    },
+    {
+      "id": "cosmic-explorer",
+      "title": "Cosmic Explorer",
+      "slug": "cosmic-explorer",
+      "icon": "🚀",
+      "category": "Education",
+      "status": "Open Source",
+      "shortDescription": "NASA-powered web app",
+      "fullDescription": "Explore the universe with NASA data. An interactive web application showcasing stunning space imagery and cosmic discoveries.",
+      "features": [
+        "NASA Data Integration",
+        "Image Gallery",
+        "Discovery Information",
+        "Interactive Exploration",
+        "Educational Content",
+        "Real-time Updates"
+      ],
+      "technologies": ["NASA API", "React", "Web Technologies"],
+      "link": "https://github.com/vishwapramuditha/cosmic-explorer",
+      "external": true
+    }
+  ]
+}

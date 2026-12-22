@@ -1,0 +1,88 @@
+{
+  "email": "hello@ektazept.com",
+  "phoneNumber": "94713218931",
+  "contactOptions": [
+    {
+      "id": "email",
+      "order": 1,
+      "title": "Email us directly",
+      "description": "hello@ektazept.com",
+      "icon": "✉️",
+      "type": "email",
+      "href": "mailto:hello@ektazept.com"
+    },
+    {
+      "id": "whatsapp",
+      "order": 2,
+      "title": "Chat on WhatsApp",
+      "description": "+94 71 321 8931",
+      "icon": "💬",
+      "type": "whatsapp",
+      "phoneNumber": "94713218931",
+      "draftMessage": "Hi Ektazept team,\nI'd like to discuss a project with you.\nPlease let me know when you're available.\nThanks!"
+    },
+    {
+      "id": "linkedin",
+      "order": 3,
+      "title": "Connect on LinkedIn",
+      "description": "Ektazept",
+      "icon": "🔗",
+      "type": "social",
+      "href": "https://www.linkedin.com/company/ektazept"
+    },
+    {
+      "id": "instagram",
+      "order": 4,
+      "title": "Follow on Instagram",
+      "description": "@ektazept",
+      "icon": "📸",
+      "type": "social",
+      "href": "https://www.instagram.com/ektazept"
+    }
+  ],
+  "pageData": {
+    "eyebrow": "Get in touch",
+    "heading": "Let's work together",
+    "description": "Have a project in mind? We'd love to hear from you. Reach out using any of the options below.",
+    "form": {
+      "heading": "Send us a message",
+      "subheading": "We'll get back to you as soon as possible.",
+      "emailLabel": "Email or contact",
+      "emailPlaceholder": "your@email.com",
+      "subjectLabel": "Subject",
+      "subjectPrompt": "Select a subject",
+      "subjects": [
+        {
+          "id": "project",
+          "label": "Project enquiry",
+          "draft": "Hi Ektazept team,\n\nI have a project in mind and would like to discuss it with you.\n\nProject details:\n[Describe your project here]\n\nThanks!"
+        },
+        {
+          "id": "web-design",
+          "label": "Website design & development",
+          "draft": "Hi Ektazept team,\n\nI'm looking for website design and development services.\n\nProject scope:\n[Describe what you need]\n\nThanks!"
+        },
+        {
+          "id": "software",
+          "label": "Custom software or SaaS product",
+          "draft": "Hi Ektazept team,\n\nI need help building a custom software solution or SaaS product.\n\nRequirements:\n[Describe your requirements]\n\nThanks!"
+        },
+        {
+          "id": "it-support",
+          "label": "IT support, cloud or security",
+          "draft": "Hi Ektazept team,\n\nI'm interested in IT support, cloud services, or security solutions.\n\nWhat I need:\n[Describe your needs]\n\nThanks!"
+        },
+        {
+          "id": "partnership",
+          "label": "Partnership or packages",
+          "draft": "Hi Ektazept team,\n\nI'd like to explore partnership or package opportunities with Ektazept.\n\nDetails:\n[Tell us more about your interest]\n\nThanks!"
+        }
+      ],
+      "descriptionLabel": "Description",
+      "descriptionHelper": "You can edit this message before sending.",
+      "submitButton": "Send message",
+      "successMessage": "Thank you! We'll review your message and get back to you soon.",
+      "errorMessage": "There was an error sending your message. Please try again."
+    }
+  }
+}

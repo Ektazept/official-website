@@ -1,0 +1,222 @@
+/* Contact Dialog Styles */
+.contact-dialog {
+  width: min(820px, calc(100vw - 28px));
+}
+
+.contact-dialog-panel {
+  padding: 36px clamp(22px, 4vw, 40px) 35px;
+}
+
+.contact-dialog-intro {
+  max-width: 640px;
+  padding-right: 42px;
+  margin-bottom: 24px;
+}
+
+.contact-dialog-intro h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 clamp(29px, 4.6vw, 42px) / 1.1 var(--display);
+  letter-spacing: -0.055em;
+}
+
+.contact-dialog-intro > p:last-child {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.contact-dialog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 18px;
+}
+
+/* the script adds this class when the message form is opened */
+.contact-dialog-layout.has-composer {
+  grid-template-columns: minmax(215px, 0.78fr) minmax(0, 1.22fr);
+}
+
+.contact-options {
+  display: grid;
+  gap: 9px;
+}
+
+.contact-option {
+  display: grid;
+  grid-template-columns: 38px 1fr 18px;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e2eaf4;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.contact-option:hover {
+  transform: translateY(-2px);
+  border-color: #b8d1ff;
+  background: #f9fbff;
+}
+
+.contact-option:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.contact-option-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.contact-option:nth-child(2) .contact-option-icon {
+  background: #f4efff;
+  color: var(--violet);
+}
+
+.contact-icon-whatsapp {
+  background: #eff6ff !important;
+  color: #0052ff !important;
+}
+
+.contact-option strong,
+.contact-option small {
+  display: block;
+}
+
+.contact-option strong {
+  font: 700 12px / 1.35 var(--display);
+}
+
+.contact-option small {
+  margin-top: 3px;
+  color: #718096;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.contact-option > b {
+  color: var(--blue);
+  font-size: 15px;
+}
+
+.contact-disclaimer {
+  margin: 2px 2px 0;
+  color: #7b8798;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.message-composer {
+  display: grid;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #e2eaf4;
+  border-radius: 17px;
+  background: #f8fbff;
+}
+
+.composer-heading {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.composer-heading strong {
+  font: 700 14px var(--display);
+}
+
+.composer-heading span {
+  color: #718096;
+  font-size: 10px;
+}
+
+.message-composer label {
+  margin-top: 3px;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.message-composer label span {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.message-composer input,
+.message-composer textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid #dbe4ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  font: 12px / 1.5 var(--sans);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.message-composer textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.message-composer input:focus,
+.message-composer textarea:focus {
+  border-color: #00a7ef;
+  box-shadow: 0 0 0 3px #00b4ff20;
+}
+
+.composer-submit {
+  justify-self: start;
+  margin-top: 5px;
+  border-radius: 12px;
+}
+
+.composer-note {
+  margin: 0;
+  color: #718096;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .contact-dialog-panel {
+    padding: 28px 19px 23px;
+  }
+
+  .contact-dialog-intro {
+    padding-right: 35px;
+    margin-bottom: 18px;
+  }
+
+  .contact-dialog-layout.has-composer {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-option {
+    padding: 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-dialog {
+    width: calc(100vw - 20px);
+  }
+}

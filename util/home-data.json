@@ -1,0 +1,186 @@
+{
+  "hero": {
+    "eyebrow": "Your idea, our shared journey",
+    "verbs": [
+      "discover",
+      "plan",
+      "design",
+      "build",
+      "launch",
+      "grow"
+    ],
+    "titleSuffix": "your big idea.",
+    "copy": "From the first conversation to the next stage of growth, we partner with you to shape bold ideas into digital products people love.",
+    "capabilitiesHeading": "How we can help",
+    "capabilitiesNote": "Good ideas. Clear next steps.",
+    "capabilities": [
+      {
+        "num": "01",
+        "title": "Move to Digital Strategy",
+        "description": "Plan simple next steps for growing your business online.",
+        "href": "/services#cloud"
+      },
+      {
+        "num": "02",
+        "title": "Make Everyday Work Easier",
+        "description": "Set up reliable tools, cloud systems, and security.",
+        "href": "/services#it-support"
+      },
+      {
+        "num": "03",
+        "title": "Build Something Unique",
+        "description": "Design web apps, custom software, and SaaS products.",
+        "href": "/services#custom-software"
+      }
+    ],
+    "slides": [
+      {
+        "id": "slide-1",
+        "step": "01",
+        "label": "Discover",
+        "title": "Start with a conversation",
+        "img": "img/01.jpeg",
+        "alt": "A small startup team discussing ideas around a table"
+      },
+      {
+        "id": "slide-2",
+        "step": "02",
+        "label": "Analyze",
+        "title": "Find the signal in the detail",
+        "img": "img/02.jpeg",
+        "alt": "A product team reviewing research and insights"
+      },
+      {
+        "id": "slide-3",
+        "step": "03",
+        "label": "Develop",
+        "title": "Make the idea real",
+        "img": "img/03.jpeg",
+        "alt": "A designer and engineer building a digital product"
+      },
+      {
+        "id": "slide-4",
+        "step": "04",
+        "label": "Deploy",
+        "title": "Bring it into the world",
+        "img": "img/04.jpeg",
+        "alt": "A team celebrating a product launch"
+      },
+      {
+        "id": "slide-5",
+        "step": "05",
+        "label": "Grow",
+        "title": "Keep growing, together",
+        "img": "img/05.jpeg",
+        "alt": "Founders and partners discussing the next stage of growth"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-1",
+      "kind": "MARKETPLACE",
+      "artClass": "art-skillora",
+      "name": "Skillora",
+      "short": "A freelance marketplace for creative and technical projects.",
+      "prompt": "Select to explore",
+      "img": "img/Skillora-Freelance-Marketplace.png",
+      "imgAlt": "Illustrative freelance marketplace interface artwork, not an official logo",
+      "details": {
+        "summary": "Skillora connects clients and freelancers for design, video, and IT work, with project posting, applications, payments, and reviews.",
+        "badges": ["Project posting", "Freelancer applications", "Payments & reviews"],
+        "links": [
+          {
+            "label": "View project ↗",
+            "href": "https://github.com/DasinduDilvan/Skillora"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proj-2",
+      "kind": "CIVIC DATA",
+      "artClass": "art-opengov",
+      "name": "OpenGov Sri Lanka",
+      "short": "A citizen-facing government and economic transparency dashboard.",
+      "prompt": "Select to explore",
+      "img": "img/Skillora-Freelance-Marketplace.png",
+      "imgAlt": "Official OpenGov Sri Lanka project banner showing Colombo",
+      "details": {
+        "summary": "Explore public economic information, government spending, development projects, and elected representatives in one transparency-focused experience.",
+        "badges": ["Public spending", "Development projects", "Representatives"],
+        "links": [
+          {
+            "label": "View project ↗",
+            "href": "https://github.com/vishwapramuditha/open-gov"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proj-3",
+      "kind": "SPACE EXPLORATION",
+      "artClass": "art-cosmic",
+      "name": "Cosmic Explorer",
+      "short": "An interactive astronomy experience powered by NASA data.",
+      "prompt": "Select to explore",
+      "img": "img/Skillora-Freelance-Marketplace.png",
+      "imgAlt": "Illustrative space exploration interface artwork, not an official logo",
+      "details": {
+        "summary": "Explore astronomy imagery, Mars rover photos, Earth views, NASA's image library, and near-Earth objects in an interactive web experience.",
+        "badges": ["NASA imagery", "Mars rover photos", "Near-Earth objects"],
+        "links": [
+          {
+            "label": "View project ↗",
+            "href": "https://github.com/vishwapramuditha/cosmic-explorer"
+          }
+        ]
+      }
+    }
+  ],
+  "purpose": {
+    "eyebrow": "Why Ektazept",
+    "title": "Build with intention.\nMove forward with clarity.",
+    "description": "Good technology starts with understanding the people and purpose behind it.",
+    "vision": {
+      "heading": "A future where technology makes progress feel possible.",
+      "copy": "We want useful digital experiences and dependable systems to be within reach for every ambitious team."
+    },
+    "mission": {
+      "heading": "Turn ideas and everyday challenges into meaningful solutions.",
+      "copy": "We listen first, work closely with our partners, and deliver practical technology that can grow with them."
+    }
+  },
+  "approach": {
+    "eyebrow": "A clear working path",
+    "title": "From first thought to what's next.",
+    "description": "A collaborative process keeps the right questions, decisions, and people connected at every stage.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Discover",
+        "copy": "Understand your goals, users, constraints, and the real problem to solve."
+      },
+      {
+        "num": "02",
+        "title": "Plan & design",
+        "copy": "Agree on priorities and shape a practical plan before building."
+      },
+      {
+        "num": "03",
+        "title": "Build & refine",
+        "copy": "Develop in clear steps, sharing progress and improving with feedback."
+      },
+      {
+        "num": "04",
+        "title": "Launch & grow",
+        "copy": "Prepare for launch, support the handover, and keep improving over time."
+      }
+    ],
+    "cta": {
+      "kicker": "HAVE A GOOD IDEA?",
+      "heading": "Let's make the next step clear.",
+      "copy": "From dependable IT to digital products, we can help you move forward."
+    }
+  }
+}

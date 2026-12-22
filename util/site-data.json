@@ -1,0 +1,178 @@
+{
+  "brand": {
+    "name": "Ektazept",
+    "logoLight": "img/logo.png",
+    "logoDark": "/img/logo-dark.png",
+    "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
+  },
+  "navigation": {
+    "about": {
+      "label": "About",
+      "href": "/about"
+    },
+    "servicesDropdown": {
+      "label": "Services",
+      "items": [
+        {
+          "title": "IT Support & Infrastructure Management",
+          "slug": "it-support"
+        },
+        {
+          "title": "Network, Security & Connectivity",
+          "slug": "network-security"
+        },
+        {
+          "title": "Cloud Solutions & Management",
+          "slug": "cloud-solutions"
+        },
+        {
+          "title": "Web Design & Development",
+          "slug": "web-design-development"
+        },
+        {
+          "title": "Custom Software Development",
+          "slug": "custom-software"
+        },
+        {
+          "title": "SaaS Product Development",
+          "slug": "saas-products"
+        }
+      ]
+    },
+    "productsDropdown": {
+      "label": "Products",
+      "items": [
+        {
+          "title": "Skillora",
+          "slug": "skillora",
+          "external": false
+        },
+        {
+          "title": "MotoGP PRM",
+          "slug": "motogp-prm",
+          "external": false
+        },
+        {
+          "title": "MotoDB",
+          "slug": "motodb",
+          "external": false
+        },
+        {
+          "title": "OpenGov Sri Lanka",
+          "slug": "opengov-sl",
+          "external": false
+        },
+        {
+          "title": "Sri Lanka Postal Codes",
+          "slug": "postal-codes-sl",
+          "external": false
+        },
+        {
+          "title": "Cosmic Explorer",
+          "slug": "cosmic-explorer",
+          "external": false
+        }
+      ]
+    },
+    "packagesDropdown": {
+      "label": "Packages",
+      "items": [
+        {
+          "title": "Launchfolio",
+          "description": "Startup launch",
+          "href": "/packages#launchfolio"
+        },
+        {
+          "title": "SoloSell",
+          "description": "Solo business",
+          "href": "/packages#solosell"
+        },
+        {
+          "title": "Storefront Pro",
+          "description": "Commerce",
+          "href": "/packages#storefront-pro"
+        },
+        {
+          "title": "Enterprise Nexus",
+          "description": "Enterprise",
+          "href": "/packages#enterprise-nexus"
+        }
+      ]
+    },
+    "contactButtonLabel": "Contact us"
+  },
+  "admin": {
+    "username": "admin",
+    "password": "admin"
+  },
+  "footer": {
+    "servicesStrip": [
+      {
+        "label": "IT support",
+        "href": "/services/it-support"
+      },
+      {
+        "label": "Network & security",
+        "href": "/services/network-security"
+      },
+      {
+        "label": "Cloud solutions",
+        "href": "/services/cloud-solutions"
+      },
+      {
+        "label": "Web development",
+        "href": "/services/web-design-development"
+      },
+      {
+        "label": "Custom software",
+        "href": "/services/custom-software"
+      },
+      {
+        "label": "SaaS products",
+        "href": "/services/saas-products"
+      }
+    ],
+    "exploreLinks": [
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "About us",
+        "href": "/about"
+      },
+      {
+        "label": "Packages",
+        "href": "/packages"
+      }
+    ],
+    "contactLinks": [
+      {
+        "label": "Email us",
+        "href": "mailto:hello@ektazept.com",
+        "external": false
+      },
+      {
+        "label": "Contact us",
+        "href": "/contact",
+        "external": false
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/",
+        "external": true
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/",
+        "external": true
+      }
+    ],
+    "copyrightText": "Ektazept. Made with intention.",
+    "privacyHref": "/privacy"
+  }
+}
