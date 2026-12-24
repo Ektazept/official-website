@@ -39,6 +39,14 @@
     scrollbar-width: thin;
 }
 .shell aside h2, .shell aside p { margin: 24px 12px 6px; color: #627189; font-size: 12px; }
+.row { display: grid; grid-template-rows: 1fr; overflow: clip; }
+.row > div { overflow: hidden; }
+.shell aside nav a:focus-visible { outline-offset: -2px; }
+.row[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+    .row { transition: grid-template-rows 200ms ease, opacity 150ms ease, visibility 200ms; }
+    .shell aside nav a { transition: background-color 150ms, color 150ms; }
+}
 .shell aside nav a:hover { background: #edf1f6; }
 .shell aside nav a[aria-current] { background: #e4edff; color: #234ec1; font-weight: 700; }
 .shell main > h1 { padding: 24px 36px; font-size: 24px; letter-spacing: -.03em; border-bottom: 1px solid #edf0f5; }

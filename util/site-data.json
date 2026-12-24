@@ -101,10 +101,6 @@
     },
     "contactButtonLabel": "Contact us"
   },
-  "admin": {
-    "username": "admin",
-    "password": "admin"
-  },
   "footer": {
     "servicesStrip": [
       {

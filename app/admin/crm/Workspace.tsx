@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { MODULES, NAV_SECTIONS } from './modules';
 import { Figtree } from 'next/font/google';
 import Icon from './Icon';
@@ -12,15 +12,40 @@ import styles from './workspace.module.css';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
 
-export default function Workspace({ children }: { children: React.ReactNode }) {
+export default function Workspace({ children, hidden, editing = false }: {
+    children: React.ReactNode; hidden: string[]; editing?: boolean;
+}) {
+    const router = useRouter();
+    const snapshot = JSON.stringify(hidden);
+    useEffect(() => {
+        if (editing) return;
+        const controller = new AbortController();
+        async function sync() {
+            if (document.hidden) return;
+            try {
+                const response = await fetch('/api/admin/navigation', {
+                    cache: 'no-store', signal: controller.signal,
+                });
+                if (response.ok && JSON.stringify(await response.json()) !== snapshot) router.refresh();
+            } catch {
+                // Keep the current menu while offline.
+            }
+        }
+        const timer = window.setInterval(sync, 15000);
+        window.addEventListener('focus', sync);
+        return () => {
+            controller.abort();
+            window.clearInterval(timer);
+            window.removeEventListener('focus', sync);
+        };
+    }, [editing, router, snapshot]);
     const { module: activeModule = 'dashboard' } = useParams();
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const filter = query.trim().toLowerCase();
-    const sections = NAV_SECTIONS.map(({ title, items }) => ({
-        title,
-        items: items.filter(id => MODULES[id].toLowerCase().includes(filter)),
-    })).filter(section => section.items.length);
+    const visible = new Set(NAV_SECTIONS.flatMap(({ items }) =>
+        items.filter(id => !hidden.includes(id) && MODULES[id].toLowerCase().includes(filter))
+    ));
 
     function close() {
         setOpen(false);
@@ -45,16 +70,22 @@ export default function Workspace({ children }: { children: React.ReactNode }) {
                         value={query} onChange={event => setQuery(event.target.value)} />
                 </label>
                 <nav aria-label="Modules">
-                    {!sections.length && <p>No modules found</p>}
-                    {sections.map(({ title, items }) => (
+                    {!visible.size && <p>No modules found</p>}
+                    {NAV_SECTIONS.map(({ title, items }) => (
                         <section key={title}>
-                            <h2>{title}</h2>
+                            <div className={styles.row} inert={!items.some(id => visible.has(id))}>
+                                <div><h2>{title}</h2></div>
+                            </div>
                             {items.map(id => (
-                                <Link key={id} href={id === 'dashboard' ? '/admin' : `/admin/crm/${id}`} onClick={close}
+                              <div key={id} className={styles.row} inert={!visible.has(id)}>
+                               <div>
+                                <Link href={id === 'dashboard' ? '/admin' : `/admin/crm/${id}`} onClick={close}
                                     aria-current={activeModule === id ? 'page' : undefined}>
                                     <Icon name={id} />
                                     {MODULES[id]}
                                 </Link>
+                               </div>
+                              </div>
                             ))}
                         </section>
                     ))}

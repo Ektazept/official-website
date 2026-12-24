@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import siteData from '@/util/site-data.json';
-
-const ADMIN_USERNAME = siteData.admin.username;
-const ADMIN_PASSWORD = siteData.admin.password;
+import { adminCredentials, sessionLifetime, signSession } from '@/lib/adminAuth';
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,9 +12,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-      // Create a simple session token (in production, use proper JWT)
-      const token = Buffer.from(`${username}:${Date.now()}`).toString('base64');
+    const credentials = adminCredentials();
+    if (!credentials) {
+      return NextResponse.json({ error: 'Admin login is not configured' }, { status: 503 });
+    }
+    if (username === credentials.username && password === credentials.password) {
+      const token = signSession(credentials, Date.now() + sessionLifetime * 1000);
 
       const response = NextResponse.json(
         { success: true, message: 'Login successful' },
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
-        maxAge: 60 * 60 * 24, // 24 hours
+        maxAge: sessionLifetime,
       });
 
       return response;
@@ -38,8 +38,7 @@ export async function POST(request: NextRequest) {
       { error: 'Invalid username or password' },
       { status: 401 }
     );
-  } catch (error: any) {
-    console.error('Auth error:', error);
+  } catch {
     return NextResponse.json(
       { error: 'Authentication failed' },
       { status: 500 }
@@ -47,7 +46,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   // Logout endpoint
   const response = NextResponse.json(
     { success: true, message: 'Logged out successfully' },

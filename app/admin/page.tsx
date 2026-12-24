@@ -4,6 +4,7 @@ import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
 import Workspace from './crm/Workspace';
 import Dashboard from './dashboard';
+import { loadNavigation } from '@/lib/navigation';
 
 export const metadata = { title: 'Dashboard · Ektazept ERP' };
 
@@ -12,6 +13,7 @@ export default async function AdminPage({ searchParams }: {
 }) {
   if (!(await getAdminSession())) redirect('/admin/login');
 
+  const hidden = await loadNavigation() ?? [];
   const overview = (await searchParams).tab === 'overview';
   const messages = await loadMessages().catch((error: unknown) => {
     console.error('Inbox unavailable', error instanceof Error ? error.name : 'Unknown error');
@@ -19,7 +21,7 @@ export default async function AdminPage({ searchParams }: {
   });
 
   return (
-    <Workspace>
+    <Workspace hidden={hidden}>
       <Dashboard overview={overview} initialMessages={messages} />
     </Workspace>
   );
