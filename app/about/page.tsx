@@ -1,5 +1,6 @@
 "use client";
 
+import siteData from "@/util/site-data.json";
 import ServiceGrid from "@/components/listing/service-grid";
 import Link from "next/link";
 import AppWrapper from "../app";
@@ -30,7 +31,7 @@ export default function AboutPage() {
           <div className="eyebrow">{aboutData.intro.eyebrow}</div>
           <h1>{aboutData.intro.heading}</h1>
           <p className="hero-summary">{aboutData.intro.summary}</p>
-          <nav className="about-listings" aria-label="Explore Ektazept">
+          <nav className="about-listings" aria-label={aboutData.exploreLabel}>
             {listingLinks.map(({ href, label }) => (
               <Link key={href} href={href}>
                 {label} <span aria-hidden="true">→</span>
@@ -112,7 +113,7 @@ export default function AboutPage() {
         <div className="wrap">
           <h2>{aboutData.cta.heading}</h2>
           <p>{aboutData.cta.description}</p>
-          <Link href="/contact" className="button">
+          <Link href={siteData.ui.contactHref} className="button">
             {aboutData.cta.button_label}
           </Link>
         </div>

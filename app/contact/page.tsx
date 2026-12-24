@@ -20,7 +20,7 @@ function ContactFormContent() {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const subject = contactData.pageData.form.subjects.find(item => item.id === selectedSubject);
   const template = plan && selectedSubject === 'package-inquiry'
-    ? `Hi Ektazept team,\n\nI'm interested in the ${plan.name} package.\n\nMy requirements and goals:\n\nThanks!`
+    ? contactData.feedback.packageDraft.replace('{name}', plan.name)
     : subject?.draft ?? '';
   const description = drafts[selectedSubject] ?? drafts[''] ?? template;
   const [submitted, setSubmitted] = useState(false);
@@ -32,19 +32,19 @@ function ContactFormContent() {
     setError('');
 
     if (!visitorName.trim()) {
-      setError('Please enter your name.');
+      setError(contactData.feedback.missingName);
       return;
     }
     if (!visitorEmail.trim()) {
-      setError('Please enter your email address.');
+      setError(contactData.feedback.missingEmail);
       return;
     }
     if (!selectedSubject) {
-      setError('Please select a subject.');
+      setError(contactData.feedback.missingSubject);
       return;
     }
     if (!description.trim()) {
-      setError('Please enter a message.');
+      setError(contactData.feedback.missingMessage);
       return;
     }
 
@@ -147,8 +147,8 @@ function ContactFormContent() {
                   {/* Name Field */}
                   <div className="form-group">
                     <label htmlFor="visitorName">
-                      Name
-                      <span className="required" aria-label="required">*</span>
+                      {contactData.feedback.name}
+                      <span className="required" aria-label={contactData.feedback.required}>*</span>
                     </label>
                     <input
                       id="visitorName"
@@ -157,7 +157,7 @@ function ContactFormContent() {
                       type="text"
                       value={visitorName}
                       onChange={(e) => setVisitorName(e.target.value)}
-                      placeholder="Your name"
+                      placeholder={contactData.feedback.namePlaceholder}
                       required
                       disabled={submitted || loading}
                     />
@@ -167,7 +167,7 @@ function ContactFormContent() {
                   <div className="form-group">
                     <label htmlFor="visitorEmail">
                       {contactData.pageData.form.emailLabel}
-                      <span className="required" aria-label="required">*</span>
+                      <span className="required" aria-label={contactData.feedback.required}>*</span>
                     </label>
                     <input
                       id="visitorEmail"
@@ -185,7 +185,7 @@ function ContactFormContent() {
                   <div className="form-group">
                     <label htmlFor="subject">
                       {contactData.pageData.form.subjectLabel}
-                      <span className="required" aria-label="required">*</span>
+                      <span className="required" aria-label={contactData.feedback.required}>*</span>
                     </label>
                     <select
                       id="subject"
@@ -207,7 +207,7 @@ function ContactFormContent() {
                   <div className="form-group">
                     <label htmlFor="description">
                       {contactData.pageData.form.descriptionLabel}
-                      <span className="required" aria-label="required">*</span>
+                      <span className="required" aria-label={contactData.feedback.required}>*</span>
                     </label>
                     <textarea
                       id="description"
@@ -228,7 +228,7 @@ function ContactFormContent() {
                   {submitted && (
                     <div role="status" className="form-success">
                       {contactData.pageData.form.successMessage}
-                      <button type="button" onClick={() => setSubmitted(false)}>Send another message</button>
+                      <button type="button" onClick={() => setSubmitted(false)}>{contactData.feedback.another}</button>
                     </div>
                   )}
 
@@ -239,7 +239,7 @@ function ContactFormContent() {
                     className="button form-submit"
                     disabled={submitted || loading}
                   >
-                    {loading ? 'Sending...' : contactData.pageData.form.submitButton}
+                    {loading ? contactData.feedback.sending : contactData.pageData.form.submitButton}
                   </button>
                 </form>
               </div>
@@ -253,7 +253,7 @@ function ContactFormContent() {
 
 export default function ContactPage() {
   return (
-    <Suspense fallback={<div style={{ padding: '3rem 0', minHeight: '60vh' }}>Loading...</div>}>
+    <Suspense fallback={<div style={{ padding: '3rem 0', minHeight: '60vh' }}>{contactData.feedback.loading}</div>}>
       <ContactFormContent />
     </Suspense>
   );

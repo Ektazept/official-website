@@ -1,8 +1,9 @@
+import { createAdminSession, sessionSeconds } from "@/lib/adminAuth";
+import { api } from "@/util/admin-data.json";
 import { NextRequest, NextResponse } from 'next/server';
-import siteData from '@/util/site-data.json';
 
-const ADMIN_USERNAME = siteData.admin.username;
-const ADMIN_PASSWORD = siteData.admin.password;
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,17 +11,16 @@ export async function POST(request: NextRequest) {
 
     if (!username || !password) {
       return NextResponse.json(
-        { error: 'Username and password required' },
+        { error: api.required },
         { status: 400 }
       );
     }
 
     if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-      // Create a simple session token (in production, use proper JWT)
-      const token = Buffer.from(`${username}:${Date.now()}`).toString('base64');
+      const token = createAdminSession();
 
       const response = NextResponse.json(
-        { success: true, message: 'Login successful' },
+        { success: true, message: api.login },
         { status: 200 }
       );
 
@@ -28,29 +28,29 @@ export async function POST(request: NextRequest) {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
-        maxAge: 60 * 60 * 24, // 24 hours
+        maxAge: sessionSeconds,
       });
 
       return response;
     }
 
     return NextResponse.json(
-      { error: 'Invalid username or password' },
+      { error: api.invalid },
       { status: 401 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error('Auth error:', error);
     return NextResponse.json(
-      { error: 'Authentication failed' },
+      { error: api.failed },
       { status: 500 }
     );
   }
 }
 
-export async function GET(request: NextRequest) {
+export async function DELETE() {
   // Logout endpoint
   const response = NextResponse.json(
-    { success: true, message: 'Logged out successfully' },
+    { success: true, message: api.logout },
     { status: 200 }
   );
 

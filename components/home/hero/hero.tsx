@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import homeData from "@/util/home-data.json";
 import NetworkBackground from "@/components/network-background/network-background";
@@ -27,39 +28,32 @@ export default function Hero() {
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const slides = homeData.hero.slides;
-  const timerRef = useRef<any>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const showSlide = (index: number) => {
-    const nextIdx = (index + slides.length) % slides.length;
-    setCurrentSlide(nextIdx);
-    // Restart the timer when user manually changes slide
+  const stopTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
-    if (typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      timerRef.current = setInterval(() => {
-        setCurrentSlide((prev) => (prev + 1) % slides.length);
-      }, 5200);
-    }
-  };
+  }, []);
 
-  const handlePrevSlide = () => showSlide(currentSlide - 1);
-  const handleNextSlide = () => showSlide(currentSlide + 1);
-
-  const stopTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-  };
-
-  const startTimer = () => {
-    if (typeof window === "undefined") return;
+  const startTimer = useCallback(() => {
+    stopTimer();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     timerRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5200);
-  };
+  }, [slides.length, stopTimer]);
 
   useEffect(() => {
     startTimer();
-    return () => stopTimer();
-  }, [slides.length]);
+    return stopTimer;
+  }, [startTimer, stopTimer]);
+
+  const showSlide = (index: number) => {
+    setCurrentSlide((index + slides.length) % slides.length);
+    startTimer();
+  };
+
+  const handlePrevSlide = () => showSlide(currentSlide - 1);
+  const handleNextSlide = () => showSlide(currentSlide + 1);
 
   const activeSlideData = slides[currentSlide] || slides[0];
 
@@ -78,7 +72,7 @@ export default function Hero() {
         <div className="reveal">
           <div className="eyebrow">{homeData.hero.eyebrow}</div>
           <h1 className="hero-title">
-            We{" "}
+            {homeData.heroLabels.prefix}{" "}
             <span id="heroVerb" className={`hero-verb ${isChangingVerb ? "is-changing" : ""}`}>
               {homeData.hero.verbs[verbIndex]}
             </span>
@@ -88,7 +82,7 @@ export default function Hero() {
 
           <p className="hero-copy">{homeData.hero.copy}</p>
 
-          <div className="hero-capabilities" aria-label="Simple ways we can help your business">
+          <div className="hero-capabilities" aria-label={homeData.heroLabels.capabilities}>
             <div className="capabilities-heading">
               <span>{homeData.hero.capabilitiesHeading}</span>
               <span className="capabilities-note">{homeData.hero.capabilitiesNote}</span>
@@ -116,7 +110,7 @@ export default function Hero() {
         <div
           id="heroShowcase"
           className="hero-showcase reveal"
-          aria-label="How we work together slideshow"
+          aria-label={homeData.heroLabels.slideshow}
           onMouseEnter={stopTimer}
           onMouseLeave={startTimer}
           onFocus={stopTimer}
@@ -128,7 +122,7 @@ export default function Hero() {
                 key={slide.id}
                 className={`slide ${idx === currentSlide ? "is-active" : ""}`}
               >
-                <img src={slide.img} alt={slide.alt} />
+                <Image fill sizes="(max-width: 850px) 100vw, 50vw" src={slide.img} alt={slide.alt} />
               </figure>
             ))}
           </div>
@@ -137,9 +131,9 @@ export default function Hero() {
 
           <div className="showcase-top">
             <span className="live-dot" />
-            <span>From idea to impact</span>
+            <span>{homeData.heroLabels.caption}</span>
             <span className="showcase-count">
-              <span id="slideCurrent">{activeSlideData.step}</span> / 05
+              <span id="slideCurrent">{activeSlideData.step}</span> / {String(slides.length).padStart(2, "0")}
             </span>
           </div>
 
@@ -155,7 +149,7 @@ export default function Hero() {
               <button
                 type="button"
                 className="slide-control prev"
-                aria-label="Previous slide"
+                aria-label={homeData.heroLabels.previous}
                 onClick={handlePrevSlide}
               >
                 ←
@@ -163,7 +157,7 @@ export default function Hero() {
               <button
                 type="button"
                 className="slide-control next"
-                aria-label="Next slide"
+                aria-label={homeData.heroLabels.next}
                 onClick={handleNextSlide}
               >
                 →
@@ -171,13 +165,13 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="slide-progress" aria-label="Choose a slideshow image">
+          <div className="slide-progress" aria-label={homeData.heroLabels.choose}>
             {slides.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 className={`progress-dot ${idx === currentSlide ? "active" : ""}`}
-                aria-label={`Show slide ${idx + 1}`}
+                aria-label={homeData.heroLabels.show.replace("{number}", String(idx + 1))}
                 aria-pressed={idx === currentSlide}
                 onClick={() => showSlide(idx)}
               >

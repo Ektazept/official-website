@@ -1,8 +1,9 @@
+import siteData from "@/util/site-data.json";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Detail, { Checklist } from "@/components/listing/detail";
 import ServiceIcon from "@/components/service-icon/service-icon";
-import { services } from "@/util/services-data.json";
+import { detail, services } from "@/util/services-data.json";
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -11,16 +12,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <Detail
-      section="Services"
-      label="Our services"
+      section={siteData.navigation.servicesDropdown}
+      label={detail.label}
       title={service.title}
       description={service.fullDescription}
       icon={<ServiceIcon name={service.icon} size={56} />}
-      action={<Link href="/contact" className="button">Discuss your project →</Link>}
-      question="Have a question about this service?"
+      action={<Link href={siteData.ui.contactHref} className="button">{detail.action} →</Link>}
+      question={detail.question}
     >
-      <Checklist title="What’s included" items={service.features} />
-      <Checklist title="How it helps" items={service.benefits} />
+      <Checklist title={detail.features} items={service.features} />
+      <Checklist title={detail.benefits} items={service.benefits} />
     </Detail>
   );
 }

@@ -1,5 +1,7 @@
 'use client';
 
+import siteData from "@/util/site-data.json";
+import admin from "@/util/admin-data.json";
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -33,19 +35,19 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
         }}>
             <button className={styles.toggle} aria-expanded={open} aria-controls="modules"
                 onClick={() => setOpen(!open)}>
-                <Icon name="sidebar" /> {open ? 'Close' : 'Modules'}
+                <Icon name="sidebar" /> {open ? admin.crm.close : admin.crm.modules}
             </button>
             <aside id="modules" className={open ? styles.open : undefined}>
                 <Link className={styles.brand} href="/admin/crm/dashboard" onClick={close}>
-                    <Image src={brand} width={30} height={30} alt="" /> Ektazept
+                    <Image src={brand} width={30} height={30} alt="" /> {siteData.brand.name}
                 </Link>
                 <label>
                     <Icon name="search" size={16} />
-                    <input type="search" placeholder="Find a module" aria-label="Find a module"
+                    <input type="search" placeholder={admin.crm.search} aria-label={admin.crm.search}
                         value={query} onChange={event => setQuery(event.target.value)} />
                 </label>
-                <nav aria-label="Modules">
-                    {!sections.length && <p>No modules found</p>}
+                <nav aria-label={admin.crm.modules}>
+                    {!sections.length && <p>{admin.crm.noResults}</p>}
                     {sections.map(({ title, items }) => (
                         <section key={title}>
                             <h2>{title}</h2>

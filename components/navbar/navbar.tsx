@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import siteData from "@/util/site-data.json";
@@ -11,11 +12,7 @@ const menus = [
   { name: "packages", menuClass: "packages-menu", ...siteData.navigation.packagesDropdown },
 ];
 
-interface NavbarProps {
-  onOpenContact?: () => void;
-}
-
-export default function Navbar({ onOpenContact }: NavbarProps) {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -34,11 +31,14 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
 
   return (
     <header className={`nav-wrap ${isScrolled ? "is-scrolled" : ""}`}>
-      <nav className="navbar wrap" aria-label="Main navigation">
-        <Link href="/" className="brand" aria-label="Ektazept home">
-          <img
+      <nav className="navbar wrap" aria-label={siteData.ui.main}>
+        <Link href="/" className="brand" aria-label={siteData.ui.home}>
+          <Image
+            width={325}
+            height={106}
+            unoptimized
             src={siteData.brand.logoLight}
-            alt="Ektazept logo"
+            alt={siteData.ui.logo}
             className="brand-image"
           />
         </Link>
@@ -47,7 +47,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           type="button"
           className="menu-toggle"
           aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={mobileOpen ? siteData.ui.closeMenu : siteData.ui.openMenu}
           onClick={() => mobileOpen ? closeMenus() : setMobileOpen(true)}
         >
           {mobileOpen ? "×" : "☰"}
@@ -91,7 +91,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
                     type="button"
                     className="nav-drop-chevron"
                     onClick={() => setActiveDropdown(open ? null : name)}
-                    aria-label={`Toggle ${name} menu`}
+                    aria-label={siteData.ui.toggle.replace("{name}", name)}
                     aria-expanded={open}
                     aria-controls={menuClass}
                   >
@@ -114,7 +114,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           })}
 
           <Link
-            href="/contact"
+            href={siteData.ui.contactHref}
             className="nav-contact"
             onClick={closeMenus}
           >

@@ -1,4 +1,15 @@
 {
+  "listing": {
+    "label": "Built by Ektazept",
+    "intro": "Explore our apps, open-source projects and developer tools, from live race updates to public data for Sri Lanka.",
+    "question": "Have a product idea of your own?",
+    "action": "View product"
+  },
+  "detail": {
+    "question": "Interested in building a similar product?",
+    "features": "Key features",
+    "technologies": "Technologies"
+  },
   "products": [
     {
       "id": "skillora",

@@ -1,8 +1,9 @@
+import siteData from "@/util/site-data.json";
 import { notFound } from "next/navigation";
 import Detail, { Checklist } from "@/components/listing/detail";
 import ProductIcon from "@/components/listing/product-icon";
 import styles from "@/components/listing/detail.module.css";
-import { products } from "@/util/products-data.json";
+import { detail, products } from "@/util/products-data.json";
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -11,7 +12,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <Detail
-      section="Products"
+      section={siteData.navigation.productsDropdown}
       label={`${product.category} · ${product.status}`}
       title={product.title}
       description={product.fullDescription}
@@ -21,11 +22,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {product.link.label} ↗
         </a>
       }
-      question="Interested in building a similar product?"
+      question={detail.question}
     >
-      <Checklist title="Key features" items={product.features} />
+      <Checklist title={detail.features} items={product.features} />
       <section>
-        <h2>Technologies</h2>
+        <h2>{detail.technologies}</h2>
         <ul className={styles.tags}>
           {product.technologies.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>

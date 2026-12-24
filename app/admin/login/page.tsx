@@ -1,5 +1,6 @@
 'use client';
 
+import admin from "@/util/admin-data.json";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { isModule } from '../crm/modules';
@@ -30,15 +31,15 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || 'Login failed');
+        setError(data.error || admin.login.failed);
         setLoading(false);
         return;
       }
 
       const crmModule = new URLSearchParams(window.location.search).get('crm');
-      router.push(crmModule && isModule(crmModule) ? `/admin/crm/${crmModule}` : '/admin');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      router.replace(crmModule && isModule(crmModule) ? `/admin/crm/${crmModule}` : '/admin');
+    } catch {
+      setError(admin.login.error);
       setLoading(false);
     }
   };
@@ -55,39 +56,39 @@ export default function LoginPage() {
       />
       
       <div className={styles.loginBox}>
-        <h1>Admin Login</h1>
+        <h1>{admin.login.title}</h1>
         
         <form onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
-            <label htmlFor="username">Username</label>
+            <label htmlFor="username">{admin.login.username}</label>
             <input
               id="username"
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter username"
+              placeholder={admin.login.usernamePlaceholder}
               disabled={loading}
               autoComplete="username"
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">{admin.login.password}</label>
             <input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
+              placeholder={admin.login.passwordPlaceholder}
               disabled={loading}
               autoComplete="current-password"
             />
           </div>
 
-          {error && <div className={styles.error}>{error}</div>}
+          {error && <div role="alert" className={styles.error}>{error}</div>}
 
           <button type="submit" disabled={loading} className={styles.submitButton}>
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? admin.login.loading : admin.login.submit}
           </button>
         </form>
       </div>

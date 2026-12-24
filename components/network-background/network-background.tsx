@@ -26,13 +26,17 @@ export default function NetworkBackground({
     if (typeof window === "undefined" || !mountRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let vantaEffect: any = null;
+    const browser = window as Window & {
+      THREE?: unknown;
+      VANTA?: { NET: typeof import("vanta/dist/vanta.net.min").default };
+    };
+    let vantaEffect: { destroy(): void } | null = null;
 
     const loadScript = (src: string): Promise<void> => {
       return new Promise((resolve, reject) => {
-        const existing = document.querySelector(`script[src="${src}"]`);
+        const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
         if (existing) {
-          if ((existing as any).dataset.loaded === "true") {
+          if (existing.dataset.loaded === "true") {
             resolve();
             return;
           }
@@ -44,7 +48,7 @@ export default function NetworkBackground({
         script.src = src;
         script.async = true;
         script.onload = () => {
-          (script as any).dataset.loaded = "true";
+          script.dataset.loaded = "true";
           resolve();
         };
         script.onerror = (e) => reject(e);
@@ -54,15 +58,15 @@ export default function NetworkBackground({
 
     const init = async () => {
       try {
-        if (!(window as any).THREE) {
+        if (!browser.THREE) {
           await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
         }
-        if (!(window as any).VANTA || !(window as any).VANTA.NET) {
+        if (!browser.VANTA?.NET) {
           await loadScript("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js");
         }
 
-        if (mountRef.current && (window as any).VANTA && (window as any).VANTA.NET) {
-          vantaEffect = (window as any).VANTA.NET({
+        if (mountRef.current && browser.VANTA?.NET) {
+          vantaEffect = browser.VANTA.NET({
             el: mountRef.current,
             mouseControls: true,
             touchControls: true,

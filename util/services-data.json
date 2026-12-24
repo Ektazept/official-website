@@ -1,4 +1,32 @@
 {
+  "listing": {
+    "label": "What we do",
+    "intro": "We manage the systems your team relies on and build the websites, software and cloud platforms your business needs.",
+    "question": "What can we help you build or manage?",
+    "action": "Explore service",
+    "processTitle": "How we build software",
+    "steps": [
+      {
+        "title": "Discovery & planning",
+        "description": "We identify your users, agree on priorities and define the project scope."
+      },
+      {
+        "title": "Design & development",
+        "description": "We map the user experience, build the software and connect it to your systems."
+      },
+      {
+        "title": "Testing & support",
+        "description": "We test performance, deploy the product and maintain it after launch."
+      }
+    ]
+  },
+  "detail": {
+    "label": "Our services",
+    "action": "Discuss your project",
+    "question": "Have a question about this service?",
+    "features": "What’s included",
+    "benefits": "How it helps"
+  },
   "services": [
     {
       "id": "it-support",

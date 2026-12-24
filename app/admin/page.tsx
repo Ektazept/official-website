@@ -1,8 +1,9 @@
+import admin from "@/util/admin-data.json";
 import { getAdminSession } from '@/lib/adminAuth';
 import { redirect } from 'next/navigation';
 import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
-import NetworkBackground from '@/components/network-background/network-background';
+import Link from "next/link";
 import styles from './admin.module.css';
 import AdminDashboard from './dashboard';
 
@@ -13,48 +14,37 @@ export default async function AdminPage() {
     redirect('/admin/login');
   }
 
+  let serializedMessages;
   try {
     await connectDB();
-    const messages = await ContactMessage.find().sort({ createdAt: -1 }).lean();
-    
-    const serializedMessages = messages.map((msg: any) => ({
-      ...msg,
-      _id: msg._id.toString(),
-      createdAt: msg.createdAt.toISOString(),
+    const messages = await ContactMessage.find().sort({ createdAt: -1 }).lean<{
+      _id: unknown;
+      name: string;
+      email: string;
+      subject: string;
+      message: string;
+      createdAt: Date;
+    }[]>();
+    serializedMessages = messages.map(({ _id, createdAt, name, email, subject, message }) => ({
+      _id: String(_id), createdAt: createdAt?.toISOString() ?? '', name, email, subject, message,
     }));
-
-    return (
-      <div className={styles.container}>
-        <NetworkBackground
-          id="admin-bg"
-          color={0x1688ff}
-          backgroundColor={0xf8fafc}
-          points={9}
-          maxDistance={21}
-          spacing={18}
-        />
-        <div className={styles.content}>
-          <AdminDashboard initialMessages={serializedMessages} />
-        </div>
-      </div>
-    );
   } catch (error) {
     console.error('Failed to fetch messages:', error);
-    return (
-      <div className={styles.container}>
-        <NetworkBackground
-          id="admin-error-bg"
-          color={0x1688ff}
-          backgroundColor={0xf8fafc}
-          points={9}
-          maxDistance={21}
-          spacing={18}
-        />
-        <div className={styles.error}>
-          <h1>Error</h1>
-          <p>Failed to load messages. Please try again.</p>
-        </div>
-      </div>
-    );
   }
+
+  return (
+    <div className={styles.container}>
+      {serializedMessages ? (
+        <div className={styles.content}>
+          <AdminDashboard messages={serializedMessages} />
+        </div>
+      ) : (
+        <div className={styles.error}>
+          <h1>{admin.error.title}</h1>
+          <p>{admin.error.load}</p>
+          <Link prefetch={false} href="/admin" className="button">{admin.dashboard.retry}</Link>
+        </div>
+      )}
+    </div>
+  );
 }

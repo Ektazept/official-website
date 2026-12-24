@@ -1,15 +1,14 @@
+import siteData from "@/util/site-data.json";
 import Link from "next/link";
 import Listing from "@/components/listing/listing";
 import styles from "@/components/listing/listing.module.css";
-import { packages as plans } from "@/util/packages-data.json";
+import { listing, packages as plans } from "@/util/packages-data.json";
 
 export default function PackagesPage() {
   return (
     <Listing
-      section="Packages"
-      label="Website & platform development"
-      intro="Compare what’s included in a personal portfolio, a single-product site, an online store or a custom enterprise platform."
-      question="Need help choosing a package?"
+      section={siteData.navigation.packagesDropdown}
+      {...listing}
     >
       <div className={styles.plans}>
         {plans.map((plan) => (
@@ -22,7 +21,7 @@ export default function PackagesPage() {
             </ul>
             <div className={styles.price}>
               <strong>{plan.pricing.label}</strong>
-              <span className={styles.action}>View package</span>
+              <span className={styles.action}>{listing.action}</span>
             </div>
           </Link>
         ))}

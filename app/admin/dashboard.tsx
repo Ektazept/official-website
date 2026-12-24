@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { dashboard as copy } from '@/util/admin-data.json';
+import { pageData } from '@/util/contact-data.json';
 import styles from './dashboard.module.css';
 
 interface ContactMessage {
@@ -13,312 +15,147 @@ interface ContactMessage {
   createdAt: string;
 }
 
-interface DashboardProps {
-  initialMessages: ContactMessage[];
+function subjectLabel(id: string) {
+  return pageData.form.subjects.find(item => item.id === id)?.label || id || copy.other;
 }
 
-export default function AdminDashboard({ initialMessages }: DashboardProps) {
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC',
+});
+
+function received(date: string) {
+  return date ? dateFormat.format(new Date(date)) + ' UTC' : copy.unknownDate;
+}
+
+export default function AdminDashboard({ messages }: { messages: ContactMessage[] }) {
   const router = useRouter();
-  const [messages, setMessages] = useState<ContactMessage[]>(initialMessages);
-  const [selectedMessage, setSelectedMessage] = useState<ContactMessage | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [pending, startTransition] = useTransition();
+  const [query, setQuery] = useState('');
+  const [subject, setSubject] = useState('');
+  const [selectedId, setSelectedId] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleLogout = async () => {
-    try {
-      // Call logout endpoint to clear session cookie server-side
-      await fetch('/api/admin/auth', {
-        method: 'GET',
-      });
-    } catch (error) {
-      console.error('Logout error:', error);
-    } finally {
-      // Redirect to login after logout
-      router.push('/admin/login');
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this message?')) {
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const response = await fetch(`/api/admin/messages/${id}`, {
-        method: 'DELETE',
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to delete message');
-      }
-
-      setMessages(messages.filter(msg => msg._id !== id));
-      setSelectedMessage(null);
-    } catch (error) {
-      console.error('Delete failed:', error);
-      alert('Failed to delete message');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
-
-  const getSubjectLabel = (subjectId: string) => {
-    const subjectMap: { [key: string]: string } = {
-      'project': 'Project Enquiry',
-      'web-design': 'Web Design & Development',
-      'software': 'Custom Software',
-      'it-support': 'IT Support & Security',
-      'partnership': 'Partnership',
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden) startTransition(() => router.refresh());
     };
-    return subjectMap[subjectId] || 'Other';
-  };
-
-  const getSubjectColor = (subjectId: string) => {
-    const colorMap: { [key: string]: string } = {
-      'project': '#3b82f6',
-      'web-design': '#8b5cf6',
-      'software': '#ec4899',
-      'it-support': '#14b8a6',
-      'partnership': '#f59e0b',
+    const interval = window.setInterval(refresh, 30000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', refresh);
     };
-    return colorMap[subjectId] || '#6366f1';
-  };
+  }, [router]);
 
-  const filteredMessages = messages.filter(msg =>
-    msg.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    msg.email.toLowerCase().includes(searchTerm.toLowerCase())
+  const term = query.trim().toLowerCase();
+  const results = messages.filter(item =>
+    (!subject || item.subject === subject) &&
+    [item.name, item.email, subjectLabel(item.subject), item.message]
+      .some(value => value.toLowerCase().includes(term))
   );
+  const selected = results.find(item => item._id === selectedId);
+  const current = selected ?? results[0];
+  const subjects = Array.from(new Set(messages.map(item => item.subject)));
+  if (subject && !subjects.includes(subject)) subjects.push(subject);
 
-  // Calculate statistics
-  const stats = useMemo(() => {
-    const subjectCounts: { [key: string]: number } = {};
-    messages.forEach(msg => {
-      subjectCounts[msg.subject] = (subjectCounts[msg.subject] || 0) + 1;
-    });
+  async function logout() {
+    try {
+      const response = await fetch('/api/admin/auth', { method: 'DELETE' });
+      if (!response.ok) throw new Error();
+      window.location.replace('/admin/login');
+    } catch {
+      setError(copy.logoutFailed);
+    }
+  }
 
-    const totalMessages = messages.length;
-    const unreadMessages = filteredMessages.length;
-    
-    const latestMessage = messages[0];
-    const latestDate = latestMessage ? new Date(latestMessage.createdAt) : null;
-
-    return { subjectCounts, totalMessages, unreadMessages, latestDate };
-  }, [messages, filteredMessages]);
+  async function deleteMessage(id: string) {
+    if (!window.confirm(copy.confirmDelete)) return;
+    setDeleting(true);
+    setError('');
+    try {
+      const response = await fetch(`/api/admin/messages/${id}`, { method: 'DELETE' });
+      if (response.status === 401) return window.location.replace('/admin/login');
+      if (!response.ok && response.status !== 404) throw new Error();
+      setSelectedId(value => value === id ? '' : value);
+      startTransition(() => router.refresh());
+    } catch {
+      setError(copy.deleteFailed);
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   return (
-    <div className={styles.dashboard}>
-      {/* Header */}
+    <main className={styles.dashboard}>
       <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <div className={styles.headerLeft}>
-            <h1>Message Hub</h1>
-            <p className={styles.subtitle}>Manage contact inquiries</p>
-          </div>
-          <button onClick={handleLogout} className={styles.logoutButton}>
-            Sign Out
-          </button>
+        <div>
+          <div className="eyebrow">{copy.subtitle}</div>
+          <h1>{copy.title} <span>{messages.length}</span></h1>
         </div>
+        <button disabled={pending} onClick={() => startTransition(() => router.refresh())}>
+          {pending ? copy.refreshing : copy.refresh}
+        </button>
+        <button onClick={logout}>{copy.signOut}</button>
       </header>
-
-      {/* Main Content */}
-      <div className={styles.content}>
-        {/* Sidebar - Message List */}
-        <aside className={styles.sidebar}>
-          <div className={styles.searchBox}>
-            <input
-              type="text"
-              placeholder="Search messages..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className={styles.searchInput}
-            />
-          </div>
-
-          {filteredMessages.length === 0 ? (
-            <div className={styles.emptyState}>
-              <p>No messages found</p>
-            </div>
-          ) : (
-            <div className={styles.messageList}>
-              {filteredMessages.map((msg) => (
-                <div
-                  key={msg._id}
-                  className={`${styles.messageItem} ${
-                    selectedMessage?._id === msg._id ? styles.selected : ''
-                  }`}
-                  onClick={() => setSelectedMessage(msg)}
-                >
-                  <div className={styles.messageItemHeader}>
-                    <h3>{msg.name}</h3>
-                    <span
-                      className={styles.subjectBadge}
-                      style={{ backgroundColor: getSubjectColor(msg.subject) }}
-                    >
-                      {(getSubjectLabel(msg.subject) || 'Other').split(' ')[0]}
-                    </span>
-                  </div>
-                  <p className={styles.email}>{msg.email}</p>
-                  <p className={styles.preview}>{msg.message.substring(0, 50)}...</p>
-                  <p className={styles.date}>{formatDate(msg.createdAt)}</p>
-                </div>
+      {error && <div role="alert" className={styles.error}>{error}</div>}
+      <div className={styles.workspace} data-reading={!!selected}>
+        <aside className={styles.inbox}>
+          <div className={styles.filters}>
+            <input type="search" placeholder={copy.search} aria-label={copy.search}
+              value={query} onChange={e => { setQuery(e.target.value); setSelectedId(''); }} />
+            <select aria-label={copy.subject} value={subject}
+              onChange={e => { setSubject(e.target.value); setSelectedId(''); }}>
+              <option value="">{copy.all}</option>
+              {subjects.map(id => (
+                <option key={id} value={id}>{subjectLabel(id)} ({messages.filter(m => m.subject === id).length})</option>
               ))}
-            </div>
-          )}
-        </aside>
-
-        {/* Main Area - Message Detail */}
-        <main className={styles.mainArea}>
-          {selectedMessage ? (
-            <div className={styles.messageDetail}>
-              <div className={styles.detailHeader}>
-                <div className={styles.detailTitleSection}>
-                  <h2>{selectedMessage.name}</h2>
-                  <span
-                    className={styles.subjectBadgeLarge}
-                    style={{ backgroundColor: getSubjectColor(selectedMessage.subject) }}
-                  >
-                    {getSubjectLabel(selectedMessage.subject)}
-                  </span>
-                </div>
-                <button
-                  onClick={() => handleDelete(selectedMessage._id)}
-                  disabled={loading}
-                  className={styles.deleteButton}
-                >
-                  {loading ? 'Deleting...' : 'Delete'}
-                </button>
+            </select>
+          </div>
+          <div className={styles.list}>
+            {results.map(item => (
+              <button key={item._id} data-message aria-current={item === current}
+                onClick={() => setSelectedId(item._id)}>
+                <strong>{item.name}</strong>
+                <span>{subjectLabel(item.subject)}</span>
+                <span>{item.message}</span>
+                <time dateTime={item.createdAt}>{received(item.createdAt)}</time>
+              </button>
+            ))}
+            {!results.length && (
+              <div className={styles.empty}>
+                {messages.length ? copy.empty : copy.noMessages}
+                {(query || subject) && (
+                  <button onClick={() => { setQuery(''); setSubject(''); }}>{copy.clear}</button>
+                )}
               </div>
-
-              <div className={styles.metadata}>
-                <div className={styles.metaItem}>
-                  <label>From</label>
-                  <p>{selectedMessage.name}</p>
-                </div>
-                <div className={styles.metaItem}>
-                  <label>Email</label>
-                  <p>
-                    <a href={`mailto:${selectedMessage.email}`}>
-                      {selectedMessage.email}
-                    </a>
-                  </p>
-                </div>
-                <div className={styles.metaItem}>
-                  <label>Subject</label>
-                  <p>{getSubjectLabel(selectedMessage.subject)}</p>
-                </div>
-                <div className={styles.metaItem}>
-                  <label>Received</label>
-                  <p>{formatDate(selectedMessage.createdAt)}</p>
-                </div>
-              </div>
-
-              <div className={styles.messageContent}>
-                <label>Message</label>
-                <div className={styles.messageText}>
-                  {selectedMessage.message}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className={styles.emptyDetail}>
-              <div className={styles.emptyIcon}>📬</div>
-              <h3>No message selected</h3>
-              <p>Select a message from the list to view details</p>
-            </div>
-          )}
-        </main>
-
-        {/* Right Panel - Statistics & Insights */}
-        <aside className={styles.rightPanel}>
-          <div className={styles.statsContainer}>
-            {/* Stats Cards */}
-            <div className={styles.statsGrid}>
-              <div className={styles.statCard}>
-                <div className={styles.statIcon}>📊</div>
-                <div className={styles.statContent}>
-                  <p className={styles.statLabel}>Total Messages</p>
-                  <p className={styles.statValue}>{stats.totalMessages}</p>
-                </div>
-              </div>
-
-              <div className={styles.statCard}>
-                <div className={styles.statIcon}>🔍</div>
-                <div className={styles.statContent}>
-                  <p className={styles.statLabel}>Filtered</p>
-                  <p className={styles.statValue}>{stats.unreadMessages}</p>
-                </div>
-              </div>
-
-              <div className={styles.statCard}>
-                <div className={styles.statIcon}>⏰</div>
-                <div className={styles.statContent}>
-                  <p className={styles.statLabel}>Latest</p>
-                  <p className={styles.statValue}>{stats.latestDate ? stats.latestDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '—'}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Subject Breakdown */}
-            <div className={styles.section}>
-              <h3>Subject Breakdown</h3>
-              <div className={styles.subjectBreakdown}>
-                {Object.entries(stats.subjectCounts).map(([subject, count]) => (
-                  <div key={subject} className={styles.breakdownItem}>
-                    <div className={styles.breakdownLabel}>
-                      <span
-                        className={styles.colorDot}
-                        style={{ backgroundColor: getSubjectColor(subject) }}
-                      ></span>
-                      <span>{getSubjectLabel(subject)}</span>
-                    </div>
-                    <div className={styles.breakdownBar}>
-                      <div
-                        className={styles.breakdownFill}
-                        style={{
-                          width: `${(count / stats.totalMessages) * 100}%`,
-                          backgroundColor: getSubjectColor(subject),
-                        }}
-                      ></div>
-                    </div>
-                    <span className={styles.breakdownCount}>{count}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Quick Actions */}
-            <div className={styles.section}>
-              <h3>Quick Actions</h3>
-              <div className={styles.quickActions}>
-                <button className={styles.actionButton} onClick={() => setSearchTerm('')}>
-                  <span>🔄</span> Clear Filter
-                </button>
-                <button className={styles.actionButton} onClick={() => alert('Export feature coming soon!')}>
-                  <span>📥</span> Export Data
-                </button>
-              </div>
-            </div>
-
-            {/* Info Box */}
-            <div className={styles.infoBox}>
-              <p className={styles.infoTitle}>💡 Tip</p>
-              <p className={styles.infoText}>Use search to filter messages by name or email. Click on any message to view full details.</p>
-            </div>
+            )}
           </div>
         </aside>
+        {current ? (
+          <article key={current._id} className={styles.reader}>
+            <button className={styles.back} onClick={() => setSelectedId('')}>← {copy.back}</button>
+            <div className={styles.sender}>
+              <span aria-hidden="true">{current.name.charAt(0).toUpperCase()}</span>
+              <div>
+                <strong>{current.name}</strong>
+                <a href={`mailto:${current.email}`}>{current.email}</a>
+              </div>
+            </div>
+            <h2>{subjectLabel(current.subject)}</h2>
+            <time dateTime={current.createdAt}>{copy.received} {received(current.createdAt)}</time>
+            <p>{current.message}</p>
+            <div className={styles.actions}>
+              <a className="button" href={`mailto:${current.email}?subject=${encodeURIComponent(subjectLabel(current.subject))}`}>
+                {copy.reply} ↗
+              </a>
+              <button disabled={deleting || pending} onClick={() => deleteMessage(current._id)}>
+                {deleting ? copy.deleting : copy.delete}
+              </button>
+            </div>
+          </article>
+        ) : <div className={styles.empty}>{messages.length ? copy.empty : copy.noMessages}</div>}
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
+import type { Project } from "@/components/home/projects/projects";
+import homeData from "@/util/home-data.json";
 import { useEffect, useRef } from "react";
 import "./project-dialog.css";
 
 interface ProjectDialogProps {
-  project: any;
+  project: Project;
   onClose: () => void;
 }
 
@@ -54,13 +57,13 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
           type="button" 
           className="dialog-close" 
           onClick={handleClose} 
-          aria-label="Close project dialog"
+          aria-label={homeData.projectSection.close}
         >
           ×
         </button>
 
         <div className="project-dialog-art">
-          <img src={project.img} alt={project.imgAlt} />
+          <Image fill sizes="100vw" src={project.img} alt={project.imgAlt} />
         </div>
 
         <div className="project-dialog-copy">
@@ -81,7 +84,7 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
 
             {project.details?.links && project.details.links.length > 0 && (
               <div className="project-links">
-                {project.details.links.map((link: any, idx: number) => (
+                {project.details.links.map((link, idx: number) => (
                   <a
                     key={idx}
                     href={link.href}

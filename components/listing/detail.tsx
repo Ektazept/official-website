@@ -1,3 +1,4 @@
+import siteData from "@/util/site-data.json";
 import Link from "next/link";
 import AppWrapper from "@/app/app";
 import NetworkBackground from "@/components/network-background/network-background";
@@ -5,7 +6,7 @@ import shared from "./listing.module.css";
 import styles from "./detail.module.css";
 
 type DetailProps = {
-  section: "Services" | "Products" | "Packages";
+  section: { label: string; mainHref: string };
   title: string;
   label: string;
   description: string;
@@ -20,9 +21,9 @@ type DetailProps = {
 
 export default function Detail({
   section, title, label, description, icon, action, aside, children,
-  question, contact = "/contact", related,
+  question, contact = siteData.ui.contactHref, related,
 }: DetailProps) {
-  const category = section.toLowerCase();
+  const category = section.mainHref.slice(1);
   return (
     <AppWrapper>
       <article className={shared.page}>
@@ -30,7 +31,7 @@ export default function Detail({
           <NetworkBackground id={category + "-detail-network"} />
         </div>
         <div className="wrap">
-          <Link href={`/${category}`} className={styles.back}>← All {category}</Link>
+          <Link href={section.mainHref} className={styles.back}>← {siteData.ui.back.replace("{section}", section.label.toLowerCase())}</Link>
           <header className={styles.hero}>
             <div>
               <div className="eyebrow">{label}</div>
@@ -44,7 +45,7 @@ export default function Detail({
           <div className={styles.panels}>{children}</div>
           <section className={shared.contact}>
             <h2>{question}</h2>
-            <Link href={contact} className="button">Get in touch →</Link>
+            <Link href={contact} className="button">{siteData.ui.contact} →</Link>
           </section>
           {related}
         </div>

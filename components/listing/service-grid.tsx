@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "@/components/listing/listing.module.css";
 import ServiceIcon from "@/components/service-icon/service-icon";
-import { services } from "@/util/services-data.json";
+import { services, listing } from "@/util/services-data.json";
 
 export default function ServiceGrid({ heading: Heading }: { heading: "h2" | "h3" }) {
   return (
@@ -13,7 +13,7 @@ export default function ServiceGrid({ heading: Heading }: { heading: "h2" | "h3"
           </div>
           <Heading>{service.title}</Heading>
           <p>{service.shortDescription}</p>
-          <span className={styles.action}>Explore service</span>
+          <span className={styles.action}>{listing.action}</span>
         </Link>
       ))}
     </div>

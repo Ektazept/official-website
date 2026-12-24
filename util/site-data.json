@@ -1,11 +1,34 @@
 {
+  "metadata": {
+    "title": "Ektazept - IT Solution Company",
+    "description": "Independent digital product studio. We partner with you to shape bold ideas into performant web applications, cloud systems, and SaaS platforms.",
+    "favicon": "/img/favicon.png"
+  },
+  "ui": {
+    "home": "Ektazept home",
+    "logo": "Ektazept logo",
+    "main": "Main navigation",
+    "closeMenu": "Close navigation menu",
+    "openMenu": "Open navigation menu",
+    "toggle": "Toggle {name} menu",
+    "contact": "Get in touch",
+    "contactHref": "/contact",
+    "headingPrefix": "Our",
+    "back": "All {section}"
+  },
+  "footerLabels": {
+    "services": "Featured services",
+    "nav": "Footer",
+    "explore": "Explore",
+    "about": "About us",
+    "contact": "Say hello",
+    "motion": "Ideas in motion",
+    "privacy": "Privacy",
+    "top": "Back to top"
+  },
   "brand": {
     "name": "Ektazept",
-<<<<<<< HEAD
     "logoLight": "/img/logo.png",
-=======
-    "logoLight": "img/logo.png",
->>>>>>> 1e786b21dab2216ca04d05d0f6b4d9fbe5796951
     "logoDark": "/img/logo-dark.png",
     "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
   },
@@ -108,10 +131,6 @@
     },
     "contactButtonLabel": "Contact us"
   },
-  "admin": {
-    "username": "admin",
-    "password": "admin"
-  },
   "footer": {
     "servicesStrip": [
       {
@@ -137,27 +156,6 @@
       {
         "label": "SaaS products",
         "href": "/services/saas-products"
-<<<<<<< HEAD
-=======
-      }
-    ],
-    "exploreLinks": [
-      {
-        "label": "Products",
-        "href": "/products"
-      },
-      {
-        "label": "Services",
-        "href": "/services"
-      },
-      {
-        "label": "About us",
-        "href": "/about"
-      },
-      {
-        "label": "Packages",
-        "href": "/packages"
->>>>>>> 1e786b21dab2216ca04d05d0f6b4d9fbe5796951
       }
     ],
     "contactLinks": [

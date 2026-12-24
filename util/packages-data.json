@@ -1,4 +1,21 @@
 {
+  "listing": {
+    "label": "Website & platform development",
+    "intro": "Compare what’s included in a personal portfolio, a single-product site, an online store or a custom enterprise platform.",
+    "question": "Need help choosing a package?",
+    "action": "View package"
+  },
+  "detail": {
+    "related": "Other packages",
+    "overview": "Package overview",
+    "idealFor": "Ideal for",
+    "features": "Features",
+    "deliverables": "What you receive",
+    "benefits": "Benefits",
+    "useCases": "Who it’s for",
+    "label": "Package",
+    "question": "Ready to discuss {name}?"
+  },
   "packages": [
     {
       "id": "01",
