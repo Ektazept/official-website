@@ -1,112 +1,120 @@
 .loginContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
   position: relative;
-  overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(40px, 8vw, 120px);
+  padding: 108px 5vw 88px;
+  background: url('./waves.svg') center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 85% 16%, #c6e6ff, transparent 65%),
+    linear-gradient(165deg, #f6f9ff, #dce8ff 52%, #acd8ff);
+  color: #122444;
 }
 
-.loginContainer #login-bg {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-}
-
-.loginContainer::before {
-  content: '';
+.brand {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(248, 250, 252, 0.85);
-  pointer-events: none;
-  z-index: 1;
+  top: 6%;
+  left: 4%;
+}
+
+.loginContainer img {
+  display: block;
+  height: auto;
+}
+
+.wordmark {
+  width: min(34vw, 410px);
+  display: grid;
+  justify-items: center;
 }
 
 .loginBox {
-  background: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  width: 100%;
-  max-width: 400px;
-  position: relative;
-  z-index: 2;
+  width: min(100%, 400px);
+  padding: 30px;
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(22px);
+  border: 1px solid #ffffffa8;
+  border-radius: 14px;
+  box-shadow: 0 16px 50px #264f9b0a;
 }
 
 .loginBox h1 {
-  margin: 0 0 1.5rem;
+  margin: 0 0 22px;
   font-size: 1.5rem;
-  color: #333;
-  text-align: center;
+  letter-spacing: -.035em;
+  line-height: 1.25;
 }
 
 .formGroup {
-  margin-bottom: 1.5rem;
+  margin-bottom: 18px;
 }
 
 .formGroup label {
   display: block;
-  margin-bottom: 0.5rem;
-  color: #333;
-  font-weight: 500;
-  font-size: 0.95rem;
+  margin-bottom: 6px;
+  font-size: .875rem;
+  font-weight: 600;
 }
 
 .formGroup input {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-  box-sizing: border-box;
+  height: 46px;
+  background: #f2f5fa;
+  border: 1px solid #dbe4f1;
+  border-radius: 7px;
+  padding: 0 14px;
+  color: inherit;
 }
 
-.formGroup input:focus {
-  outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-.formGroup input:disabled {
-  background-color: #f5f5f5;
-  cursor: not-allowed;
+.formGroup input::placeholder { color: #63728b; }
+.loginContainer :focus-visible { outline: 2px solid #2263ed; outline-offset: 2px; }
+.password { position: relative; }
+.password input { padding-right: 48px; }
+.password button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #566981;
+  border: none;
+  cursor: pointer;
 }
 
 .error {
-  color: #dc2626;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem;
-  background-color: #fee2e2;
-  border-radius: 4px;
-  text-align: center;
+  margin-bottom: 14px;
+  color: #ac2436;
+  font-size: .875rem;
 }
 
 .submitButton {
   width: 100%;
-  padding: 0.75rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 46px;
+  margin-top: 4px;
+  background: linear-gradient(105deg, #0872e5, #3655ee);
   color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
+  border: 0;
+  border-radius: 7px;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s;
 }
 
-.submitButton:hover:not(:disabled) {
-  transform: translateY(-2px);
+.submitButton:hover { filter: brightness(.94); }
+.submitButton:disabled { opacity: .7; cursor: wait; }
+.back {
+  display: block;
+  width: fit-content;
+  margin: 16px auto 0;
+  color: #3156a7;
+  font-size: .875rem;
 }
+.back:hover { text-decoration: underline; }
 
-.submitButton:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+@media (max-width: 800px) {
+  .loginContainer { justify-content: center; padding: 100px 18px 54px; }
+  .brand { top: 32px; left: 50%; transform: translateX(-50%); }
+  .wordmark { display: none; }
+  .loginBox { padding: 26px clamp(20px, 6vw, 30px); }
 }

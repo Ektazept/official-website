@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 714" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="blue">
+      <stop stop-color="#7695fa" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#3645de"/>
+      <stop offset=".67" stop-color="#71e4ff"/>
+      <stop offset="1" stop-color="#6476ef"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-100%" width="150%" height="300%">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+    <filter id="glow" x="-25%" y="-100%" width="150%" height="300%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <path id="crest" d="M-80 510C310 605 450 280 840 315S1180 412 1320 396"/>
+  </defs>
+  <path d="M-80 565C340 688 451 364 780 435S1120 435 1320 508" stroke="url(#blue)" stroke-width="140" filter="url(#soft)"/>
+  <use href="#crest" stroke="#fff" stroke-width="40" opacity=".6" filter="url(#glow)"/>
+  <use href="#crest" stroke="#fff" stroke-width="3" opacity=".52"/>
+  <path d="M-80 570C373 699 486 282 824 378S1130 401 1320 449" stroke="#f5edff" stroke-width="22" opacity=".48" filter="url(#glow)"/>
+</svg>
