@@ -1,60 +1,37 @@
-import { getAdminSession } from '@/lib/adminAuth';
 import { redirect } from 'next/navigation';
+import { getAdminSession } from '@/lib/adminAuth';
 import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
-import NetworkBackground from '@/components/network-background/network-background';
-import styles from './admin.module.css';
-import AdminDashboard from './dashboard';
+import Workspace from './crm/Workspace';
+import Dashboard from './dashboard';
 
-export default async function AdminPage() {
-  const session = await getAdminSession();
+export const metadata = { title: 'Dashboard · Ektazept ERP' };
 
-  if (!session) {
-    redirect('/admin/login');
-  }
+export default async function AdminPage({ searchParams }: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  if (!(await getAdminSession())) redirect('/admin/login');
 
-  try {
+  const overview = (await searchParams).tab === 'overview';
+  const messages = await loadMessages().catch((error: unknown) => {
+    console.error('Inbox unavailable', error instanceof Error ? error.name : 'Unknown error');
+    return null;
+  });
+
+  return (
+    <Workspace>
+      <Dashboard overview={overview} initialMessages={messages} />
+    </Workspace>
+  );
+}
+
+async function loadMessages() {
     await connectDB();
-    const messages = await ContactMessage.find().sort({ createdAt: -1 }).lean();
-    
-    const serializedMessages = messages.map((msg: any) => ({
-      ...msg,
-      _id: msg._id.toString(),
-      createdAt: msg.createdAt.toISOString(),
+    const rows = await ContactMessage.find()
+        .select('name email subject message createdAt')
+        .sort({ createdAt: -1 })
+        .lean();
+    return rows.map(({ _id, name, email, subject, message, createdAt }) => ({
+        id: String(_id), name, email, subject, message, createdAt: createdAt.toISOString(),
     }));
-
-    return (
-      <div className={styles.container}>
-        <NetworkBackground
-          id="admin-bg"
-          color={0x1688ff}
-          backgroundColor={0xf8fafc}
-          points={9}
-          maxDistance={21}
-          spacing={18}
-        />
-        <div className={styles.content}>
-          <AdminDashboard initialMessages={serializedMessages} />
-        </div>
-      </div>
-    );
-  } catch (error) {
-    console.error('Failed to fetch messages:', error);
-    return (
-      <div className={styles.container}>
-        <NetworkBackground
-          id="admin-error-bg"
-          color={0x1688ff}
-          backgroundColor={0xf8fafc}
-          points={9}
-          maxDistance={21}
-          spacing={18}
-        />
-        <div className={styles.error}>
-          <h1>Error</h1>
-          <p>Failed to load messages. Please try again.</p>
-        </div>
-      </div>
-    );
-  }
 }

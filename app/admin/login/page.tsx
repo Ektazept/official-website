@@ -41,7 +41,8 @@ export default function LoginPage() {
       }
 
       const crmModule = new URLSearchParams(window.location.search).get('crm');
-      router.push(crmModule && isModule(crmModule) ? `/admin/crm/${crmModule}` : '/admin');
+      router.replace(crmModule && crmModule !== 'dashboard' && isModule(crmModule)
+        ? `/admin/crm/${crmModule}` : '/admin');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
       setLoading(false);

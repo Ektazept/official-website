@@ -12,8 +12,8 @@ import styles from './workspace.module.css';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
 
-export default function CrmLayout({ children }: { children: React.ReactNode }) {
-    const { module: activeModule } = useParams();
+export default function Workspace({ children }: { children: React.ReactNode }) {
+    const { module: activeModule = 'dashboard' } = useParams();
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const filter = query.trim().toLowerCase();
@@ -36,7 +36,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
                 <Icon name="sidebar" /> {open ? 'Close' : 'Modules'}
             </button>
             <aside id="modules" className={open ? styles.open : undefined}>
-                <Link className={styles.brand} href="/admin/crm/dashboard" onClick={close}>
+                <Link className={styles.brand} href="/admin" onClick={close}>
                     <Image src={brand} width={30} height={30} alt="" /> Ektazept
                 </Link>
                 <label>
@@ -50,7 +50,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
                         <section key={title}>
                             <h2>{title}</h2>
                             {items.map(id => (
-                                <Link key={id} href={`/admin/crm/${id}`} onClick={close}
+                                <Link key={id} href={id === 'dashboard' ? '/admin' : `/admin/crm/${id}`} onClick={close}
                                     aria-current={activeModule === id ? 'page' : undefined}>
                                     <Icon name={id} />
                                     {MODULES[id]}
