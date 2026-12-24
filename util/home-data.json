@@ -18,19 +18,19 @@
         "num": "01",
         "title": "Move to Digital Strategy",
         "description": "Plan simple next steps for growing your business online.",
-        "href": "/services#cloud"
+        "href": "/services/cloud-solutions"
       },
       {
         "num": "02",
         "title": "Make Everyday Work Easier",
         "description": "Set up reliable tools, cloud systems, and security.",
-        "href": "/services#it-support"
+        "href": "/services/it-support"
       },
       {
         "num": "03",
         "title": "Build Something Unique",
         "description": "Design web apps, custom software, and SaaS products.",
-        "href": "/services#custom-software"
+        "href": "/services/custom-software"
       }
     ],
     "slides": [

@@ -1,36 +1,79 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import siteData from "@/util/site-data.json";
 import "./navbar.css";
 
-interface NavbarProps {
-  onOpenContact?: () => void;
-}
+const menus = [
+  { id: "services", label: siteData.navigation.servicesDropdown.label,
+    items: siteData.navigation.servicesDropdown.items.map(item => ({ ...item, href: `/services/${item.slug}` })) },
+  { id: "products", label: siteData.navigation.productsDropdown.label,
+    items: siteData.navigation.productsDropdown.items.map(item => ({ ...item, href: `/products/${item.slug}` })) },
+  { id: "packages", ...siteData.navigation.packagesDropdown },
+];
 
-export default function Navbar({ onOpenContact }: NavbarProps) {
+export default function Navbar() {
+  const hovered = useRef<string | null>(null);
+  const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
+  function closeMenus() {
+    setActiveDropdown(null);
+    hovered.current = null;
+    setMobileOpen(false);
+  }
+
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    const update = () => {
+      setIsScrolled(window.scrollY > 8);
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      if (progress.current) progress.current.style.transform = `scaleX(${ratio})`;
+    };
+    const outside = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) closeMenus();
+    };
+    const breakpoint = window.matchMedia("(max-width: 960px)");
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("pointerdown", outside);
+    breakpoint.addEventListener("change", closeMenus);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("pointerdown", outside);
+      breakpoint.removeEventListener("change", closeMenus);
+    };
   }, []);
 
-  const toggleDropdown = (name: string) => {
-    setActiveDropdown((prev) => (prev === name ? null : name));
-  };
-
   return (
-    <header className={`nav-wrap ${isScrolled ? "is-scrolled" : ""}`}>
+    <header ref={header} className={`nav-wrap ${isScrolled ? "is-scrolled" : ""}`}
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenus();
+      }}
+      onKeyDown={event => {
+        if (event.key !== "Escape") return;
+        if (activeDropdown) {
+          document.getElementById(`toggle-${activeDropdown}`)?.focus();
+          setActiveDropdown(null);
+        } else if (mobileOpen) {
+          header.current?.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();
+          closeMenus();
+        }
+      }}>
+      <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <nav className="navbar wrap" aria-label="Main navigation">
-        <Link href="/" className="brand" aria-label="Ektazept home">
-          <img
-            src={siteData.brand.logoLight}
+        <Link href="/" onClick={closeMenus} className="brand" aria-label="Ektazept home">
+          <Image width={325} height={62}
+            src={`/${siteData.brand.logoLight}`}
             alt="Ektazept logo"
             className="brand-image"
           />
@@ -39,74 +82,63 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
         <button
           type="button"
           className="menu-toggle"
-          aria-expanded={mobileOpen}
+          aria-controls="navLinks" aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => mobileOpen ? closeMenus() : setMobileOpen(true)}
         >
           {mobileOpen ? "×" : "☰"}
         </button>
 
         <div id="navLinks" className={`nav-links ${mobileOpen ? "open" : ""}`}>
-          <Link href={siteData.navigation.about.href} onClick={() => setMobileOpen(false)}>
+          <Link href={siteData.navigation.about.href} onClick={closeMenus}>
             {siteData.navigation.about.label}
           </Link>
 
-          <div className={`nav-dropdown ${activeDropdown === "services" ? "open" : ""}`}>
-            <button
-              type="button"
-              className="nav-drop-toggle"
-              onClick={() => toggleDropdown("services")}
-            >
-              {siteData.navigation.servicesDropdown.label} <span className="chevron">▾</span>
-            </button>
-            <div className="dropdown-menu service-menu">
-              {siteData.navigation.servicesDropdown.items.map((item, idx) => (
-                <Link key={idx} href={`/services/${item.slug}`} onClick={() => setMobileOpen(false)}>
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className={`nav-dropdown ${activeDropdown === "products" ? "open" : ""}`}>
-            <button
-              type="button"
-              className="nav-drop-toggle"
-              onClick={() => toggleDropdown("products")}
-            >
-              {siteData.navigation.productsDropdown.label} <span className="chevron">▾</span>
-            </button>
-            <div className="dropdown-menu product-menu">
-              {siteData.navigation.productsDropdown.items.map((item, idx) => (
-                <Link key={idx} href={`/products/${item.slug}`} onClick={() => setMobileOpen(false)}>
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className={`nav-dropdown ${activeDropdown === "packages" ? "open" : ""}`}>
-            <button
-              type="button"
-              className="nav-drop-toggle"
-              onClick={() => toggleDropdown("packages")}
-            >
-              {siteData.navigation.packagesDropdown.label} <span className="chevron">▾</span>
-            </button>
-            <div className="dropdown-menu packages-menu">
-              {siteData.navigation.packagesDropdown.items.map((item, idx) => (
-                <Link key={idx} href={item.href} onClick={() => setMobileOpen(false)}>
-                  {item.title}
-                  <span>{item.description}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
+          {menus.map(({ id, label, items }) => {
+            const open = activeDropdown === id;
+            return (
+              <div key={id} className={`nav-dropdown ${open ? "open" : ""}`}
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse" && !mobileOpen && window.matchMedia("(min-width: 961px)").matches) {
+                    hovered.current = id;
+                    setActiveDropdown(id);
+                  }
+                }}
+                onPointerLeave={event => {
+                  if (event.pointerType === "mouse" && !mobileOpen && !event.currentTarget.matches(":has(:focus-visible)")) {
+                    setActiveDropdown(null);
+                  }
+                }}
+                onBlur={event => {
+                  if (!mobileOpen && !event.currentTarget.contains(event.relatedTarget)) {
+                    setActiveDropdown(current => current === id ? null : current);
+                  }
+                }}>
+                <button type="button" id={`toggle-${id}`} className="nav-drop-toggle"
+                  aria-expanded={open} aria-controls={`menu-${id}`}
+                  onClick={event => {
+                    const fromHover = event.detail > 0 && hovered.current === id;
+                    hovered.current = null;
+                    setActiveDropdown(open && !fromHover ? null : id);
+                  }}>
+                  {label} <span className="chevron" aria-hidden="true">▾</span>
+                </button>
+                <div id={`menu-${id}`} className={`dropdown-menu ${id}-menu`} hidden={!open}>
+                  {items.map(item => (
+                    <Link key={item.href} href={item.href} onClick={closeMenus}>
+                      {item.title}
+                      {"description" in item && <span>{item.description}</span>}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
 
           <Link
             href="/contact"
             className="nav-contact"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeMenus}
           >
             {siteData.navigation.contactButtonLabel}
           </Link>

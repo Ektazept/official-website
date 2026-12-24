@@ -9,8 +9,8 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue) var(--paper);
   border: 1px solid #ffffffa3;
   border-radius: 24px;
   background: #fff;
@@ -18,8 +18,8 @@
   box-shadow: 0 35px 110px #08132650;
 }
 
-.site-dialog::-webkit-scrollbar {
-  display: none;
+html:has(.project-dialog[open]) {
+  overflow: hidden;
 }
 
 .project-dialog {
@@ -102,7 +102,7 @@
 .dialog-eyebrow {
   margin: 0 0 9px;
   color: var(--blue);
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -140,7 +140,7 @@
   max-width: 670px;
   margin: 12px 0 18px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.65;
 }
 
@@ -168,7 +168,7 @@
   border-radius: 999px;
   background: #f1f5f9;
   color: #526174;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -183,7 +183,7 @@
   align-items: center;
   gap: 9px;
   color: var(--blue);
-  font-size: 12px;
+  font-size: 0.9375rem;
   font-weight: 700;
   transition: transform 0.2s;
 }

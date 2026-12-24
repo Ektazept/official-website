@@ -17,7 +17,7 @@
   align-items: center;
   gap: 9px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 18px;
 }
 
@@ -94,7 +94,9 @@
 }
 
 .project-trigger {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   width: 100%;
   padding: 0;
   border: 0;
@@ -172,14 +174,16 @@
   border-radius: 999px;
   background: #0b122aab;
   color: #fff;
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   backdrop-filter: blur(8px);
 }
 
 .project-summary {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 18px 19px 17px;
 }
 
@@ -225,10 +229,10 @@
 
 .project-short {
   display: block;
-  min-height: 40px;
+  flex: 1;
   margin-top: 9px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
@@ -240,7 +244,7 @@
   padding-top: 11px;
   border-top: 1px solid #edf1f6;
   color: var(--blue);
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }

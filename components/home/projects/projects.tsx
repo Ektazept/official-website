@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
+
 import homeData from "@/util/home-data.json";
 import "./projects.css";
 
 interface ProjectsProps {
-  onSelectProject?: (project: any) => void;
+  onSelectProject?: (project: (typeof homeData.projects)[number]) => void;
 }
 
 export default function Projects({ onSelectProject }: ProjectsProps) {
@@ -31,7 +33,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 aria-haspopup="dialog"
               >
                 <span className={`project-art ${project.artClass || ""}`}>
-                  <img src={project.img} alt={project.imgAlt} />
+                  <Image fill sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" src={`/${project.img}`} alt={project.imgAlt} />
                   <span className="project-kind">{project.kind}</span>
                 </span>
                 <span className="project-summary">

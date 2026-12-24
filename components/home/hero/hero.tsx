@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import homeData from "@/util/home-data.json";
 import NetworkBackground from "@/components/network-background/network-background";
@@ -14,52 +16,36 @@ export default function Hero() {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    let timeout: ReturnType<typeof setTimeout>;
     const interval = setInterval(() => {
       setIsChangingVerb(true);
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         setVerbIndex((prev) => (prev + 1) % homeData.hero.verbs.length);
         setIsChangingVerb(false);
       }, 300);
     }, 2600);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
   }, []);
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const slides = homeData.hero.slides;
-  const timerRef = useRef<any>(null);
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = hovering || focused;
 
   const showSlide = (index: number) => {
-    const nextIdx = (index + slides.length) % slides.length;
-    setCurrentSlide(nextIdx);
-    // Restart the timer when user manually changes slide
-    if (timerRef.current) clearInterval(timerRef.current);
-    if (typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      timerRef.current = setInterval(() => {
-        setCurrentSlide((prev) => (prev + 1) % slides.length);
-      }, 5200);
-    }
-  };
-
-  const handlePrevSlide = () => showSlide(currentSlide - 1);
-  const handleNextSlide = () => showSlide(currentSlide + 1);
-
-  const stopTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-  };
-
-  const startTimer = () => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timerRef.current = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5200);
+    setCurrentSlide((index + slides.length) % slides.length);
   };
 
   useEffect(() => {
-    startTimer();
-    return () => stopTimer();
-  }, [slides.length]);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setCurrentSlide((currentSlide + 1) % slides.length), 5200);
+    return () => clearTimeout(timer);
+  }, [currentSlide, paused, slides.length]);
 
   const activeSlideData = slides[currentSlide] || slides[0];
 
@@ -117,18 +103,19 @@ export default function Hero() {
           id="heroShowcase"
           className="hero-showcase reveal"
           aria-label="How we work together slideshow"
-          onMouseEnter={stopTimer}
-          onMouseLeave={startTimer}
-          onFocus={stopTimer}
-          onBlur={startTimer}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
         >
           <div className="slides" aria-live="off">
             {slides.map((slide, idx) => (
               <figure
                 key={slide.id}
+                aria-hidden={idx !== currentSlide}
                 className={`slide ${idx === currentSlide ? "is-active" : ""}`}
               >
-                <img src={slide.img} alt={slide.alt} />
+                <Image fill sizes="(max-width: 850px) 100vw, 550px" loading={idx === 0 ? "eager" : "lazy"} src={`/${slide.img}`} alt={slide.alt} />
               </figure>
             ))}
           </div>
@@ -139,7 +126,7 @@ export default function Hero() {
             <span className="live-dot" />
             <span>From idea to impact</span>
             <span className="showcase-count">
-              <span id="slideCurrent">{activeSlideData.step}</span> / 05
+              <span id="slideCurrent">{activeSlideData.step}</span> / {String(slides.length).padStart(2, "0")}
             </span>
           </div>
 
@@ -156,7 +143,7 @@ export default function Hero() {
                 type="button"
                 className="slide-control prev"
                 aria-label="Previous slide"
-                onClick={handlePrevSlide}
+                onClick={() => showSlide(currentSlide - 1)}
               >
                 ←
               </button>
@@ -164,7 +151,7 @@ export default function Hero() {
                 type="button"
                 className="slide-control next"
                 aria-label="Next slide"
-                onClick={handleNextSlide}
+                onClick={() => showSlide(currentSlide + 1)}
               >
                 →
               </button>

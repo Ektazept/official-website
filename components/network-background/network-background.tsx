@@ -26,13 +26,19 @@ export default function NetworkBackground({
     if (typeof window === "undefined" || !mountRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let vantaEffect: any = null;
+    let cancelled = false;
+    type Effect = { destroy(): void };
+    let vantaEffect: Effect | undefined;
+    const scripts = window as Window & {
+      THREE?: unknown;
+      VANTA?: { NET?: (options: Record<string, unknown>) => Effect };
+    };
 
     const loadScript = (src: string): Promise<void> => {
       return new Promise((resolve, reject) => {
-        const existing = document.querySelector(`script[src="${src}"]`);
+        const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
         if (existing) {
-          if ((existing as any).dataset.loaded === "true") {
+          if (existing.dataset.loaded === "true") {
             resolve();
             return;
           }
@@ -44,7 +50,7 @@ export default function NetworkBackground({
         script.src = src;
         script.async = true;
         script.onload = () => {
-          (script as any).dataset.loaded = "true";
+          script.dataset.loaded = "true";
           resolve();
         };
         script.onerror = (e) => reject(e);
@@ -54,15 +60,16 @@ export default function NetworkBackground({
 
     const init = async () => {
       try {
-        if (!(window as any).THREE) {
+        if (!scripts.THREE) {
           await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
         }
-        if (!(window as any).VANTA || !(window as any).VANTA.NET) {
+        if (cancelled) return;
+        if (!scripts.VANTA?.NET) {
           await loadScript("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js");
         }
 
-        if (mountRef.current && (window as any).VANTA && (window as any).VANTA.NET) {
-          vantaEffect = (window as any).VANTA.NET({
+        if (!cancelled && mountRef.current && scripts.VANTA?.NET) {
+          vantaEffect = scripts.VANTA.NET({
             el: mountRef.current,
             mouseControls: true,
             touchControls: true,
@@ -87,9 +94,8 @@ export default function NetworkBackground({
     init();
 
     return () => {
-      if (vantaEffect && typeof vantaEffect.destroy === "function") {
-        vantaEffect.destroy();
-      }
+      cancelled = true;
+      vantaEffect?.destroy();
     };
   }, [color, backgroundColor, points, maxDistance, spacing]);
 
