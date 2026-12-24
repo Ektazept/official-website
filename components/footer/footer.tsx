@@ -1,5 +1,10 @@
 "use client";
 
+<<<<<<< HEAD
+=======
+import { Fragment } from "react";
+import Image from "next/image";
+>>>>>>> 1e786b21dab2216ca04d05d0f6b4d9fbe5796951
 import Link from "next/link";
 import { listingLinks } from "@/util/listing-links";
 import siteData from "@/util/site-data.json";
@@ -20,30 +25,30 @@ export default function Footer() {
         spacing={19}
       />
       <div className="wrap">
-        <div className="footer-service-strip" aria-label="Featured services">
+        <nav className="footer-service-strip" aria-label="Featured services">
           {siteData.footer.servicesStrip.map((item, idx) => (
-            <span key={idx} style={{ display: "contents" }}>
+            <Fragment key={item.href}>
               <Link href={item.href}>{item.label}</Link>
-              {idx < siteData.footer.servicesStrip.length - 1 && <i />}
-            </span>
+              {idx < siteData.footer.servicesStrip.length - 1 && <i aria-hidden="true" />}
+            </Fragment>
           ))}
-        </div>
+        </nav>
 
         <div className="footer-top">
           <div className="footer-brand">
             <Link href="/" className="brand" aria-label="Ektazept home">
-              <img
+              <Image
                 src={siteData.brand.logoDark}
                 alt="Ektazept logo"
                 className="brand-image"
                 width={190}
-                height={40}
+                height={37}
               />
             </Link>
             <p>{siteData.brand.tagline}</p>
           </div>
 
-          <div className="footer-links">
+          <nav className="footer-links" aria-label="Footer">
             <div className="footer-col">
               <h4>Explore</h4>
               {listingLinks.map((link) => (
@@ -68,7 +73,7 @@ export default function Footer() {
                 )
               )}
             </div>
-          </div>
+          </nav>
 
           <div className="footer-motion" aria-label="Ideas in motion">
             <svg viewBox="80 0 120 100" role="presentation">
@@ -96,7 +101,7 @@ export default function Footer() {
           </span>
           <div className="socials">
             <Link href={siteData.footer.privacyHref}>Privacy</Link>
-            <a href="#home">Back to top ↑</a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
           </div>
         </div>
       </div>

@@ -1,7 +1,11 @@
 {
   "brand": {
     "name": "Ektazept",
+<<<<<<< HEAD
     "logoLight": "/img/logo.png",
+=======
+    "logoLight": "img/logo.png",
+>>>>>>> 1e786b21dab2216ca04d05d0f6b4d9fbe5796951
     "logoDark": "/img/logo-dark.png",
     "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
   },
@@ -133,6 +137,27 @@
       {
         "label": "SaaS products",
         "href": "/services/saas-products"
+<<<<<<< HEAD
+=======
+      }
+    ],
+    "exploreLinks": [
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "About us",
+        "href": "/about"
+      },
+      {
+        "label": "Packages",
+        "href": "/packages"
+>>>>>>> 1e786b21dab2216ca04d05d0f6b4d9fbe5796951
       }
     ],
     "contactLinks": [
