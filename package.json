@@ -12,6 +12,7 @@
     "bcryptjs": "^3.0.3",
     "mongoose": "^9.13.6",
     "next": "^16.5.1",
+    "postgres": "^4.3.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "three": "^0.187.0",
