@@ -1,4 +1,40 @@
 {
+  "api": {
+    "required": "Please provide all required fields",
+    "sent": "Message sent successfully",
+    "failed": "Failed to send message"
+  },
+  "feedback": {
+    "missingName": "Please enter your name.",
+    "missingEmail": "Please enter your email address.",
+    "missingSubject": "Please select a subject.",
+    "missingMessage": "Please enter a message.",
+    "namePlaceholder": "Your name",
+    "another": "Send another message",
+    "sending": "Sending...",
+    "loading": "Loading...",
+    "name": "Name",
+    "required": "required",
+    "packageDraft": "Hi Ektazept team,\n\nI'm interested in the {name} package.\n\nMy requirements and goals:\n\nThanks!"
+  },
+  "dialog": {
+    "initialSubject": "Project enquiry",
+    "close": "Close contact dialog",
+    "eyebrow": "LET’S TALK",
+    "heading": "What can we help you make?",
+    "description": "Choose a contact option, or prepare a message you can edit before it leaves your device.",
+    "options": "Contact options",
+    "disclaimer": "Your draft opens in your email app. This page does not send or store messages.",
+    "composer": "Write to our team",
+    "editable": "Every field below is editable.",
+    "email": "Your email",
+    "optional": "(optional)",
+    "placeholder": "you@example.com",
+    "submit": "Open draft in email",
+    "note": "Review and send the draft from your email app.",
+    "message": "Message",
+    "draft": "Hi Ektazept team,\nI'd like to talk about a project.\nThanks!"
+  },
   "email": "hello@ektazept.com",
   "phoneNumber": "94713218931",
   "contactOptions": [
@@ -7,7 +43,6 @@
       "order": 1,
       "title": "Email us directly",
       "description": "hello@ektazept.com",
-      "icon": "✉️",
       "type": "email",
       "href": "mailto:hello@ektazept.com"
     },
@@ -16,7 +51,6 @@
       "order": 2,
       "title": "Chat on WhatsApp",
       "description": "+94 71 321 8931",
-      "icon": "💬",
       "type": "whatsapp",
       "phoneNumber": "94713218931",
       "draftMessage": "Hi Ektazept team,\nI'd like to discuss a project with you.\nPlease let me know when you're available.\nThanks!"
@@ -26,7 +60,6 @@
       "order": 3,
       "title": "Connect on LinkedIn",
       "description": "Ektazept",
-      "icon": "🔗",
       "type": "social",
       "href": "https://www.linkedin.com/company/ektazept"
     },
@@ -35,7 +68,6 @@
       "order": 4,
       "title": "Follow on Instagram",
       "description": "@ektazept",
-      "icon": "📸",
       "type": "social",
       "href": "https://www.instagram.com/ektazept"
     }
@@ -47,11 +79,16 @@
     "form": {
       "heading": "Send us a message",
       "subheading": "We'll get back to you as soon as possible.",
-      "emailLabel": "Email or contact",
+      "emailLabel": "Email address",
       "emailPlaceholder": "your@email.com",
       "subjectLabel": "Subject",
       "subjectPrompt": "Select a subject",
       "subjects": [
+        {
+          "id": "package-inquiry",
+          "label": "Package inquiry",
+          "draft": "Hi Ektazept team,\n\nI'm interested in learning more about one of your packages and how it can help my business.\n\nPlease tell me more:\n[Share your requirements and goals]\n\nThanks!"
+        },
         {
           "id": "project",
           "label": "Project enquiry",

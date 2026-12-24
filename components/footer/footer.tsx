@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { listingLinks } from "@/util/listing-links";
 import siteData from "@/util/site-data.json";
 import NetworkBackground from "@/components/network-background/network-background";
 import "./footer.css";
@@ -21,7 +22,7 @@ export default function Footer() {
         spacing={19}
       />
       <div className="wrap">
-        <nav className="footer-service-strip" aria-label="Featured services">
+        <nav className="footer-service-strip" aria-label={siteData.footerLabels.services}>
           {siteData.footer.servicesStrip.map((item, idx) => (
             <Fragment key={item.href}>
               <Link href={item.href}>{item.label}</Link>
@@ -32,10 +33,10 @@ export default function Footer() {
 
         <div className="footer-top">
           <div className="footer-brand">
-            <Link href="/" className="brand" aria-label="Ektazept home">
+            <Link href="/" className="brand" aria-label={siteData.ui.home}>
               <Image
                 src={siteData.brand.logoDark}
-                alt="Ektazept logo"
+                alt={siteData.ui.logo}
                 className="brand-image"
                 width={190}
                 height={37}
@@ -44,18 +45,19 @@ export default function Footer() {
             <p>{siteData.brand.tagline}</p>
           </div>
 
-          <nav className="footer-links" aria-label="Footer">
+          <nav className="footer-links" aria-label={siteData.footerLabels.nav}>
             <div className="footer-col">
-              <h4>Explore</h4>
-              {siteData.footer.exploreLinks.map((link, idx) => (
-                <Link key={idx} href={link.href}>
-                  {link.label}
+              <h4>{siteData.footerLabels.explore}</h4>
+              {listingLinks.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label} <span aria-hidden="true">→</span>
                 </Link>
               ))}
+              <Link href={siteData.navigation.about.href}>{siteData.footerLabels.about}</Link>
             </div>
 
             <div className="footer-col">
-              <h4>Say hello</h4>
+              <h4>{siteData.footerLabels.contact}</h4>
               {siteData.footer.contactLinks.map((link, idx) =>
                 link.external ? (
                   <a key={idx} href={link.href} target="_blank" rel="noreferrer">
@@ -70,7 +72,7 @@ export default function Footer() {
             </div>
           </nav>
 
-          <div className="footer-motion" aria-label="Ideas in motion">
+          <div className="footer-motion" aria-label={siteData.footerLabels.motion}>
             <svg viewBox="80 0 120 100" role="presentation">
               <path
                 className="motion-path path-one"
@@ -85,7 +87,7 @@ export default function Footer() {
               <circle className="motion-node node-three" cx="76" cy="54" r="3" />
             </svg>
             <span>
-              Ideas in motion<span className="motion-period">.</span>
+              {siteData.footerLabels.motion}<span className="motion-period">.</span>
             </span>
           </div>
         </div>
@@ -95,8 +97,8 @@ export default function Footer() {
             © <span id="year">{year}</span> {siteData.footer.copyrightText}
           </span>
           <div className="socials">
-            <Link href={siteData.footer.privacyHref}>Privacy</Link>
-            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            <Link href={siteData.footer.privacyHref}>{siteData.footerLabels.privacy}</Link>
+            <a href="#top">{siteData.footerLabels.top} <span aria-hidden="true">↑</span></a>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ContactIcon from "@/components/contact-icon";
 import contactData from "@/util/contact-data.json";
 import "./contact-dialog.css";
 
@@ -11,8 +12,8 @@ interface ContactDialogProps {
 export default function ContactDialog({ onClose }: ContactDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [showComposer, setShowComposer] = useState(false);
-  const [subject, setSubject] = useState("Project enquiry");
-  const [message, setMessage] = useState("Hi Ektazept team,\nI'd like to talk about a project.\nThanks!");
+  const [subject, setSubject] = useState(contactData.dialog.initialSubject);
+  const [message, setMessage] = useState(contactData.dialog.draft);
 
   useEffect(() => {
     if (!dialogRef.current) return;
@@ -48,7 +49,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoUrl = `mailto:hello@ektazept.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    const mailtoUrl = `mailto:${contactData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     window.location.href = mailtoUrl;
   };
 
@@ -70,24 +71,24 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
           type="button" 
           className="dialog-close" 
           onClick={handleClose} 
-          aria-label="Close contact dialog"
+          aria-label={contactData.dialog.close}
         >
           ×
         </button>
 
         <div className="contact-dialog-intro">
-          <p className="dialog-eyebrow">LET'S TALK</p>
-          <h2>What can we help you make?</h2>
-          <p>Choose a contact option, or prepare a message you can edit before it leaves your device.</p>
+          <p className="dialog-eyebrow">{contactData.dialog.eyebrow}</p>
+          <h2>{contactData.dialog.heading}</h2>
+          <p>{contactData.dialog.description}</p>
         </div>
 
         <div className={`contact-dialog-layout ${showComposer ? "has-composer" : ""}`} id="contactDialogLayout">
-          <div className="contact-options" aria-label="Contact options">
+          <div className="contact-options" aria-label={contactData.dialog.options}>
             {sortedOptions.map((option) => {
               if (option.type === "email" && option.href) {
                 return (
                   <a key={option.id} className="contact-option" href={option.href}>
-                    <span className="contact-option-icon" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -105,7 +106,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                     className="contact-option"
                     onClick={handleWhatsApp}
                   >
-                    <span className="contact-option-icon contact-icon-whatsapp" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon contact-icon-whatsapp" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -124,7 +125,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                     onClick={() => setShowComposer(!showComposer)}
                     aria-expanded={showComposer}
                   >
-                    <span className="contact-option-icon" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -134,10 +135,10 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                 );
               }
 
-              if (option.type === "link" && option.href) {
+              if ((option.type === "link" || option.type === "social") && option.href) {
                 return (
                   <a key={option.id} className="contact-option" href={option.href}>
-                    <span className="contact-option-icon" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -151,18 +152,18 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
             })}
 
             <p className="contact-disclaimer">
-              Your draft opens in your email app. This page does not send or store messages.
+              {contactData.dialog.disclaimer}
             </p>
           </div>
 
           {showComposer && (
             <form className="message-composer" id="contactComposer" onSubmit={handleSubmit}>
               <div className="composer-heading">
-                <strong>Write to our team</strong>
-                <span>Every field below is editable.</span>
+                <strong>{contactData.dialog.composer}</strong>
+                <span>{contactData.dialog.editable}</span>
               </div>
 
-              <label htmlFor="messageSubject">Subject</label>
+              <label htmlFor="messageSubject">{contactData.pageData.form.subjectLabel}</label>
               <input
                 id="messageSubject"
                 name="subject"
@@ -178,7 +179,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                 ))}
               </datalist>
 
-              <label htmlFor="messageBody">Message</label>
+              <label htmlFor="messageBody">{contactData.dialog.message}</label>
               <textarea
                 id="messageBody"
                 name="message"
@@ -187,19 +188,19 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                 onChange={(e) => setMessage(e.target.value)}
               ></textarea>
 
-              <label htmlFor="messageEmail">Your email <span>(optional)</span></label>
+              <label htmlFor="messageEmail">{contactData.dialog.email} <span>{contactData.dialog.optional}</span></label>
               <input
                 id="messageEmail"
                 name="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder={contactData.dialog.placeholder}
                 autoComplete="email"
               />
 
               <button type="submit" className="button composer-submit">
-                Open draft in email <span aria-hidden="true">→</span>
+                {contactData.dialog.submit} <span aria-hidden="true">→</span>
               </button>
-              <p className="composer-note">Review and send the draft from your email app.</p>
+              <p className="composer-note">{contactData.dialog.note}</p>
             </form>
           )}
         </div>

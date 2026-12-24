@@ -143,75 +143,7 @@ main.about-page {
   }
 }
 
-/* Services Grid - Full Width 1x4 */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 48px;
-  width: 100%;
-}
-
-.service-card {
-  padding: 32px 24px;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  border: 1px solid transparent !important;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-}
-
-.service-card:first-child {
-  background: transparent !important;
-  border-color: transparent !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-}
-
-.service-card:first-child:hover {
-  background: rgba(255, 255, 255, 0.5) !important;
-  border-color: rgba(0, 82, 255, 0.2) !important;
-  backdrop-filter: blur(5px) !important;
-  box-shadow: 0 4px 12px rgba(0, 82, 255, 0.05) !important;
-}
-
-.service-card:not(:first-child):hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(0, 82, 255, 0.3);
-  box-shadow: 0 8px 24px rgba(0, 82, 255, 0.1);
-  transform: translateY(-4px);
-}
-
-.service-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0 0 12px;
-}
-
-.service-card p {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.6;
-}
-
-@media (max-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .service-card {
-    padding: 24px 20px;
-  }
-}
+.about-section .section-intro { margin-bottom: 32px; }
 
 /* Principles Grid - Full Width 1x4 */
 .principles-grid {
@@ -361,5 +293,41 @@ main.about-page {
 
   .cta-section p {
     font-size: 1rem;
+  }
+}
+
+.about-listings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.about-listings a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 1px solid #c6dcff;
+  border-radius: 999px;
+  background: white;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.about-listings a:is(:hover, :focus-visible) {
+  background: var(--blue);
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .about-listings {
+    flex-direction: column;
+  }
+
+  .about-listings a {
+    justify-content: space-between;
   }
 }

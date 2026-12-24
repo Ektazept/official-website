@@ -1,7 +1,34 @@
 {
+  "metadata": {
+    "title": "Ektazept - IT Solution Company",
+    "description": "Independent digital product studio. We partner with you to shape bold ideas into performant web applications, cloud systems, and SaaS platforms.",
+    "favicon": "/img/favicon.png"
+  },
+  "ui": {
+    "home": "Ektazept home",
+    "logo": "Ektazept logo",
+    "main": "Main navigation",
+    "closeMenu": "Close navigation menu",
+    "openMenu": "Open navigation menu",
+    "toggle": "Toggle {name} menu",
+    "contact": "Get in touch",
+    "contactHref": "/contact",
+    "headingPrefix": "Our",
+    "back": "All {section}"
+  },
+  "footerLabels": {
+    "services": "Featured services",
+    "nav": "Footer",
+    "explore": "Explore",
+    "about": "About us",
+    "contact": "Say hello",
+    "motion": "Ideas in motion",
+    "privacy": "Privacy",
+    "top": "Back to top"
+  },
   "brand": {
     "name": "Ektazept",
-    "logoLight": "img/logo.png",
+    "logoLight": "/img/logo.png",
     "logoDark": "/img/logo-dark.png",
     "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
   },
@@ -12,6 +39,7 @@
     },
     "servicesDropdown": {
       "label": "Services",
+      "mainHref": "/services",
       "items": [
         {
           "title": "IT Support & Infrastructure Management",
@@ -41,6 +69,7 @@
     },
     "productsDropdown": {
       "label": "Products",
+      "mainHref": "/products",
       "items": [
         {
           "title": "Skillora",
@@ -76,26 +105,27 @@
     },
     "packagesDropdown": {
       "label": "Packages",
+      "mainHref": "/packages",
       "items": [
         {
           "title": "Launchfolio",
-          "description": "Startup launch",
-          "href": "/packages#launchfolio"
+          "description": "Your personal brand",
+          "href": "/packages/launchfolio"
         },
         {
           "title": "SoloSell",
-          "description": "Solo business",
-          "href": "/packages#solosell"
+          "description": "Sell one hero product",
+          "href": "/packages/solosell"
         },
         {
           "title": "Storefront Pro",
-          "description": "Commerce",
-          "href": "/packages#storefront-pro"
+          "description": "Your online store",
+          "href": "/packages/storefront-pro"
         },
         {
           "title": "Enterprise Nexus",
-          "description": "Enterprise",
-          "href": "/packages#enterprise-nexus"
+          "description": "Built for scale",
+          "href": "/packages/enterprise-nexus"
         }
       ]
     },
@@ -128,24 +158,6 @@
         "href": "/services/saas-products"
       }
     ],
-    "exploreLinks": [
-      {
-        "label": "Products",
-        "href": "/products"
-      },
-      {
-        "label": "Services",
-        "href": "/services"
-      },
-      {
-        "label": "About us",
-        "href": "/about"
-      },
-      {
-        "label": "Packages",
-        "href": "/packages"
-      }
-    ],
     "contactLinks": [
       {
         "label": "Email us",
@@ -159,12 +171,12 @@
       },
       {
         "label": "LinkedIn",
-        "href": "https://www.linkedin.com/",
+        "href": "https://www.linkedin.com/company/ektazept",
         "external": true
       },
       {
         "label": "Instagram",
-        "href": "https://www.instagram.com/",
+        "href": "https://www.instagram.com/ektazept",
         "external": true
       }
     ],

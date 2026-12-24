@@ -1,3 +1,4 @@
+import { api } from "@/util/admin-data.json";
 import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
 import { NextRequest, NextResponse } from 'next/server';
@@ -11,7 +12,7 @@ export async function DELETE(
     // Check if user is authenticated
     const session = await getAdminSession();
     if (!session) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: api.unauthorized }, { status: 401 });
     }
 
     await connectDB();
@@ -20,7 +21,7 @@ export async function DELETE(
 
     if (!id) {
       return NextResponse.json(
-        { error: 'Message ID is required' },
+        { error: api.missingId },
         { status: 400 }
       );
     }
@@ -29,19 +30,19 @@ export async function DELETE(
 
     if (!result) {
       return NextResponse.json(
-        { error: 'Message not found' },
+        { error: api.notFound },
         { status: 404 }
       );
     }
 
     return NextResponse.json(
-      { success: true, message: 'Message deleted successfully' },
+      { success: true, message: api.deleted },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error('Delete message error:', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to delete message' },
+      { error: api.deleteFailed },
       { status: 500 }
     );
   }

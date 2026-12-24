@@ -20,7 +20,7 @@ const ContactMessageSchema = new Schema<IContactMessage>(
       type: String,
       required: [true, 'Please provide an email'],
       match: [
-        /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
         'Please provide a valid email',
       ],
     },

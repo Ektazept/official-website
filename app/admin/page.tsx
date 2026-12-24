@@ -3,10 +3,11 @@ import { getAdminSession } from '@/lib/adminAuth';
 import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
 import Workspace from './crm/Workspace';
+import admin from "@/util/admin-data.json";
 import Dashboard from './dashboard';
 import { loadNavigation } from '@/lib/navigation';
 
-export const metadata = { title: 'Dashboard · Ektazept ERP' };
+export const metadata = { title: `${admin.crm.labels.dashboard} · ${admin.crm.title}` };
 
 export default async function AdminPage({ searchParams }: {
   searchParams: Promise<{ tab?: string }>;
@@ -34,6 +35,6 @@ async function loadMessages() {
         .sort({ createdAt: -1 })
         .lean();
     return rows.map(({ _id, name, email, subject, message, createdAt }) => ({
-        id: String(_id), name, email, subject, message, createdAt: createdAt.toISOString(),
+        _id: String(_id), name, email, subject, message, createdAt: createdAt?.toISOString() ?? '',
     }));
 }

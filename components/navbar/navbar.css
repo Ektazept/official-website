@@ -13,7 +13,7 @@
   outline-offset: 3px;
 }
 
-.nav-drop-toggle:focus-visible { border-radius: 4px; }
+.nav-drop-toggle :focus-visible { border-radius: 4px; }
 .nav-dropdown.open .nav-drop-toggle { color: var(--blue); }
 
 .nav-wrap {
@@ -95,12 +95,19 @@
 .nav-drop-toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
+}
+
+.nav-drop-label { padding: 0 5px; }
+
+.nav-drop-chevron {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
-  font: inherit;
   cursor: pointer;
 }
 
@@ -182,6 +189,8 @@
   .nav-links > a, .nav-drop-toggle, .dropdown-menu a { min-height: 44px; }
   .nav-links > a { display: flex; align-items: center; }
   .nav-drop-toggle { width: 100%; justify-content: space-between; }
+  .nav-drop-label { flex: 1; padding-block: 10px; }
+  .nav-drop-chevron { width: 44px; height: 44px; }
   .nav-contact { margin-top: 8px; }
   .nav-links > * { flex: none; }
   .nav-links {

@@ -1,3 +1,4 @@
+import { api } from "@/util/contact-data.json";
 import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
 import { NextRequest, NextResponse } from 'next/server';
@@ -11,7 +12,7 @@ export async function POST(request: NextRequest) {
     // Validate inputs
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
-        { error: 'Please provide all required fields' },
+        { error: api.required },
         { status: 400 }
       );
     }
@@ -27,13 +28,13 @@ export async function POST(request: NextRequest) {
     await contactMessage.save();
 
     return NextResponse.json(
-      { success: true, message: 'Message sent successfully' },
+      { success: true, message: api.sent },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error('Contact form error:', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to send message' },
+      { error: api.failed },
       { status: 500 }
     );
   }

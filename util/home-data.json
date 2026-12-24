@@ -1,4 +1,20 @@
 {
+  "heroLabels": {
+    "capabilities": "Simple ways we can help your business",
+    "slideshow": "How we work together slideshow",
+    "caption": "From idea to impact",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "choose": "Choose a slideshow image",
+    "prefix": "We",
+    "show": "Show slide {number}"
+  },
+  "projectSection": {
+    "eyebrow": "Selected work",
+    "title": "Projects built to make things work better.",
+    "description": "A selection of products and digital projects across marketplaces, motorsport, public data, and exploration. Select a card to see details.",
+    "close": "Close project dialog"
+  },
   "hero": {
     "eyebrow": "Your idea, our shared journey",
     "verbs": [
@@ -39,7 +55,7 @@
         "step": "01",
         "label": "Discover",
         "title": "Start with a conversation",
-        "img": "img/01.jpeg",
+        "img": "/img/01.jpeg",
         "alt": "A small startup team discussing ideas around a table"
       },
       {
@@ -47,7 +63,7 @@
         "step": "02",
         "label": "Analyze",
         "title": "Find the signal in the detail",
-        "img": "img/02.jpeg",
+        "img": "/img/02.jpeg",
         "alt": "A product team reviewing research and insights"
       },
       {
@@ -55,7 +71,7 @@
         "step": "03",
         "label": "Develop",
         "title": "Make the idea real",
-        "img": "img/03.jpeg",
+        "img": "/img/03.jpeg",
         "alt": "A designer and engineer building a digital product"
       },
       {
@@ -63,7 +79,7 @@
         "step": "04",
         "label": "Deploy",
         "title": "Bring it into the world",
-        "img": "img/04.jpeg",
+        "img": "/img/04.jpeg",
         "alt": "A team celebrating a product launch"
       },
       {
@@ -71,7 +87,7 @@
         "step": "05",
         "label": "Grow",
         "title": "Keep growing, together",
-        "img": "img/05.jpeg",
+        "img": "/img/05.jpeg",
         "alt": "Founders and partners discussing the next stage of growth"
       }
     ]
@@ -84,15 +100,15 @@
       "name": "Skillora",
       "short": "A freelance marketplace for creative and technical projects.",
       "prompt": "Select to explore",
-      "img": "img/Skillora-Freelance-Marketplace.png",
+      "img": "/img/Skillora-Freelance-Marketplace.png",
       "imgAlt": "Illustrative freelance marketplace interface artwork, not an official logo",
       "details": {
         "summary": "Skillora connects clients and freelancers for design, video, and IT work, with project posting, applications, payments, and reviews.",
         "badges": ["Project posting", "Freelancer applications", "Payments & reviews"],
         "links": [
           {
-            "label": "View project ↗",
-            "href": "https://github.com/DasinduDilvan/Skillora"
+            "label": "View product details ↗",
+            "href": "/products/skillora"
           }
         ]
       }
@@ -104,15 +120,15 @@
       "name": "OpenGov Sri Lanka",
       "short": "A citizen-facing government and economic transparency dashboard.",
       "prompt": "Select to explore",
-      "img": "img/Skillora-Freelance-Marketplace.png",
+      "img": "/img/Skillora-Freelance-Marketplace.png",
       "imgAlt": "Official OpenGov Sri Lanka project banner showing Colombo",
       "details": {
         "summary": "Explore public economic information, government spending, development projects, and elected representatives in one transparency-focused experience.",
         "badges": ["Public spending", "Development projects", "Representatives"],
         "links": [
           {
-            "label": "View project ↗",
-            "href": "https://github.com/vishwapramuditha/open-gov"
+            "label": "View product details ↗",
+            "href": "/products/opengov-sl"
           }
         ]
       }
@@ -124,15 +140,15 @@
       "name": "Cosmic Explorer",
       "short": "An interactive astronomy experience powered by NASA data.",
       "prompt": "Select to explore",
-      "img": "img/Skillora-Freelance-Marketplace.png",
+      "img": "/img/Skillora-Freelance-Marketplace.png",
       "imgAlt": "Illustrative space exploration interface artwork, not an official logo",
       "details": {
         "summary": "Explore astronomy imagery, Mars rover photos, Earth views, NASA's image library, and near-Earth objects in an interactive web experience.",
         "badges": ["NASA imagery", "Mars rover photos", "Near-Earth objects"],
         "links": [
           {
-            "label": "View project ↗",
-            "href": "https://github.com/vishwapramuditha/cosmic-explorer"
+            "label": "View product details ↗",
+            "href": "/products/cosmic-explorer"
           }
         ]
       }
@@ -143,10 +159,12 @@
     "title": "Build with intention.\nMove forward with clarity.",
     "description": "Good technology starts with understanding the people and purpose behind it.",
     "vision": {
+      "label": "01 / VISION",
       "heading": "A future where technology makes progress feel possible.",
       "copy": "We want useful digital experiences and dependable systems to be within reach for every ambitious team."
     },
     "mission": {
+      "label": "02 / MISSION",
       "heading": "Turn ideas and everyday challenges into meaningful solutions.",
       "copy": "We listen first, work closely with our partners, and deliver practical technology that can grow with them."
     }
@@ -178,6 +196,7 @@
       }
     ],
     "cta": {
+      "button": "Start a conversation",
       "kicker": "HAVE A GOOD IDEA?",
       "heading": "Let's make the next step clear.",
       "copy": "From dependable IT to digital products, we can help you move forward."

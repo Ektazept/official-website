@@ -1,0 +1,234 @@
+{
+  "listing": {
+    "label": "Website & platform development",
+    "intro": "Compare what’s included in a personal portfolio, a single-product site, an online store or a custom enterprise platform.",
+    "question": "Need help choosing a package?",
+    "action": "View package"
+  },
+  "detail": {
+    "related": "Other packages",
+    "overview": "Package overview",
+    "idealFor": "Ideal for",
+    "features": "Features",
+    "deliverables": "What you receive",
+    "benefits": "Benefits",
+    "useCases": "Who it’s for",
+    "label": "Package",
+    "question": "Ready to discuss {name}?"
+  },
+  "packages": [
+    {
+      "id": "01",
+      "slug": "launchfolio",
+      "name": "Launchfolio",
+      "tagline": "Your personal brand",
+      "description": "A polished online home for freelancers, creatives, professionals, and anyone ready to showcase their work.",
+      "pricing": {
+        "label": "Custom quote",
+        "description": "Based on pages and content"
+      },
+      "idealFor": "Individuals and small teams",
+      "highlights": [
+        "Professional portfolio website",
+        "Up to 5 core pages (typical scope)",
+        "About, services, projects and contact",
+        "Responsive mobile and desktop layout",
+        "Contact form or social links",
+        "Basic on-page SEO setup",
+        "Map and gallery where relevant"
+      ],
+      "overview": "Launchfolio is designed for professionals who want to establish a strong online presence. Whether you're a freelancer showcasing past projects, a creative professional building your portfolio, or a small business establishing credibility, Launchfolio provides a polished, professional online home tailored to your unique story.",
+      "benefits": [
+        "Establish professional credibility online",
+        "Showcase your work and expertise effectively",
+        "Attract potential clients and collaborators",
+        "Control your online narrative",
+        "Improve search engine visibility",
+        "Mobile-ready presence across all devices"
+      ],
+      "deliverables": [
+        "Up to 5 professionally designed pages",
+        "Custom branding and color scheme",
+        "Portfolio or project showcase section",
+        "About page with compelling narrative",
+        "Contact form integration",
+        "Mobile responsive design",
+        "Basic SEO optimization",
+        "Gallery or image showcase setup"
+      ],
+      "useCases": [
+        "Freelance graphic designers building portfolios",
+        "Independent consultants attracting clients",
+        "Creative professionals showcasing work",
+        "Small teams establishing online presence",
+        "Job seekers creating professional portfolios",
+        "Solo entrepreneurs building credibility"
+      ],
+      "cta": "Discuss Launchfolio"
+    },
+    {
+      "id": "02",
+      "slug": "solosell",
+      "name": "SoloSell",
+      "tagline": "Sell one hero product",
+      "description": "A focused, conversion-minded website made to promote and sell one product, service, or signature offer.",
+      "pricing": {
+        "label": "Custom quote",
+        "description": "Based on product and checkout needs"
+      },
+      "idealFor": "A signature product or offer",
+      "highlights": [
+        "Single-product landing page",
+        "Product benefits, features and gallery",
+        "Pricing, offer and call-to-action sections",
+        "Order, enquiry or checkout integration",
+        "Customer reviews / FAQ section",
+        "Mobile-first conversion layout",
+        "Basic SEO and analytics-ready setup"
+      ],
+      "overview": "SoloSell is purpose-built for businesses with one signature product or service. It eliminates distractions and focuses every element on converting visitors into customers. From compelling product storytelling to optimized checkout flows, SoloSell is engineered to drive sales and inquiries.",
+      "benefits": [
+        "Maximize conversion rates with focused design",
+        "Reduce decision paralysis for visitors",
+        "Showcase product value and benefits clearly",
+        "Build trust with social proof and reviews",
+        "Enable seamless purchasing experience",
+        "Detailed analytics and performance tracking"
+      ],
+      "deliverables": [
+        "High-converting landing page design",
+        "Product gallery and media showcase",
+        "Compelling copy optimized for conversions",
+        "Pricing and offer presentation",
+        "Payment gateway integration setup",
+        "Customer testimonials and reviews section",
+        "FAQ or objection handling section",
+        "Email collection or enquiry form"
+      ],
+      "useCases": [
+        "Digital courses or online coaching services",
+        "SaaS product launch landing pages",
+        "Physical products with direct sales",
+        "Professional services (consulting, photography)",
+        "Specialized software or tools",
+        "Subscription-based services"
+      ],
+      "cta": "Discuss SoloSell"
+    },
+    {
+      "id": "03",
+      "slug": "storefront-pro",
+      "name": "Storefront Pro",
+      "tagline": "Your online store",
+      "description": "A complete e-commerce experience to help customers browse, shop, pay, and come back again.",
+      "pricing": {
+        "label": "Custom quote",
+        "description": "Based on catalogue and integrations"
+      },
+      "idealFor": "Retail brands and growing shops",
+      "highlights": [
+        "Multi-product online store",
+        "Product categories and search/filtering",
+        "Cart and checkout setup",
+        "Payment gateway integration (where supported)",
+        "Order and inventory workflow setup",
+        "Shipping / delivery configuration",
+        "Customer and store admin features",
+        "Analytics and SEO foundations"
+      ],
+      "overview": "Storefront Pro is a complete e-commerce solution for retailers and online shops. It provides customers with an intuitive shopping experience while giving you powerful tools to manage inventory, process orders, and grow your business. From product discovery to post-purchase engagement, Storefront Pro handles it all.",
+      "benefits": [
+        "Sell globally to customers worldwide",
+        "Manage multiple products and categories efficiently",
+        "Automate order processing and fulfillment",
+        "Accept secure payments with multiple options",
+        "Track inventory and stock levels",
+        "Analyze sales and customer behavior",
+        "Reduce operational overhead",
+        "Build customer loyalty and repeat purchases"
+      ],
+      "deliverables": [
+        "Multi-product e-commerce platform",
+        "Product management backend",
+        "Advanced search and filtering system",
+        "Shopping cart and checkout flow",
+        "Payment processor integration",
+        "Inventory management system",
+        "Order management dashboard",
+        "Customer account management",
+        "Shipping configuration and labels",
+        "Email notifications and marketing tools",
+        "Mobile-responsive design",
+        "SEO and analytics setup"
+      ],
+      "useCases": [
+        "Fashion and apparel retailers",
+        "Handmade crafts and artisan products",
+        "Physical book or media sales",
+        "Electronics and gadgets stores",
+        "Food and beverage delivery",
+        "Subscription box services",
+        "Beauty and wellness products"
+      ],
+      "cta": "Discuss Storefront Pro"
+    },
+    {
+      "id": "04",
+      "slug": "enterprise-nexus",
+      "name": "Enterprise Nexus",
+      "tagline": "Built for scale",
+      "description": "A tailored digital platform for complex workflows, multiple teams, and business-critical requirements.",
+      "pricing": {
+        "label": "Proposal-based",
+        "description": "Discovery and technical scoping first"
+      },
+      "idealFor": "Established or complex businesses",
+      "highlights": [
+        "Custom website or web platform",
+        "Role-based access and admin tools",
+        "API and third-party integrations",
+        "Advanced workflows and dashboards",
+        "Security and performance planning",
+        "Scalable architecture options",
+        "Testing, deployment and handover",
+        "Optional support / maintenance SLA"
+      ],
+      "overview": "Enterprise Nexus is a bespoke platform solution for large organizations with complex requirements. Through comprehensive discovery and technical scoping, we design and build systems that scale with your business, integrate seamlessly with existing tools, and support advanced workflows. This is enterprise-grade development tailored to your unique needs.",
+      "benefits": [
+        "Handle enterprise-scale operations",
+        "Support complex multi-team workflows",
+        "Integrate with existing systems and APIs",
+        "Ensure security and compliance standards",
+        "Achieve high performance and reliability",
+        "Scale infrastructure as business grows",
+        "Reduce time-to-market for new features",
+        "Dedicated support and maintenance options"
+      ],
+      "deliverables": [
+        "Custom platform architecture design",
+        "Discovery and requirements documentation",
+        "Role-based access control system",
+        "Advanced admin dashboards",
+        "API layer and third-party integrations",
+        "Workflow automation engine",
+        "Security implementation and audit",
+        "Performance optimization",
+        "Automated testing and QA",
+        "Production deployment support",
+        "Team handover and documentation",
+        "Optional SLA support and maintenance"
+      ],
+      "useCases": [
+        "Large financial institutions",
+        "Healthcare and medical records systems",
+        "Enterprise resource planning platforms",
+        "Multi-location retail or franchise systems",
+        "Education technology platforms",
+        "Supply chain and logistics management",
+        "Real estate and property management",
+        "Manufacturing and production systems"
+      ],
+      "cta": "Discuss Enterprise Nexus"
+    }
+  ]
+}

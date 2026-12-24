@@ -64,7 +64,7 @@ export default function Hero() {
         <div className="reveal">
           <div className="eyebrow">{homeData.hero.eyebrow}</div>
           <h1 className="hero-title">
-            We{" "}
+            {homeData.heroLabels.prefix}{" "}
             <span id="heroVerb" className={`hero-verb ${isChangingVerb ? "is-changing" : ""}`}>
               {homeData.hero.verbs[verbIndex]}
             </span>
@@ -74,7 +74,7 @@ export default function Hero() {
 
           <p className="hero-copy">{homeData.hero.copy}</p>
 
-          <div className="hero-capabilities" aria-label="Simple ways we can help your business">
+          <div className="hero-capabilities" aria-label={homeData.heroLabels.capabilities}>
             <div className="capabilities-heading">
               <span>{homeData.hero.capabilitiesHeading}</span>
               <span className="capabilities-note">{homeData.hero.capabilitiesNote}</span>
@@ -102,7 +102,7 @@ export default function Hero() {
         <div
           id="heroShowcase"
           className="hero-showcase reveal"
-          aria-label="How we work together slideshow"
+          aria-label={homeData.heroLabels.slideshow}
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
           onFocus={() => setFocused(true)}
@@ -115,7 +115,7 @@ export default function Hero() {
                 aria-hidden={idx !== currentSlide}
                 className={`slide ${idx === currentSlide ? "is-active" : ""}`}
               >
-                <Image fill sizes="(max-width: 850px) 100vw, 550px" loading={idx === 0 ? "eager" : "lazy"} src={`/${slide.img}`} alt={slide.alt} />
+                <Image fill sizes="(max-width: 850px) 100vw, 550px" loading={idx === 0 ? "eager" : "lazy"} src={slide.img} alt={slide.alt} />
               </figure>
             ))}
           </div>
@@ -124,7 +124,7 @@ export default function Hero() {
 
           <div className="showcase-top">
             <span className="live-dot" />
-            <span>From idea to impact</span>
+            <span>{homeData.heroLabels.caption}</span>
             <span className="showcase-count">
               <span id="slideCurrent">{activeSlideData.step}</span> / {String(slides.length).padStart(2, "0")}
             </span>
@@ -142,7 +142,7 @@ export default function Hero() {
               <button
                 type="button"
                 className="slide-control prev"
-                aria-label="Previous slide"
+                aria-label={homeData.heroLabels.previous}
                 onClick={() => showSlide(currentSlide - 1)}
               >
                 ←
@@ -150,7 +150,7 @@ export default function Hero() {
               <button
                 type="button"
                 className="slide-control next"
-                aria-label="Next slide"
+                aria-label={homeData.heroLabels.next}
                 onClick={() => showSlide(currentSlide + 1)}
               >
                 →
@@ -158,13 +158,13 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="slide-progress" aria-label="Choose a slideshow image">
+          <div className="slide-progress" aria-label={homeData.heroLabels.choose}>
             {slides.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 className={`progress-dot ${idx === currentSlide ? "active" : ""}`}
-                aria-label={`Show slide ${idx + 1}`}
+                aria-label={homeData.heroLabels.show.replace("{number}", String(idx + 1))}
                 aria-pressed={idx === currentSlide}
                 onClick={() => showSlide(idx)}
               >

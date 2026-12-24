@@ -1,5 +1,7 @@
 'use client';
 
+import site from "@/util/site-data.json";
+import admin from "@/util/admin-data.json";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { isModule } from '../crm/modules';
@@ -35,58 +37,57 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || 'Login failed');
+        setError(data.error || admin.login.failed);
         setLoading(false);
         return;
       }
 
       const crmModule = new URLSearchParams(window.location.search).get('crm');
-      router.replace(crmModule && crmModule !== 'dashboard' && isModule(crmModule)
-        ? `/admin/crm/${crmModule}` : '/admin');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      router.replace(crmModule && isModule(crmModule) ? `/admin/crm/${crmModule}` : '/admin');
+    } catch {
+      setError(admin.login.error);
       setLoading(false);
     }
   };
 
   return (
     <main className={`${styles.loginContainer} ${dmSans.className}`}>
-      <Link href="/" className={styles.brand} aria-label="Ektazept home">
-        <Image src="/img/logo.png" alt="Ektazept" width={160} height={31} />
+      <Link href="/" className={styles.brand} aria-label={site.ui.home}>
+        <Image src={site.brand.logoLight} alt={site.brand.name} width={160} height={31} />
       </Link>
       <div className={styles.wordmark} aria-hidden="true">
-        <Image src="/img/logo.png" alt="" width={350} height={68} />
+        <Image src={site.brand.logoLight} alt="" width={350} height={68} />
       </div>
       <div className={styles.loginBox}>
-        <h1>Admin sign in</h1>
-
+        <h1>{admin.login.title}</h1>
+        
         <form onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
-            <label htmlFor="username">Username</label>
+            <label htmlFor="username">{admin.login.username}</label>
             <input
               id="username"
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter username"
+              placeholder={admin.login.usernamePlaceholder}
               disabled={loading}
               autoComplete="username"
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">{admin.login.password}</label>
             <div className={styles.password}>
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
+                placeholder={admin.login.passwordPlaceholder}
                 disabled={loading}
                 autoComplete="current-password"
               />
-              <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'}
+              <button type="button" aria-label={showPassword ? admin.login.hide : admin.login.show}
                 onClick={() => setShowPassword(value => !value)}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
@@ -100,10 +101,10 @@ export default function LoginPage() {
           {error && <div role="alert" className={styles.error}>{error}</div>}
 
           <button type="submit" disabled={loading} className={styles.submitButton}>
-            {loading ? 'Signing in…' : 'Sign in'}
+            {loading ? admin.login.loading : admin.login.submit}
           </button>
         </form>
-        <Link className={styles.back} href="/">Back to website</Link>
+        <Link className={styles.back} href="/">{admin.login.back}</Link>
       </div>
     </main>
   );

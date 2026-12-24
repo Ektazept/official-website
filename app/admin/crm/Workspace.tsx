@@ -1,5 +1,7 @@
 'use client';
 
+import { crm } from "@/util/admin-data.json";
+import { brand as siteBrand } from "@/util/site-data.json";
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -58,19 +60,19 @@ export default function Workspace({ children, hidden, editing = false }: {
         }}>
             <button className={styles.toggle} aria-expanded={open} aria-controls="modules"
                 onClick={() => setOpen(!open)}>
-                <Icon name="sidebar" /> {open ? 'Close' : 'Modules'}
+                <Icon name="sidebar" /> {open ? crm.close : crm.modules}
             </button>
             <aside id="modules" className={open ? styles.open : undefined}>
                 <Link className={styles.brand} href="/admin" onClick={close}>
-                    <Image src={brand} width={30} height={30} alt="" /> Ektazept
+                    <Image src={brand} width={30} height={30} alt="" /> {siteBrand.name}
                 </Link>
                 <label>
                     <Icon name="search" size={16} />
-                    <input type="search" placeholder="Find a module" aria-label="Find a module"
+                    <input type="search" placeholder={crm.search} aria-label={crm.search}
                         value={query} onChange={event => setQuery(event.target.value)} />
                 </label>
-                <nav aria-label="Modules">
-                    {!visible.size && <p>No modules found</p>}
+                <nav aria-label={crm.modules}>
+                    {!visible.size && <p>{crm.noResults}</p>}
                     {NAV_SECTIONS.map(({ title, items }) => (
                         <section key={title}>
                             <div className={styles.row} inert={!items.some(id => visible.has(id))}>

@@ -1,0 +1,183 @@
+{
+  "api": {
+    "required": "Username and password required",
+    "login": "Login successful",
+    "invalid": "Invalid username or password",
+    "failed": "Authentication failed",
+    "logout": "Logged out successfully",
+    "unauthorized": "Unauthorized",
+    "missingId": "Message ID is required",
+    "notFound": "Message not found",
+    "deleted": "Message deleted successfully",
+    "deleteFailed": "Failed to delete message",
+    "unconfigured": "Admin login is not configured"
+  },
+  "login": {
+    "failed": "Login failed",
+    "error": "An error occurred",
+    "title": "Admin Login",
+    "username": "Username",
+    "password": "Password",
+    "usernamePlaceholder": "Enter username",
+    "passwordPlaceholder": "Enter password",
+    "loading": "Logging in...",
+    "submit": "Login",
+    "show": "Show password",
+    "hide": "Hide password",
+    "back": "Back to website"
+  },
+  "error": {
+    "title": "Error",
+    "load": "Failed to load messages. Please try again."
+  },
+  "dashboard": {
+    "other": "Other",
+    "confirmDelete": "Are you sure you want to delete this message?",
+    "deleteFailed": "Failed to delete message",
+    "title": "Inbox",
+    "subtitle": "Contact messages",
+    "signOut": "Sign Out",
+    "search": "Search messages or senders",
+    "empty": "No matching messages",
+    "deleting": "Deleting...",
+    "delete": "Delete",
+    "total": "Total Messages",
+    "clear": "Clear filters",
+    "subject": "Subject",
+    "received": "Received",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "all": "All subjects",
+    "reply": "Reply by email",
+    "back": "Back to inbox",
+    "noMessages": "No contact messages yet",
+    "logoutFailed": "Sign out failed. Please try again.",
+    "retry": "Try again",
+    "unknownDate": "Date unavailable",
+    "overview": "Overview",
+    "messages": "Messages",
+    "latest": "Latest"
+  },
+  "crm": {
+    "close": "Close",
+    "modules": "Modules",
+    "search": "Find a module",
+    "noResults": "No modules found",
+    "title": "Ektazept ERP",
+    "labels": {
+      "dashboard": "Dashboard",
+      "analytics": "Analytics",
+      "crm": "CRM",
+      "leads": "Leads",
+      "sales": "Sales",
+      "marketing": "Marketing",
+      "services": "Services",
+      "orders": "Orders",
+      "inventory": "Inventory",
+      "purchasing": "Purchasing",
+      "accounting": "Accounting",
+      "invoices": "Invoices",
+      "payments": "Payments",
+      "projects": "Projects",
+      "tasks": "Tasks",
+      "calendar": "Calendar",
+      "employees": "Employees",
+      "attendance": "Attendance",
+      "payroll": "Payroll",
+      "leave": "Leave",
+      "subscriptions": "Subscriptions",
+      "plans": "Plans",
+      "tickets": "Tickets",
+      "knowledge": "Knowledge base",
+      "reports": "Reports",
+      "organization": "Organization",
+      "settings": "Settings",
+      "help": "Help & support"
+    },
+    "sections": [
+      {
+        "title": "Overview",
+        "items": [
+          "dashboard",
+          "analytics"
+        ]
+      },
+      {
+        "title": "Sales & CRM",
+        "items": [
+          "crm",
+          "leads",
+          "sales",
+          "marketing",
+          "services"
+        ]
+      },
+      {
+        "title": "Operations",
+        "items": [
+          "orders",
+          "inventory",
+          "purchasing"
+        ]
+      },
+      {
+        "title": "Finance",
+        "items": [
+          "accounting",
+          "invoices",
+          "payments"
+        ]
+      },
+      {
+        "title": "Projects",
+        "items": [
+          "projects",
+          "tasks",
+          "calendar"
+        ]
+      },
+      {
+        "title": "Human Resources",
+        "items": [
+          "employees",
+          "attendance",
+          "payroll",
+          "leave"
+        ]
+      },
+      {
+        "title": "SaaS & Subscriptions",
+        "items": [
+          "subscriptions",
+          "plans"
+        ]
+      },
+      {
+        "title": "Support",
+        "items": [
+          "tickets",
+          "knowledge"
+        ]
+      },
+      {
+        "title": "Reports",
+        "items": [
+          "reports"
+        ]
+      },
+      {
+        "title": "System",
+        "items": [
+          "organization",
+          "settings"
+        ]
+      },
+      {
+        "title": "Help",
+        "items": [
+          "help"
+        ]
+      }
+    ]
+  }
+}

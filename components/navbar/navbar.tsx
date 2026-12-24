@@ -7,9 +7,9 @@ import siteData from "@/util/site-data.json";
 import "./navbar.css";
 
 const menus = [
-  { id: "services", label: siteData.navigation.servicesDropdown.label,
+  { id: "services", ...siteData.navigation.servicesDropdown,
     items: siteData.navigation.servicesDropdown.items.map(item => ({ ...item, href: `/services/${item.slug}` })) },
-  { id: "products", label: siteData.navigation.productsDropdown.label,
+  { id: "products", ...siteData.navigation.productsDropdown,
     items: siteData.navigation.productsDropdown.items.map(item => ({ ...item, href: `/products/${item.slug}` })) },
   { id: "packages", ...siteData.navigation.packagesDropdown },
 ];
@@ -70,11 +70,11 @@ export default function Navbar() {
         }
       }}>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
-      <nav className="navbar wrap" aria-label="Main navigation">
-        <Link href="/" onClick={closeMenus} className="brand" aria-label="Ektazept home">
+      <nav className="navbar wrap" aria-label={siteData.ui.main}>
+        <Link href="/" onClick={closeMenus} className="brand" aria-label={siteData.ui.home}>
           <Image width={325} height={62}
-            src={`/${siteData.brand.logoLight}`}
-            alt="Ektazept logo"
+            src={siteData.brand.logoLight}
+            alt={siteData.ui.logo}
             className="brand-image"
           />
         </Link>
@@ -83,7 +83,7 @@ export default function Navbar() {
           type="button"
           className="menu-toggle"
           aria-controls="navLinks" aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={mobileOpen ? siteData.ui.closeMenu : siteData.ui.openMenu}
           onClick={() => mobileOpen ? closeMenus() : setMobileOpen(true)}
         >
           {mobileOpen ? "×" : "☰"}
@@ -94,7 +94,7 @@ export default function Navbar() {
             {siteData.navigation.about.label}
           </Link>
 
-          {menus.map(({ id, label, items }) => {
+          {menus.map(({ id, label, items, mainHref }) => {
             const open = activeDropdown === id;
             return (
               <div key={id} className={`nav-dropdown ${open ? "open" : ""}`}
@@ -114,15 +114,20 @@ export default function Navbar() {
                     setActiveDropdown(current => current === id ? null : current);
                   }
                 }}>
-                <button type="button" id={`toggle-${id}`} className="nav-drop-toggle"
-                  aria-expanded={open} aria-controls={`menu-${id}`}
-                  onClick={event => {
-                    const fromHover = event.detail > 0 && hovered.current === id;
-                    hovered.current = null;
-                    setActiveDropdown(open && !fromHover ? null : id);
-                  }}>
-                  {label} <span className="chevron" aria-hidden="true">▾</span>
-                </button>
+                <div className="nav-drop-toggle">
+                  <Link className="nav-drop-label" href={mainHref} onClick={closeMenus}>{label}</Link>
+                  <button type="button" className="nav-drop-chevron"
+                    aria-label={siteData.ui.toggle.replace("{name}", id)}
+                    id={`toggle-${id}`}
+                    aria-expanded={open} aria-controls={`menu-${id}`}
+                    onClick={event => {
+                      const fromHover = event.detail > 0 && hovered.current === id;
+                      hovered.current = null;
+                      setActiveDropdown(open && !fromHover ? null : id);
+                    }}>
+                    <span className="chevron" aria-hidden="true">▾</span>
+                  </button>
+                </div>
                 <div id={`menu-${id}`} className={`dropdown-menu ${id}-menu`} hidden={!open}>
                   {items.map(item => (
                     <Link key={item.href} href={item.href} onClick={closeMenus}>
@@ -136,7 +141,7 @@ export default function Navbar() {
           })}
 
           <Link
-            href="/contact"
+            href={siteData.ui.contactHref}
             className="nav-contact"
             onClick={closeMenus}
           >

@@ -1,4 +1,4 @@
 declare module 'vanta/dist/vanta.net.min' {
-  const NET: any;
+  function NET(options: Record<string, unknown>): { destroy(): void };
   export default NET;
 }

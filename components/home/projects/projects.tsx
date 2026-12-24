@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-
 import homeData from "@/util/home-data.json";
 import "./projects.css";
 
+export type Project = (typeof homeData.projects)[number];
+
 interface ProjectsProps {
-  onSelectProject?: (project: (typeof homeData.projects)[number]) => void;
+  onSelectProject?: (project: Project) => void;
 }
 
 export default function Projects({ onSelectProject }: ProjectsProps) {
@@ -16,10 +17,10 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
     <section id="work" className="projects-section">
       <div className="wrap">
         <div className="section-heading reveal">
-          <div className="eyebrow">Selected work</div>
-          <h2>Projects built to make things work better.</h2>
+          <div className="eyebrow">{homeData.projectSection.eyebrow}</div>
+          <h2>{homeData.projectSection.title}</h2>
           <p>
-            A selection of products and digital projects across marketplaces, motorsport, public data, and exploration. Select a card to see details.
+            {homeData.projectSection.description}
           </p>
         </div>
 
@@ -33,7 +34,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 aria-haspopup="dialog"
               >
                 <span className={`project-art ${project.artClass || ""}`}>
-                  <Image fill sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" src={`/${project.img}`} alt={project.imgAlt} />
+                  <Image fill sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" src={project.img} alt={project.imgAlt} />
                   <span className="project-kind">{project.kind}</span>
                 </span>
                 <span className="project-summary">
@@ -42,7 +43,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                     <span className="project-expand-icon" aria-hidden="true"></span>
                   </span>
                   <span className="project-short">{project.short}</span>
-                  <span className="project-prompt">Select to explore <span aria-hidden="true">↗</span></span>
+                  <span className="project-prompt">{project.prompt} <span aria-hidden="true">↗</span></span>
                 </span>
               </button>
             </article>

@@ -1,3 +1,4 @@
+import { api } from "@/util/admin-data.json";
 import { NextRequest, NextResponse } from 'next/server';
 import { adminCredentials, sessionLifetime, signSession } from '@/lib/adminAuth';
 
@@ -7,20 +8,20 @@ export async function POST(request: NextRequest) {
 
     if (!username || !password) {
       return NextResponse.json(
-        { error: 'Username and password required' },
+        { error: api.required },
         { status: 400 }
       );
     }
 
     const credentials = adminCredentials();
     if (!credentials) {
-      return NextResponse.json({ error: 'Admin login is not configured' }, { status: 503 });
+      return NextResponse.json({ error: api.unconfigured }, { status: 503 });
     }
     if (username === credentials.username && password === credentials.password) {
       const token = signSession(credentials, Date.now() + sessionLifetime * 1000);
 
       const response = NextResponse.json(
-        { success: true, message: 'Login successful' },
+        { success: true, message: api.login },
         { status: 200 }
       );
 
@@ -35,21 +36,21 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { error: 'Invalid username or password' },
+      { error: api.invalid },
       { status: 401 }
     );
   } catch {
     return NextResponse.json(
-      { error: 'Authentication failed' },
+      { error: api.failed },
       { status: 500 }
     );
   }
 }
 
-export async function GET() {
+export async function DELETE() {
   // Logout endpoint
   const response = NextResponse.json(
-    { success: true, message: 'Logged out successfully' },
+    { success: true, message: api.logout },
     { status: 200 }
   );
 

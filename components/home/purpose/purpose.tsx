@@ -23,13 +23,13 @@ export default function Purpose() {
 
         <div className="purpose-cards">
           <article className="purpose-card vision-card reveal">
-            <span className="purpose-index">01 / VISION</span>
+            <span className="purpose-index">{homeData.purpose.vision.label}</span>
             <h3>{homeData.purpose.vision.heading}</h3>
             <p>{homeData.purpose.vision.copy}</p>
           </article>
 
           <article className="purpose-card mission-card reveal">
-            <span className="purpose-index">02 / MISSION</span>
+            <span className="purpose-index">{homeData.purpose.mission.label}</span>
             <h3>{homeData.purpose.mission.heading}</h3>
             <p>{homeData.purpose.mission.copy}</p>
           </article>

@@ -1,5 +1,6 @@
 "use client";
 
+import siteData from "@/util/site-data.json";
 import Link from "next/link";
 import homeData from "@/util/home-data.json";
 import "./approach.css";
@@ -31,10 +32,10 @@ export default function Approach() {
             <p>{homeData.approach.cta.copy}</p>
           </div>
           <Link 
-            href="/contact"
+            href={siteData.ui.contactHref}
             className="cta-button"
           >
-            Start a conversation <span aria-hidden="true">↗</span>
+            {homeData.approach.cta.button} <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </div>

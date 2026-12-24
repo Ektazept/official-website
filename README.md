@@ -2,6 +2,21 @@
 
 These files were extracted from the supplied code document. The contents of each fenced source-code block were preserved as written.
 
+## Editing site content
+
+Edit the JSON files in `util/`. Rebuild and redeploy to publish changes.
+
+- `site-data.json` holds metadata, navigation, branding, footer links and shared labels.
+- `home-data.json`, `about-data.json` and `contact-data.json` hold page copy, dialog text and form messages.
+- `services-data.json`, `products-data.json` and `packages-data.json` hold listing copy, detail labels and individual entries. The About service grid reads the same service entries.
+- `admin-data.json` holds dashboard, login and CRM labels and admin response messages.
+
+Keep identifiers, slugs and template placeholders such as `{name}` intact when editing text. Check navigation links when changing a slug.
+
+## Server configuration
+
+Set `MONGODB_URI`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env.local` for development and in the hosting environment for deployment. Generate a separate random 32-byte session secret for each environment. Rotating it signs out existing sessions. Keep credentials out of the content files. Use a new password for deployment because earlier versions included the credentials in shared JSON.
+
 ## Setup
 
 Run these commands in a terminal:

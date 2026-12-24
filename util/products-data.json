@@ -1,4 +1,15 @@
 {
+  "listing": {
+    "label": "Built by Ektazept",
+    "intro": "Explore our apps, open-source projects and developer tools, from live race updates to public data for Sri Lanka.",
+    "question": "Have a product idea of your own?",
+    "action": "View product"
+  },
+  "detail": {
+    "question": "Interested in building a similar product?",
+    "features": "Key features",
+    "technologies": "Technologies"
+  },
   "products": [
     {
       "id": "skillora",
@@ -17,9 +28,7 @@
         "Portfolio Showcase",
         "Direct Messaging"
       ],
-      "technologies": ["React", "Node.js", "MongoDB", "Stripe"],
-      "link": "https://github.com/DasinduDilvan/Skillora",
-      "external": true
+      "technologies": ["React", "Node.js", "MongoDB", "Stripe"]
     },
     {
       "id": "motogp-prm",
@@ -39,8 +48,10 @@
         "Push Notifications"
       ],
       "technologies": ["Next.js", "React", "API Integration"],
-      "link": "https://motogpprm.vercel.app/",
-      "external": true
+      "link": {
+        "href": "https://motogpprm.vercel.app/",
+        "label": "Visit website"
+      }
     },
     {
       "id": "motodb",
@@ -59,9 +70,7 @@
         "Advanced Search",
         "Data Export"
       ],
-      "technologies": ["Database", "API", "Data Processing"],
-      "link": "https://github.com/vishwapramuditha/moto-db",
-      "external": true
+      "technologies": ["Database", "API", "Data Processing"]
     },
     {
       "id": "opengov-sl",
@@ -80,9 +89,7 @@
         "Community Contributions",
         "Open Source"
       ],
-      "technologies": ["Open Source", "Data Analytics", "Community"],
-      "link": "https://github.com/vishwapramuditha/open-gov",
-      "external": true
+      "technologies": ["Open Source", "Data Analytics", "Community"]
     },
     {
       "id": "postal-codes",
@@ -102,8 +109,10 @@
         "Community Support"
       ],
       "technologies": ["NPM", "JavaScript", "Node.js"],
-      "link": "https://www.npmjs.com/package/sri-lanka-postal-codes",
-      "external": true
+      "link": {
+        "href": "https://www.npmjs.com/package/sri-lanka-postal-codes",
+        "label": "View on npm"
+      }
     },
     {
       "id": "cosmic-explorer",
@@ -122,9 +131,7 @@
         "Educational Content",
         "Real-time Updates"
       ],
-      "technologies": ["NASA API", "React", "Web Technologies"],
-      "link": "https://github.com/vishwapramuditha/cosmic-explorer",
-      "external": true
+      "technologies": ["NASA API", "React", "Web Technologies"]
     }
   ]
 }

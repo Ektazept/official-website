@@ -5,10 +5,11 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import "./project-dialog.css";
 
-import type homeData from "@/util/home-data.json";
+import type { Project } from "@/components/home/projects/projects";
+import homeData from "@/util/home-data.json";
 
 interface ProjectDialogProps {
-  project: (typeof homeData.projects)[number];
+  project: Project;
   onClose: () => void;
 }
 
@@ -40,13 +41,13 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
           type="button"
           className="dialog-close"
           onClick={() => dialogRef.current?.close()}
-          aria-label="Close project dialog"
+          aria-label={homeData.projectSection.close}
         >
           ×
         </button>
 
         <div className="project-dialog-art">
-          <Image fill sizes="(max-width: 840px) 100vw, 840px" src={`/${project.img}`} alt={project.imgAlt} />
+          <Image fill sizes="(max-width: 840px) 100vw, 840px" src={project.img} alt={project.imgAlt} />
         </div>
 
         <div className="project-dialog-copy">

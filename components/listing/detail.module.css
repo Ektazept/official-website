@@ -1,0 +1,106 @@
+.back {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+}
+.back:hover { text-decoration: underline; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 33%);
+  gap: 48px;
+  align-items: center;
+  margin: 36px 0 52px;
+}
+.hero h1 {
+  font-size: clamp(38px, 4.5vw, 60px);
+  margin: 14px 0 18px;
+  overflow-wrap: anywhere;
+}
+.hero p, .overview p {
+  color: var(--secondary);
+  max-width: 75ch;
+}
+.hero a { margin-top: 24px; }
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 264px;
+  color: var(--blue);
+  background: repeating-radial-gradient(circle, transparent 0 76px, #458aff38 77px 78px, transparent 79px 104px);
+  mask-image: radial-gradient(circle, black 48%, transparent 74%);
+}
+.art svg {
+  box-sizing: content-box;
+  padding: 30px;
+  border-radius: 32px;
+  background: white;
+  border: 1px solid #d5e6ff;
+  box-shadow: 0 16px 48px #0052ff26;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.panels section, .quote {
+  background: white;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 6px 24px #15376506;
+}
+.quote { background: linear-gradient(125deg, #edf5ff, #fff); }
+.quote p { margin-top: 10px; font-size: 16px; }
+.panels h2, .quote h2, .related h2 { font-size: clamp(24px, 2.2vw, 30px); }
+.overview { grid-column: 1 / -1; }
+.overview p { max-width: 92ch; margin-top: 16px; font-size: 16px; }
+.panels ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+  gap: 14px;
+}
+.checklist { flex-direction: column; }
+.checklist li { display: flex; gap: 14px; }
+.checklist li::before {
+  content: "✓";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--blue);
+  background: #edf5ff;
+  border-radius: 50%;
+}
+.tags { flex-wrap: wrap; }
+.tags li {
+  background: #edf5ff;
+  color: #004acf;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-weight: 600;
+}
+.related { margin-top: 54px; }
+.related h2 { margin-bottom: 24px; }
+.related h3 { font-size: 22px; margin: 0; }
+@media (max-width: 850px) {
+  .hero, .panels { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .hero { margin: 24px 0 32px; }
+  .hero p { font-size: 16px; }
+  .art {
+    grid-row: 1;
+    justify-self: start;
+    min-height: 0;
+    mask-image: none;
+  }
+  .art svg { width: 32px; height: 32px; padding: 14px; border-radius: 18px; }
+}
+
+@media (max-width: 360px) {
+  .hero h1 { font-size: 10vw; }
+  .panels section, .quote { padding: 16px; }
+  .checklist li { gap: 8px; }
+  .tags li { max-width: 100%; }
+}
