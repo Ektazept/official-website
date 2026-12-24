@@ -34,7 +34,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 aria-haspopup="dialog"
               >
                 <span className={`project-art ${project.artClass || ""}`}>
-                  <Image fill sizes="(max-width: 850px) 100vw, 33vw" src={project.img} alt={project.imgAlt} />
+                  <Image fill sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" src={project.img} alt={project.imgAlt} />
                   <span className="project-kind">{project.kind}</span>
                 </span>
                 <span className="project-summary">

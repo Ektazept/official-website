@@ -1,12 +1,12 @@
 .shell {
     display: grid;
-    grid-template-columns: 256px 1fr;
+    grid-template-columns: 256px minmax(0, 1fr);
     min-height: 100dvh;
     background: white;
     color: #172338;
     font: 500 14px var(--font-figtree), sans-serif;
 }
-.shell h1, .shell input { margin: 0; padding: 0; }
+.shell main > h1, .shell aside input { margin: 0; padding: 0; }
 .shell .toggle { cursor: pointer; }
 .shell aside {
     position: sticky;
@@ -18,7 +18,7 @@
     border-right: 1px solid #e6ebf1;
     padding: 24px 14px 0;
 }
-.shell a, .shell label, .toggle {
+.shell aside a, .shell aside label, .toggle {
     display: flex;
     align-items: center;
     gap: 11px;
@@ -28,20 +28,28 @@
     text-decoration: none;
 }
 .shell .brand { font-size: 21px; font-weight: 700; color: inherit; padding-block: 0; }
-.shell label { margin: 24px 4px 4px; background: white; border: 1px solid #dde4ed; }
-.shell label:focus-within { border-color: #4169d7; }
-.shell input { min-width: 0; width: 100%; border: none; outline: none; font: inherit; }
-.shell nav {
+.shell aside label { margin: 24px 4px 4px; background: white; border: 1px solid #dde4ed; }
+.shell aside label:focus-within { border-color: #4169d7; }
+.shell aside input { min-width: 0; width: 100%; border: none; outline: none; font: inherit; }
+.shell aside nav {
     overflow-y: auto;
     /* Let the scrollbar sit beside the divider while keeping link content inset. */
     margin-right: -14px;
     padding: 0 14px 24px 0;
     scrollbar-width: thin;
 }
-.shell h2, .shell p { margin: 24px 12px 6px; color: #627189; font-size: 12px; }
-.shell nav a:hover { background: #edf1f6; }
-.shell nav a[aria-current] { background: #e4edff; color: #234ec1; font-weight: 700; }
-.shell h1 { padding: 24px 36px; font-size: 24px; letter-spacing: -.03em; border-bottom: 1px solid #edf0f5; }
+.shell aside h2, .shell aside p { margin: 24px 12px 6px; color: #627189; font-size: 12px; }
+.row { display: grid; grid-template-rows: 1fr; overflow: clip; }
+.row > div { overflow: hidden; }
+.shell aside nav a:focus-visible { outline-offset: -2px; }
+.row[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+    .row { transition: grid-template-rows 200ms ease, opacity 150ms ease, visibility 200ms; }
+    .shell aside nav a { transition: background-color 150ms, color 150ms; }
+}
+.shell aside nav a:hover { background: #edf1f6; }
+.shell aside nav a[aria-current] { background: #e4edff; color: #234ec1; font-weight: 700; }
+.shell main > h1 { padding: 24px 36px; font-size: 24px; letter-spacing: -.03em; border-bottom: 1px solid #edf0f5; }
 .toggle { display: none; }
 @media (max-width: 760px) {
     .shell { display: block; }
@@ -49,5 +57,5 @@
     .shell aside { display: none; }
     .shell aside.open { display: flex; height: calc(100dvh - 52px); }
     .open + main { display: none; }
-    .shell h1 { padding: 10px 20px 20px; }
+    .shell main > h1 { padding: 10px 20px 20px; }
 }

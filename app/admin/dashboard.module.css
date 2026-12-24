@@ -1,6 +1,6 @@
 .dashboard {
   width: min(1260px, 100% - 2 * var(--gutter));
-  margin: auto;
+  margin-inline: auto;
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -121,7 +121,7 @@
 .actions button:hover { border-color: #b42318; background: #fff5f5; color: #b42318; }
 .back { display: none; }
 .empty { display: grid; place-content: center; gap: 12px; padding: 30px; color: var(--secondary); }
-@media (max-width: 760px) {
+@media (max-width: 1016px) {
   .header { gap: 6px; flex-wrap: wrap; }
   .header h1 { font-size: 26px; gap: 6px; }
   .header button { padding: 9px 12px; font-size: 13px; }
@@ -136,4 +136,24 @@
 @media (max-height: 480px) {
   .dashboard { height: auto; }
   .workspace { min-height: 440px; }
+}
+
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 8px 0; font-weight: 600; }
+.tabs a[aria-current] { color: var(--blue); border-bottom: 2px solid; }
+.overview { overflow: auto; padding: 0 4px; }
+.overview > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.overview meter { width: 100%; }
+@media (max-width: 760px) {
+  .dashboard { height: calc(100dvh - 52px); }
+}
+@media (max-height: 540px) {
+  .dashboard { height: auto; }
 }

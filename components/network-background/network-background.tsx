@@ -26,11 +26,13 @@ export default function NetworkBackground({
     if (typeof window === "undefined" || !mountRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const browser = window as Window & {
+    let cancelled = false;
+    type Effect = { destroy(): void };
+    let vantaEffect: Effect | undefined;
+    const scripts = window as Window & {
       THREE?: unknown;
-      VANTA?: { NET: typeof import("vanta/dist/vanta.net.min").default };
+      VANTA?: { NET?: (options: Record<string, unknown>) => Effect };
     };
-    let vantaEffect: { destroy(): void } | null = null;
 
     const loadScript = (src: string): Promise<void> => {
       return new Promise((resolve, reject) => {
@@ -58,15 +60,16 @@ export default function NetworkBackground({
 
     const init = async () => {
       try {
-        if (!browser.THREE) {
+        if (!scripts.THREE) {
           await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
         }
-        if (!browser.VANTA?.NET) {
+        if (cancelled) return;
+        if (!scripts.VANTA?.NET) {
           await loadScript("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js");
         }
 
-        if (mountRef.current && browser.VANTA?.NET) {
-          vantaEffect = browser.VANTA.NET({
+        if (!cancelled && mountRef.current && scripts.VANTA?.NET) {
+          vantaEffect = scripts.VANTA.NET({
             el: mountRef.current,
             mouseControls: true,
             touchControls: true,
@@ -91,9 +94,8 @@ export default function NetworkBackground({
     init();
 
     return () => {
-      if (vantaEffect && typeof vantaEffect.destroy === "function") {
-        vantaEffect.destroy();
-      }
+      cancelled = true;
+      vantaEffect?.destroy();
     };
   }, [color, backgroundColor, points, maxDistance, spacing]);
 

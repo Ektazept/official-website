@@ -9,7 +9,8 @@
     "missingId": "Message ID is required",
     "notFound": "Message not found",
     "deleted": "Message deleted successfully",
-    "deleteFailed": "Failed to delete message"
+    "deleteFailed": "Failed to delete message",
+    "unconfigured": "Admin login is not configured"
   },
   "login": {
     "failed": "Login failed",
@@ -20,7 +21,10 @@
     "usernamePlaceholder": "Enter username",
     "passwordPlaceholder": "Enter password",
     "loading": "Logging in...",
-    "submit": "Login"
+    "submit": "Login",
+    "show": "Show password",
+    "hide": "Hide password",
+    "back": "Back to website"
   },
   "error": {
     "title": "Error",
@@ -49,7 +53,10 @@
     "noMessages": "No contact messages yet",
     "logoutFailed": "Sign out failed. Please try again.",
     "retry": "Try again",
-    "unknownDate": "Date unavailable"
+    "unknownDate": "Date unavailable",
+    "overview": "Overview",
+    "messages": "Messages",
+    "latest": "Latest"
   },
   "crm": {
     "close": "Close",

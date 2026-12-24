@@ -1,3 +1,9 @@
+## Database routing
+
+Use Supabase PostgreSQL (`DATABASE_URL`) for all database-backed features, including CRM, except the contact messages shown at `/admin`.
+
+Keep the entire contact message flow on MongoDB (`MONGODB_URI`) through `lib/mongodb.ts` and `models/ContactMessage.ts`. This includes submissions to `/api/contact`, inbox reads at `/admin`, and deletes at `/api/admin/messages/[id]`. Do not mirror these messages to Supabase or use it as a fallback.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

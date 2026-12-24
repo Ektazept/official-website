@@ -1,9 +1,6 @@
-import { createAdminSession, sessionSeconds } from "@/lib/adminAuth";
 import { api } from "@/util/admin-data.json";
 import { NextRequest, NextResponse } from 'next/server';
-
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+import { adminCredentials, sessionLifetime, signSession } from '@/lib/adminAuth';
 
 export async function POST(request: NextRequest) {
   try {
@@ -16,8 +13,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-      const token = createAdminSession();
+    const credentials = adminCredentials();
+    if (!credentials) {
+      return NextResponse.json({ error: api.unconfigured }, { status: 503 });
+    }
+    if (username === credentials.username && password === credentials.password) {
+      const token = signSession(credentials, Date.now() + sessionLifetime * 1000);
 
       const response = NextResponse.json(
         { success: true, message: api.login },
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
-        maxAge: sessionSeconds,
+        maxAge: sessionLifetime,
       });
 
       return response;
@@ -38,8 +39,7 @@ export async function POST(request: NextRequest) {
       { error: api.invalid },
       { status: 401 }
     );
-  } catch (error) {
-    console.error('Auth error:', error);
+  } catch {
     return NextResponse.json(
       { error: api.failed },
       { status: 500 }

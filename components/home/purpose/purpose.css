@@ -14,7 +14,7 @@
 .purpose-intro h2 {
   margin: 18px 0;
   font: 700 clamp(36px, 4.6vw, 54px) / 1.09 var(--display);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
 }
 
 .purpose-intro h2 span {
@@ -38,7 +38,7 @@
   position: relative;
   overflow: hidden;
   min-height: 253px;
-  padding: 25px;
+  padding: 25px 25px 44px;
   border: 1px solid #dce6f6;
   border-radius: 20px;
   background: #fff;
@@ -57,7 +57,7 @@
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -96,8 +96,8 @@
   position: absolute;
   right: 18px;
   bottom: 16px;
-  color: #94a3b8;
-  font-size: 9px;
+  color: var(--muted);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.13em;
 }

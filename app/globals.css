@@ -113,13 +113,34 @@ main p {
   margin-inline: auto;
 }
 
+html:has(.public-site) {
+  scrollbar-width: none;
+}
+
+html:has(.public-site)::-webkit-scrollbar {
+  display: none;
+}
+
+.public-site {
+  --sans: var(--font-dm), sans-serif;
+  --display: var(--sans);
+  --body-size: clamp(1rem, 1.25vw, 1.125rem);
+  --muted: #53647b;
+  font-family: var(--sans);
+}
+
+.public-site :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
 /* Small label with a glowing dot */
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 9px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import type { Project } from "@/components/home/projects/projects";
-import homeData from "@/util/home-data.json";
+
 import { useEffect, useRef } from "react";
 import "./project-dialog.css";
+
+import type { Project } from "@/components/home/projects/projects";
+import homeData from "@/util/home-data.json";
 
 interface ProjectDialogProps {
   project: Project;
@@ -18,57 +20,39 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
     if (!project || !dialogRef.current) return;
 
     const dialog = dialogRef.current;
-    
+
     // Open the dialog
     if (!dialog.open) {
       dialog.showModal();
     }
 
-    // Handle Escape key
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        dialog.classList.add("is-closing");
-        setTimeout(() => {
-          onClose();
-        }, 180);
-      }
-    };
-
-    dialog.addEventListener("keydown", handleKeyDown);
-    return () => dialog.removeEventListener("keydown", handleKeyDown);
-  }, [project, onClose]);
+  }, [project]);
 
   if (!project) return null;
 
-  const handleClose = () => {
-    const dialog = dialogRef.current;
-    if (dialog) {
-      dialog.classList.add("is-closing");
-      setTimeout(() => {
-        onClose();
-      }, 180);
-    }
-  };
-
   return (
-    <dialog ref={dialogRef} className="site-dialog project-dialog">
+    <dialog ref={dialogRef} className="site-dialog project-dialog"
+      aria-labelledby="project-name" onClose={onClose}
+      onClick={event => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
       <div className="dialog-panel">
-        <button 
-          type="button" 
-          className="dialog-close" 
-          onClick={handleClose} 
+        <button
+          type="button"
+          className="dialog-close"
+          onClick={() => dialogRef.current?.close()}
           aria-label={homeData.projectSection.close}
         >
           ×
         </button>
 
         <div className="project-dialog-art">
-          <Image fill sizes="100vw" src={project.img} alt={project.imgAlt} />
+          <Image fill sizes="(max-width: 840px) 100vw, 840px" src={project.img} alt={project.imgAlt} />
         </div>
 
         <div className="project-dialog-copy">
           <p className="dialog-eyebrow">{project.kind}</p>
-          <h2>{project.name}</h2>
+          <h2 id="project-name">{project.name}</h2>
           <p className="project-dialog-summary">
             {project.details?.summary || project.short}
           </p>

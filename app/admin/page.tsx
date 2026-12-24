@@ -1,50 +1,40 @@
-import admin from "@/util/admin-data.json";
-import { getAdminSession } from '@/lib/adminAuth';
 import { redirect } from 'next/navigation';
+import { getAdminSession } from '@/lib/adminAuth';
 import { connectDB } from '@/lib/mongodb';
 import ContactMessage from '@/models/ContactMessage';
-import Link from "next/link";
-import styles from './admin.module.css';
-import AdminDashboard from './dashboard';
+import Workspace from './crm/Workspace';
+import admin from "@/util/admin-data.json";
+import Dashboard from './dashboard';
+import { loadNavigation } from '@/lib/navigation';
 
-export default async function AdminPage() {
-  const session = await getAdminSession();
+export const metadata = { title: `${admin.crm.labels.dashboard} · ${admin.crm.title}` };
 
-  if (!session) {
-    redirect('/admin/login');
-  }
+export default async function AdminPage({ searchParams }: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  if (!(await getAdminSession())) redirect('/admin/login');
 
-  let serializedMessages;
-  try {
-    await connectDB();
-    const messages = await ContactMessage.find().sort({ createdAt: -1 }).lean<{
-      _id: unknown;
-      name: string;
-      email: string;
-      subject: string;
-      message: string;
-      createdAt: Date;
-    }[]>();
-    serializedMessages = messages.map(({ _id, createdAt, name, email, subject, message }) => ({
-      _id: String(_id), createdAt: createdAt?.toISOString() ?? '', name, email, subject, message,
-    }));
-  } catch (error) {
-    console.error('Failed to fetch messages:', error);
-  }
+  const hidden = await loadNavigation() ?? [];
+  const overview = (await searchParams).tab === 'overview';
+  const messages = await loadMessages().catch((error: unknown) => {
+    console.error('Inbox unavailable', error instanceof Error ? error.name : 'Unknown error');
+    return null;
+  });
 
   return (
-    <div className={styles.container}>
-      {serializedMessages ? (
-        <div className={styles.content}>
-          <AdminDashboard messages={serializedMessages} />
-        </div>
-      ) : (
-        <div className={styles.error}>
-          <h1>{admin.error.title}</h1>
-          <p>{admin.error.load}</p>
-          <Link prefetch={false} href="/admin" className="button">{admin.dashboard.retry}</Link>
-        </div>
-      )}
-    </div>
+    <Workspace hidden={hidden}>
+      <Dashboard overview={overview} initialMessages={messages} />
+    </Workspace>
   );
+}
+
+async function loadMessages() {
+    await connectDB();
+    const rows = await ContactMessage.find()
+        .select('name email subject message createdAt')
+        .sort({ createdAt: -1 })
+        .lean();
+    return rows.map(({ _id, name, email, subject, message, createdAt }) => ({
+        _id: String(_id), name, email, subject, message, createdAt: createdAt?.toISOString() ?? '',
+    }));
 }
