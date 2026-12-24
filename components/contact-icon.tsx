@@ -12,11 +12,7 @@ const icons: Record<string, React.ReactNode> = {
     <path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4" />
     <circle cx="7" cy="7" r=".5" />
   </>,
-  instagram: <>
-    <rect x="2" y="2" width="20" height="20" rx="6" />
-    <circle cx="12" cy="12" r="4.5" />
-    <circle cx="17.5" cy="6.5" r=".5" />
-  </>,
+  x: <path stroke="none" fill="currentColor" fillRule="evenodd" d="M2 3h6.4l5.1 6.8L19.4 3H22l-7.3 8.4L22 21h-6.4l-5.5-7.3L3.8 21H1.2l7.7-8.9L2 3Zm3.3 1.6 11.1 14.8h2.3L7.6 4.6H5.3Z" />,
 };
 
 export default function ContactIcon({ name }: { name: string }) {

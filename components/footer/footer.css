@@ -108,21 +108,15 @@
 .footer-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 1.25vw, 18px);
+  gap: clamp(20px, 4vw, 56px);
 }
 
 .footer-col {
-  padding: 18px clamp(10px, 1.4vw, 22px) 12px;
-  background: #14243b99;
-  border: 1px solid #89caff38;
-  border-radius: 16px;
   overflow-wrap: anywhere;
 }
 
 .footer-col h4 {
   margin: 0 0 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #89caff30;
   color: #88d9ff;
   font-size: .8125rem;
   letter-spacing: .1em;
@@ -132,7 +126,7 @@
 .footer-col a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 4px;
   min-height: 40px;
   color: #e2e8f0;
   font-size: .975rem;
@@ -436,7 +430,6 @@
 }
 
 @container (width < 22rem) {
-  .footer-col { padding: 14px 10px 8px; }
   .footer-col a { font-size: .9rem; }
   .footer-col h4 { font-size: .75rem; }
 }

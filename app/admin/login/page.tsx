@@ -53,10 +53,10 @@ export default function LoginPage() {
   return (
     <main className={`${styles.loginContainer} ${dmSans.className}`}>
       <Link href="/" className={styles.brand} aria-label={site.ui.home}>
-        <Image src={site.brand.logoLight} alt={site.brand.name} width={160} height={31} />
+        <Image loading="eager" src={site.brand.logoLight} alt={site.brand.name} width={160} height={31} />
       </Link>
       <div className={styles.wordmark} aria-hidden="true">
-        <Image src={site.brand.logoLight} alt="" width={350} height={68} />
+        <Image loading="eager" src={site.brand.logoLight} alt="" width={350} height={68} />
       </div>
       <div className={styles.loginBox}>
         <h1>{admin.login.title}</h1>

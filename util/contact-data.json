@@ -35,22 +35,22 @@
     "message": "Message",
     "draft": "Hi Ektazept team,\nI'd like to talk about a project.\nThanks!"
   },
-  "email": "hello@ektazept.com",
+  "email": "ektazept@outlook.com",
   "phoneNumber": "94713218931",
   "contactOptions": [
     {
       "id": "email",
       "order": 1,
       "title": "Email us directly",
-      "description": "hello@ektazept.com",
+      "description": "ektazept@outlook.com",
       "type": "email",
-      "href": "mailto:hello@ektazept.com"
+      "href": "mailto:ektazept@outlook.com"
     },
     {
       "id": "whatsapp",
       "order": 2,
       "title": "Chat on WhatsApp",
-      "description": "+94 71 321 8931",
+      "description": "+94 71 432 8137",
       "type": "whatsapp",
       "phoneNumber": "94713218931",
       "draftMessage": "Hi Ektazept team,\nI'd like to discuss a project with you.\nPlease let me know when you're available.\nThanks!"
@@ -64,12 +64,12 @@
       "href": "https://www.linkedin.com/company/ektazept"
     },
     {
-      "id": "instagram",
+      "id": "x",
       "order": 4,
-      "title": "Follow on Instagram",
+      "title": "Follow on X",
       "description": "@ektazept",
       "type": "social",
-      "href": "https://www.instagram.com/ektazept"
+      "href": "https://x.com/ektazept"
     }
   ],
   "pageData": {

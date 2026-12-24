@@ -161,7 +161,7 @@
     "contactLinks": [
       {
         "label": "Email us",
-        "href": "mailto:hello@ektazept.com",
+        "href": "mailto:ektazept@outlook.com",
         "external": false
       },
       {
@@ -175,8 +175,8 @@
         "external": true
       },
       {
-        "label": "Instagram",
-        "href": "https://www.instagram.com/ektazept",
+        "label": "X",
+        "href": "https://x.com/ektazept",
         "external": true
       }
     ],

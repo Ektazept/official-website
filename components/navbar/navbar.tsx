@@ -74,6 +74,7 @@ export default function Navbar() {
         <Link href="/" onClick={closeMenus} className="brand" aria-label={siteData.ui.home}>
           <Image width={325} height={62}
             src={siteData.brand.logoLight}
+            loading="eager"
             alt={siteData.ui.logo}
             className="brand-image"
           />
