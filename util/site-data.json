@@ -1,8 +1,8 @@
 {
   "brand": {
     "name": "Ektazept",
-    "logoLight": "img/logo.png",
-    "logoDark": "img/logo-dark.png",
+    "logoLight": "/img/logo.png",
+    "logoDark": "/img/logo-dark.png",
     "tagline": "Independent by nature. Intentional by design. Here to make what's next matter."
   },
   "navigation": {
@@ -12,6 +12,7 @@
     },
     "servicesDropdown": {
       "label": "Services",
+      "mainHref": "/services",
       "items": [
         {
           "title": "IT Support & Infrastructure Management",
@@ -41,6 +42,7 @@
     },
     "productsDropdown": {
       "label": "Products",
+      "mainHref": "/products",
       "items": [
         {
           "title": "Skillora",
@@ -76,26 +78,27 @@
     },
     "packagesDropdown": {
       "label": "Packages",
+      "mainHref": "/packages",
       "items": [
         {
           "title": "Launchfolio",
-          "description": "Startup launch",
-          "href": "/packages#launchfolio"
+          "description": "Your personal brand",
+          "href": "/packages/launchfolio"
         },
         {
           "title": "SoloSell",
-          "description": "Solo business",
-          "href": "/packages#solosell"
+          "description": "Sell one hero product",
+          "href": "/packages/solosell"
         },
         {
           "title": "Storefront Pro",
-          "description": "Commerce",
-          "href": "/packages#storefront-pro"
+          "description": "Your online store",
+          "href": "/packages/storefront-pro"
         },
         {
           "title": "Enterprise Nexus",
-          "description": "Enterprise",
-          "href": "/packages#enterprise-nexus"
+          "description": "Built for scale",
+          "href": "/packages/enterprise-nexus"
         }
       ]
     },
@@ -109,45 +112,27 @@
     "servicesStrip": [
       {
         "label": "IT support",
-        "href": "/services#it-support"
+        "href": "/services/it-support"
       },
       {
         "label": "Network & security",
-        "href": "/services#network"
+        "href": "/services/network-security"
       },
       {
         "label": "Cloud solutions",
-        "href": "/services#cloud"
+        "href": "/services/cloud-solutions"
       },
       {
         "label": "Web development",
-        "href": "/services#web-design"
+        "href": "/services/web-design-development"
       },
       {
         "label": "Custom software",
-        "href": "/services#custom-software"
+        "href": "/services/custom-software"
       },
       {
         "label": "SaaS products",
-        "href": "/services#saas"
-      }
-    ],
-    "exploreLinks": [
-      {
-        "label": "Products",
-        "href": "/products"
-      },
-      {
-        "label": "Services",
-        "href": "/services"
-      },
-      {
-        "label": "About us",
-        "href": "/about"
-      },
-      {
-        "label": "Packages",
-        "href": "/packages"
+        "href": "/services/saas-products"
       }
     ],
     "contactLinks": [

@@ -1,0 +1,158 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  padding: 36px 0 80px;
+  --secondary: #52637b;
+}
+.network {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 580px;
+  z-index: -1;
+  opacity: .58;
+  mask-image: linear-gradient(120deg, transparent 10%, black 85%), linear-gradient(black 50%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.page :is(h1, h2, p, ul, ol), .grid .card h3 { margin: 0; }
+.page :is(h1, h2), .grid .card h3 {
+  font-family: var(--display);
+  letter-spacing: -.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.intro { padding-bottom: 44px; }
+.intro h1 {
+  font-size: clamp(42px, 5.5vw, 64px);
+  margin: 14px 0;
+}
+.intro span, .action, .tagline { color: var(--blue); }
+.intro p {
+  max-width: 620px;
+  color: var(--secondary, #52637b);
+  text-wrap: pretty;
+}
+.grid, .plans, .process ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card {
+  --pad: clamp(22px, 2.3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 6px 24px #15376506;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.card:is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+  border-color: #89b7ff;
+  box-shadow: 0 14px 34px #003da512;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: #edf5ff;
+  color: var(--blue);
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+.card h2, .grid .card h3 { font-size: clamp(22px, 2vw, 26px); }
+.grid .card p, .card p {
+  line-height: 1.6;
+  font-size: 16px;
+  margin: 10px 0 26px;
+  color: var(--secondary, #52637b);
+}
+.action {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 14px;
+}
+.action::after { content: " →"; }
+.art {
+  align-self: stretch;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 22px;
+  display: grid;
+  place-items: center;
+  height: 142px;
+  color: var(--blue);
+  background:
+    radial-gradient(#568dff40 1px, transparent 1.2px) center / 14px 14px,
+    repeating-radial-gradient(circle, transparent 0 54px, #458aff26 55px 56px, transparent 57px 78px),
+    linear-gradient(125deg, #eef7ff, var(--tint, #cde0ff));
+}
+.card:nth-child(3n+2) .art { --tint: #c2f2ff; }
+.card:nth-child(3n) .art { --tint: #dadcff; }
+.art svg {
+  box-sizing: content-box;
+  background: white;
+  padding: 16px;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px #004ace1a;
+}
+.meta, .price, .contact {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.meta, .tagline {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.meta { color: var(--secondary, #52637b); }
+.meta span {
+  background: #edf5ff;
+  color: #004acf;
+  border-radius: 30px;
+  padding: 3px 11px;
+}
+.plans h2, .contact h2, .process h2 { font-size: clamp(26px, 3vw, 34px); }
+.plans ul {
+  margin-top: auto;
+  padding: 0 0 24px;
+  list-style: none;
+}
+.plans li { display: flex; gap: 12px; padding: 4px 0; }
+.plans li::before { content: "✓"; color: var(--blue); }
+.price { border-top: 1px solid var(--line); padding-top: 20px; }
+.process { margin-top: 64px; }
+.process ol {
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+  color: var(--secondary, #52637b);
+}
+.process li { border-top: 2px solid #bcd9ff; padding-top: 18px; }
+.process strong { display: block; color: var(--ink); margin-bottom: 6px; }
+.contact {
+  margin-top: 56px;
+  padding: clamp(24px, 4vw, 48px);
+  background: linear-gradient(110deg, #e5efff, #e2f8ff);
+  border-radius: 20px;
+  gap: 22px;
+}
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid, .plans { gap: 16px; }
+}
+@media (max-width: 720px) {
+  .grid, .plans, .process ol { grid-template-columns: minmax(0, 1fr); }
+  .page { padding: 24px 0 44px; }
+  .intro { padding-bottom: 28px; }
+  .intro p { font-size: 16px; }
+  .process, .contact { margin-top: 36px; }
+}

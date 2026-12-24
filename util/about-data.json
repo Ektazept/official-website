@@ -13,25 +13,7 @@
   },
   "what_we_do": {
     "heading": "What we do",
-    "intro": "We help teams move their ideas into digital products. Our core capabilities include:",
-    "services": [
-      {
-        "title": "Web applications and digital experiences",
-        "description": "Responsive, fast, and user-focused web applications that solve real business problems."
-      },
-      {
-        "title": "Custom software and integrations",
-        "description": "Purpose-built tools and systems tailored to your workflow and infrastructure."
-      },
-      {
-        "title": "Cloud infrastructure and operations",
-        "description": "Setup, migration, security, and ongoing management of your cloud systems."
-      },
-      {
-        "title": "SaaS product development",
-        "description": "From concept through launch and beyond, we help build products people want to use."
-      }
-    ]
+    "intro": "We support your IT systems, manage networks and cloud infrastructure, and build websites and software."
   },
   "who_we_serve": {
     "heading": "Who we serve",

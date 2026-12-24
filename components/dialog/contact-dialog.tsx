@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ContactIcon from "@/components/contact-icon";
 import contactData from "@/util/contact-data.json";
 import "./contact-dialog.css";
 
@@ -76,7 +77,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
         </button>
 
         <div className="contact-dialog-intro">
-          <p className="dialog-eyebrow">LET'S TALK</p>
+          <p className="dialog-eyebrow">LET’S TALK</p>
           <h2>What can we help you make?</h2>
           <p>Choose a contact option, or prepare a message you can edit before it leaves your device.</p>
         </div>
@@ -87,7 +88,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
               if (option.type === "email" && option.href) {
                 return (
                   <a key={option.id} className="contact-option" href={option.href}>
-                    <span className="contact-option-icon" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -105,7 +106,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                     className="contact-option"
                     onClick={handleWhatsApp}
                   >
-                    <span className="contact-option-icon contact-icon-whatsapp" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon contact-icon-whatsapp" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -124,7 +125,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
                     onClick={() => setShowComposer(!showComposer)}
                     aria-expanded={showComposer}
                   >
-                    <span className="contact-option-icon" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>
@@ -137,7 +138,7 @@ export default function ContactDialog({ onClose }: ContactDialogProps) {
               if (option.type === "link" && option.href) {
                 return (
                   <a key={option.id} className="contact-option" href={option.href}>
-                    <span className="contact-option-icon" aria-hidden="true">{option.icon}</span>
+                    <span className="contact-option-icon" aria-hidden="true"><ContactIcon name={option.id} /></span>
                     <span>
                       <strong>{option.title}</strong>
                       <small>{option.description}</small>

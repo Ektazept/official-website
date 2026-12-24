@@ -398,3 +398,8 @@
     animation: none !important;
   }
 }
+
+.footer-col a span {
+  margin-left: 5px;
+  color: #55d2ff;
+}

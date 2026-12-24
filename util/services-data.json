@@ -4,7 +4,7 @@
       "id": "it-support",
       "title": "IT Support & Infrastructure Management",
       "slug": "it-support",
-      "icon": "🖥️",
+      "icon": "cpu",
       "shortDescription": "Reliable systems and responsive support",
       "fullDescription": "Comprehensive IT support and infrastructure management services to keep your systems running smoothly. We handle everything from responsive helpdesk support to network infrastructure optimization.",
       "features": [
@@ -28,7 +28,7 @@
       "id": "network",
       "title": "Network, Security & Connectivity",
       "slug": "network-security",
-      "icon": "🔒",
+      "icon": "shield",
       "shortDescription": "Secure, connected operations",
       "fullDescription": "Build a secure and reliable network infrastructure with our comprehensive network and security solutions. Protect your data while maintaining optimal connectivity.",
       "features": [
@@ -52,7 +52,7 @@
       "id": "cloud",
       "title": "Cloud Solutions & Management",
       "slug": "cloud-solutions",
-      "icon": "☁️",
+      "icon": "cloud",
       "shortDescription": "Cloud setup, migration and care",
       "fullDescription": "Move to the cloud with confidence. We provide end-to-end cloud solutions including setup, migration, and ongoing management services.",
       "features": [
@@ -76,7 +76,7 @@
       "id": "web-design",
       "title": "Web Design & Development",
       "slug": "web-design-development",
-      "icon": "🌐",
+      "icon": "code",
       "shortDescription": "Responsive sites and digital experiences",
       "fullDescription": "Create stunning, responsive websites and web applications that engage your users and drive business results.",
       "features": [
@@ -100,7 +100,7 @@
       "id": "custom-software",
       "title": "Custom Software Development",
       "slug": "custom-software",
-      "icon": "⚙️",
+      "icon": "settings",
       "shortDescription": "Purpose-built tools and integrations",
       "fullDescription": "Build custom software solutions tailored to your unique business needs. From integrations to full-featured applications.",
       "features": [
@@ -124,7 +124,7 @@
       "id": "saas",
       "title": "SaaS Product Development",
       "slug": "saas-products",
-      "icon": "🚀",
+      "icon": "rocket",
       "shortDescription": "From product idea to launch",
       "fullDescription": "Transform your SaaS idea into a market-ready product. We handle everything from concept to launch and beyond.",
       "features": [

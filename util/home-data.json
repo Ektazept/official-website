@@ -91,8 +91,8 @@
         "badges": ["Project posting", "Freelancer applications", "Payments & reviews"],
         "links": [
           {
-            "label": "View project ↗",
-            "href": "https://github.com/DasinduDilvan/Skillora"
+            "label": "View product details ↗",
+            "href": "/products/skillora"
           }
         ]
       }
@@ -111,8 +111,8 @@
         "badges": ["Public spending", "Development projects", "Representatives"],
         "links": [
           {
-            "label": "View project ↗",
-            "href": "https://github.com/vishwapramuditha/open-gov"
+            "label": "View product details ↗",
+            "href": "/products/opengov-sl"
           }
         ]
       }
@@ -131,8 +131,8 @@
         "badges": ["NASA imagery", "Mars rover photos", "Near-Earth objects"],
         "links": [
           {
-            "label": "View project ↗",
-            "href": "https://github.com/vishwapramuditha/cosmic-explorer"
+            "label": "View product details ↗",
+            "href": "/products/cosmic-explorer"
           }
         ]
       }

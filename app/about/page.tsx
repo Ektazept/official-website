@@ -1,7 +1,9 @@
 "use client";
 
+import ServiceGrid from "@/components/listing/service-grid";
 import Link from "next/link";
 import AppWrapper from "../app";
+import { listingLinks } from "@/util/listing-links";
 import aboutData from "@/util/about-data.json";
 import NetworkBackground from "@/components/network-background/network-background";
 import RevealObserver from "@/components/reveal/reveal";
@@ -28,6 +30,13 @@ export default function AboutPage() {
           <div className="eyebrow">{aboutData.intro.eyebrow}</div>
           <h1>{aboutData.intro.heading}</h1>
           <p className="hero-summary">{aboutData.intro.summary}</p>
+          <nav className="about-listings" aria-label="Explore Ektazept">
+            {listingLinks.map(({ href, label }) => (
+              <Link key={href} href={href}>
+                {label} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
@@ -49,14 +58,7 @@ export default function AboutPage() {
           <h2>{aboutData.what_we_do.heading}</h2>
           <p className="section-intro">{aboutData.what_we_do.intro}</p>
           
-          <div className="services-grid">
-            {aboutData.what_we_do.services.map((service: any, idx: number) => (
-              <div key={idx} className="service-card reveal">
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
-            ))}
-          </div>
+          <ServiceGrid heading="h3" />
         </div>
       </section>
 
@@ -79,7 +81,7 @@ export default function AboutPage() {
           <p className="section-intro">{aboutData.our_approach.intro}</p>
           
           <div className="principles-grid">
-            {aboutData.our_approach.principles.map((principle: any, idx: number) => (
+            {aboutData.our_approach.principles.map((principle, idx) => (
               <div key={idx} className="principle-card reveal">
                 <h3>{principle.title}</h3>
                 <p>{principle.description}</p>
@@ -95,7 +97,7 @@ export default function AboutPage() {
           <h2>{aboutData.why_work_with_us.heading}</h2>
           
           <div className="points-grid-1x4">
-            {aboutData.why_work_with_us.points.map((point: any, idx: number) => (
+            {aboutData.why_work_with_us.points.map((point, idx) => (
               <div key={idx} className="point-card-1x4 reveal">
                 <h3>{point.title}</h3>
                 <p>{point.description}</p>

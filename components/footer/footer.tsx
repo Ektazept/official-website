@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { listingLinks } from "@/util/listing-links";
 import siteData from "@/util/site-data.json";
 import NetworkBackground from "@/components/network-background/network-background";
 import "./footer.css";
 
 export default function Footer() {
-  const [year, setYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = new Date().getFullYear();
 
   return (
     <footer className="footer">
@@ -50,11 +46,12 @@ export default function Footer() {
           <div className="footer-links">
             <div className="footer-col">
               <h4>Explore</h4>
-              {siteData.footer.exploreLinks.map((link, idx) => (
-                <Link key={idx} href={link.href}>
-                  {link.label}
+              {listingLinks.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label} <span aria-hidden="true">→</span>
                 </Link>
               ))}
+              <Link href={siteData.navigation.about.href}>About us</Link>
             </div>
 
             <div className="footer-col">

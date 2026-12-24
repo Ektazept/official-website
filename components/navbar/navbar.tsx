@@ -5,6 +5,12 @@ import Link from "next/link";
 import siteData from "@/util/site-data.json";
 import "./navbar.css";
 
+const menus = [
+  { name: "services", menuClass: "service-menu", ...siteData.navigation.servicesDropdown },
+  { name: "products", menuClass: "product-menu", ...siteData.navigation.productsDropdown },
+  { name: "packages", menuClass: "packages-menu", ...siteData.navigation.packagesDropdown },
+];
+
 interface NavbarProps {
   onOpenContact?: () => void;
 }
@@ -21,8 +27,9 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleDropdown = (name: string) => {
-    setActiveDropdown((prev) => (prev === name ? null : name));
+  const closeMenus = () => {
+    setMobileOpen(false);
+    setActiveDropdown(null);
   };
 
   return (
@@ -41,72 +48,75 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           className="menu-toggle"
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => mobileOpen ? closeMenus() : setMobileOpen(true)}
         >
           {mobileOpen ? "×" : "☰"}
         </button>
 
         <div id="navLinks" className={`nav-links ${mobileOpen ? "open" : ""}`}>
-          <Link href={siteData.navigation.about.href} onClick={() => setMobileOpen(false)}>
+          <Link href={siteData.navigation.about.href} onClick={closeMenus}>
             {siteData.navigation.about.label}
           </Link>
 
-          <div className={`nav-dropdown ${activeDropdown === "services" ? "open" : ""}`}>
-            <button
-              type="button"
-              className="nav-drop-toggle"
-              onClick={() => toggleDropdown("services")}
-            >
-              {siteData.navigation.servicesDropdown.label} <span className="chevron">▾</span>
-            </button>
-            <div className="dropdown-menu service-menu">
-              {siteData.navigation.servicesDropdown.items.map((item, idx) => (
-                <Link key={idx} href={`/services/${item.slug}`} onClick={() => setMobileOpen(false)}>
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className={`nav-dropdown ${activeDropdown === "products" ? "open" : ""}`}>
-            <button
-              type="button"
-              className="nav-drop-toggle"
-              onClick={() => toggleDropdown("products")}
-            >
-              {siteData.navigation.productsDropdown.label} <span className="chevron">▾</span>
-            </button>
-            <div className="dropdown-menu product-menu">
-              {siteData.navigation.productsDropdown.items.map((item, idx) => (
-                <Link key={idx} href={`/products/${item.slug}`} onClick={() => setMobileOpen(false)}>
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className={`nav-dropdown ${activeDropdown === "packages" ? "open" : ""}`}>
-            <button
-              type="button"
-              className="nav-drop-toggle"
-              onClick={() => toggleDropdown("packages")}
-            >
-              {siteData.navigation.packagesDropdown.label} <span className="chevron">▾</span>
-            </button>
-            <div className="dropdown-menu packages-menu">
-              {siteData.navigation.packagesDropdown.items.map((item, idx) => (
-                <Link key={idx} href={item.href} onClick={() => setMobileOpen(false)}>
-                  {item.title}
-                  <span>{item.description}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
+          {menus.map(({ name, label, mainHref, menuClass, items }) => {
+            const open = activeDropdown === name;
+            return (
+              <div
+                key={name}
+                className={`nav-dropdown ${open ? "open" : ""}`}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse" && !mobileOpen) setActiveDropdown(null);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setActiveDropdown(null);
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setActiveDropdown((current) => current === name ? null : current);
+                  }
+                }}
+              >
+                <div className="nav-drop-toggle-wrapper">
+                  <Link
+                    href={mainHref}
+                    className="nav-drop-label"
+                    onClick={closeMenus}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse" && !mobileOpen) setActiveDropdown(name);
+                    }}
+                  >
+                    {label}
+                  </Link>
+                  <button
+                    type="button"
+                    className="nav-drop-chevron"
+                    onClick={() => setActiveDropdown(open ? null : name)}
+                    aria-label={`Toggle ${name} menu`}
+                    aria-expanded={open}
+                    aria-controls={menuClass}
+                  >
+                    <span className="chevron">▾</span>
+                  </button>
+                </div>
+                <div id={menuClass} className={`dropdown-menu ${menuClass}`}>
+                  {items.map((item) => {
+                    const href = "href" in item ? item.href : `${mainHref}/${item.slug}`;
+                    return (
+                      <Link key={href} href={href} onClick={closeMenus}>
+                        {item.title}
+                        {"description" in item && <span>{item.description}</span>}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
 
           <Link
             href="/contact"
             className="nav-contact"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeMenus}
           >
             {siteData.navigation.contactButtonLabel}
           </Link>
