@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import siteData from '@/util/site-data.json';
+import { isModule } from '../crm/modules';
 import NetworkBackground from '@/components/network-background/network-background';
 import styles from './login.module.css';
 
@@ -35,10 +35,10 @@ export default function LoginPage() {
         return;
       }
 
-      // Redirect to admin dashboard
-      router.push('/admin');
-    } catch (err: any) {
-      setError(err.message || 'An error occurred');
+      const crmModule = new URLSearchParams(window.location.search).get('crm');
+      router.push(crmModule && isModule(crmModule) ? `/admin/crm/${crmModule}` : '/admin');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
       setLoading(false);
     }
   };
