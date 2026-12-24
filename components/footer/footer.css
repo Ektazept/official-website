@@ -60,7 +60,7 @@
 
 .footer-service-strip a {
   color: #b8c7dc;
-  font-size: 19px;
+  font-size: clamp(16px, 1.7vw, 19px);
   transition: color 0.2s;
 }
 
@@ -78,7 +78,7 @@
 /* Brand | Explore | Say hello | Ideas in motion */
 .footer-top {
   display: grid;
-  grid-template-columns: 1.15fr 1.1fr 0.9fr;
+  grid-template-columns: 1fr minmax(320px, 1.35fr) minmax(200px, .85fr);
   align-items: center;
   gap: clamp(28px, 4vw, 68px);
   padding-bottom: 50px;
@@ -107,23 +107,36 @@
 
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: clamp(16px, 4vw, 68px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.25vw, 18px);
+}
+
+.footer-col {
+  padding: 18px clamp(10px, 1.4vw, 22px) 12px;
+  background: #14243b99;
+  border: 1px solid #89caff38;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
 }
 
 .footer-col h4 {
-  margin: 0 0 15px;
-  color: #7f8ea3;
-  font-size: 15.6px;
-  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #89caff30;
+  color: #88d9ff;
+  font-size: .8125rem;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 
 .footer-col a {
-  display: block;
-  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
   color: #e2e8f0;
-  font-size: 15.6px;
+  font-size: .975rem;
+  line-height: 1.35;
 }
 
 .footer-col a:hover,
@@ -352,7 +365,7 @@
   }
 
   .footer-top {
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1.3fr);
     align-items: start;
     gap: 24px;
     padding-bottom: 20px;
@@ -376,19 +389,6 @@
     color: #b8c7dc;
     font-size: 0.9375rem;
     text-wrap: balance;
-  }
-
-  .footer-col h4 {
-    margin-bottom: 6px;
-    color: #88d9ff;
-    font-size: 0.8125rem;
-  }
-
-  .footer-col a {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    font-size: 1rem;
   }
 
   .footer-bottom {
@@ -433,6 +433,16 @@
     justify-content: space-between;
     flex-wrap: wrap;
   }
+}
+
+@container (width < 22rem) {
+  .footer-col { padding: 14px 10px 8px; }
+  .footer-col a { font-size: .9rem; }
+  .footer-col h4 { font-size: .75rem; }
+}
+
+@container (width < 15rem) {
+  .footer-links { grid-template-columns: 1fr; }
 }
 
 /* Keep service names readable on narrow screens or with enlarged text. */

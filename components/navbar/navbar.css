@@ -116,6 +116,8 @@
 .dropdown-menu {
   position: absolute;
   top: calc(100% - 7px);
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
   left: -20px;
   z-index: 30;
   padding: 9px;
@@ -186,7 +188,8 @@
 }
 
 @media (max-width: 850px) {
-  .menu-toggle { display: block; }
+  .menu-toggle { display: block; min-width: 44px; }
+  .navbar .brand-image { width: clamp(145px, 36vw, 210px); }
   .nav-links {
     display: none;
     position: absolute;
@@ -207,6 +210,7 @@
   .nav-dropdown { width: 100%; padding: 0; }
   .dropdown-menu {
     position: static;
+    max-height: none;
     width: 100%;
     opacity: 1;
     visibility: visible;

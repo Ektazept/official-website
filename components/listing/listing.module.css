@@ -3,6 +3,7 @@
   isolation: isolate;
   padding: 36px 0 80px;
   --secondary: #52637b;
+  overflow-wrap: anywhere;
 }
 .network {
   position: absolute;
@@ -39,6 +40,7 @@
 }
 .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card {
+  overflow-wrap: anywhere;
   --pad: clamp(22px, 2.3vw, 32px);
   display: flex;
   flex-direction: column;
@@ -155,4 +157,11 @@
   .intro { padding-bottom: 28px; }
   .intro p { font-size: 16px; }
   .process, .contact { margin-top: 36px; }
+}
+
+@media (max-width: 360px) {
+  .card { --pad: 16px; }
+  .intro h1 { font-size: 12vw; }
+  .contact { padding: 18px; }
+  .contact h2, .plans h2 { font-size: 23px; }
 }
